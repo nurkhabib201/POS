@@ -311,8 +311,9 @@ body.cart-open .cartfab{display:none!important}
 .report-entry .qic{width:44px;height:44px;border-radius:13px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
 .report-entry .grow{flex:1;min-width:170px}
 .report-entry .btn{flex:1 1 150px}
-.dategrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dategrid input{min-width:0}
+.dategrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.dategrid label{min-width:0}
+.dategrid input{min-width:0;width:100%}
 .rchart{display:flex;align-items:flex-end;gap:3px;height:158px;padding-top:8px}
 .rbar{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
 .rbar i{display:block;width:100%;max-width:38px;border-radius:7px 7px 3px 3px;background:var(--brand);min-height:4px}
@@ -325,6 +326,38 @@ body.cart-open .cartfab{display:none!important}
 .compare-delta{font-size:13px;font-weight:800}
 .compare-delta.up{color:var(--green)}
 .compare-delta.down{color:var(--red)}
+.report-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--surface2);
+  border-radius:14px;padding:5px;margin-bottom:14px}
+.report-mode{border:0;background:transparent;border-radius:10px;padding:9px 3px;min-height:54px;
+  font-weight:800;font-size:13px;line-height:1.2;color:var(--muted);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px}
+.report-mode.active{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.report-mode .pro-pill{font-size:9.5px;font-weight:900;letter-spacing:.05em;background:#f5b942;
+  color:#3a2a05;border-radius:999px;padding:1px 7px}
+.report-stepper{display:flex;gap:8px;align-items:stretch}
+.report-stepper .iconbtn{width:46px;height:auto;min-height:46px;flex:none;color:var(--ink)}
+.report-stepper select{flex:1;min-width:0;font-weight:700;text-align:center;padding:10px 2px 10px 8px}
+.report-stepper .year-big{flex:1;display:grid;place-items:center;font-size:22px;font-weight:900;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);min-height:46px}
+.report-period{margin-top:14px;background:var(--brand-soft);border-radius:14px;padding:12px 15px}
+.report-period .rp-kicker{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--brand)}
+.report-period .rp-label{display:block;font-size:23px;font-weight:900;line-height:1.2;margin:2px 0}
+.report-period .rp-dates{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.report-error{margin-top:12px;background:#fdecea;border:1px solid var(--red);color:var(--ink);
+  border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:600}
+@media(prefers-color-scheme:dark){.report-error{background:#3a1714}}
+.year-row{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;
+  padding:10px 2px;border-bottom:1px solid var(--line)}
+.year-row:last-child{border-bottom:0}
+.year-row .ym{font-weight:800}
+.year-row .ym .badge{margin-top:3px}
+.year-row .ysub{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.year-row .ybar{height:7px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.year-row .ybar i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.year-row .ybar i.neg{background:var(--red)}
+.year-row .ynet{font-weight:900;text-align:right;white-space:nowrap}
+.year-row.future{opacity:.45}
 
 /* ---------- mobile ---------- */
 @media(max-width:900px){
@@ -543,7 +576,10 @@ var ICONS={
  pause:'<circle cx="12" cy="12" r="9"/><path d="M10 8v8M14 8v8"/>',
  barcode:'<path d="M4 6v12M7.5 6v12M11 6v12M14 6v12M17.5 6v12M20.5 6v12"/>',
  scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10.5 8v8M14 8v8M17 8v8"/>',
- lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ chevL:'<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>',
+ chevR:'<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
 };
 function icon(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+"</svg>";}
 
@@ -648,7 +684,8 @@ var ui={view:"home",masterTab:"produk",kasirTab:"kasir",masterQ:"",masterCat:"Se
   customerId:"",customerName:"",customerPhone:"",customerQ:"",masterCustomerQ:"",adDismissed:false,
   backupNagDismissed:false,returnDraft:null,cartNote:"",cartTaxRate:null,
   cashierName:"",discount:0,cash:"",opnameDraft:{},printerName:"",
-  reportPreset:"bulan-ini",reportFrom:"",reportTo:"",reportMonth:""};
+  reportMode:"bulanan",reportPreset:"bulan-tertentu",reportFrom:"",reportTo:"",
+  reportMonth:"",reportYear:0};
 var printerChar=null;
 
 /* ================= penyimpanan permanen di HP =================
@@ -1616,8 +1653,8 @@ function renderHome(){
   '<div class="card report-entry mb"><span class="qic">'+icon("chart")+'</span>'+
   '<div class="grow"><b>Laporan Penjualan</b>'+
   '<p class="muted small">'+(S.plan==="pro"
-    ?"Laporan lanjutan Pro: rentang bebas/tahunan, perbandingan periode, laba & margin, ekspor CSV."
-    :"Laporan dasar gratis: hari ini sampai bulan lalu, rentang maks. 31 hari, omzet bersih setelah retur.")+
+    ?"Filter Harian, Bulanan, Tahunan & Rentang Tanggal — analisis 12 bulan, laba, ekspor CSV."
+    :"Filter Harian, Bulanan & Rentang Tanggal (maks. 31 hari) gratis, omzet bersih setelah retur.")+
   '</p></div><button type="button" class="btn primary" data-action="goto-laporan">'+
   icon("chart")+"Buka Laporan</button></div>"+
   '<div class="quick mb">'+
@@ -1794,7 +1831,11 @@ function setCartOpen(open){
 function renderKasir(){
   var cartWasOpen=document.body.classList.contains("cart-open");
   var tabs=[["kasir","Kasir"],["riwayat","Riwayat"],["retur","Retur"],["laporan","Laporan"]];
-  var html='<div class="pagehead"><div><h1>Transaksi</h1><p class="sub">Ketuk produk atau scan barcode untuk masuk keranjang, tahan keranjang bila pelanggan berikutnya sudah antre, lalu bayar dan cetak struk. Laporan penjualan ada di tab Laporan.</p></div></div>'+
+  var html='<div class="pagehead"><div><h1>Transaksi</h1><p class="sub">'+
+  (ui.kasirTab==="laporan"
+    ?"Laporan penjualan — pilih filter Harian, Bulanan, Tahunan, atau Rentang Tanggal di bawah ini."
+    :"Ketuk produk atau scan barcode untuk masuk keranjang, tahan keranjang bila pelanggan berikutnya sudah antre, lalu bayar dan cetak struk. Laporan penjualan ada di tab Laporan.")+
+  "</p></div></div>"+
   '<div class="tabs" role="tablist">'+tabs.map(function(t){
     return '<button type="button" class="tab'+(ui.kasirTab===t[0]?" active":"")+'" data-action="kasir-tab" data-tab="'+t[0]+'">'+t[1]+
     (t[0]==="laporan"&&S.plan==="pro"?' <span class="badge pro">PRO</span>':"")+"</button>";
@@ -1943,9 +1984,16 @@ function returMain(){
      menurut metode refund-nya.
    - Transaksi yang dibatalkan sudah terhapus dari riwayat, jadi
      tidak pernah ikut terhitung. Batas tanggal inklusif, waktu lokal.
-   Free: laporan dasar, rentang maksimal 31 hari sekali lihat.
-   Pro : rentang bebas/tahunan, perbandingan periode, laba/margin,
-         per kategori/kasir/pelanggan, ekspor CSV, rekap WhatsApp. */
+   Filter selalu terlihat di atas Laporan, 4 mode:
+   - Harian (Free): Hari Ini / Kemarin / 7 Hari Terakhir.
+   - Bulanan (Free): pilih bulan+tahun, grafik per hari,
+     perbandingan dengan bulan sebelumnya.
+   - Tahunan (Pro): pilih tahun, ringkasan + rincian 12 bulan,
+     bulan terbaik/terendah, perbandingan tahun sebelumnya.
+   - Rentang Tanggal: Dari–Sampai; Free maks. 31 hari, Pro bebas.
+   Pro juga: laba/margin, per kategori/kasir/pelanggan, CSV, WA.
+   Pilihan filter disimpan di ui (sesi ini), jadi tidak hilang
+   saat pindah tab. */
 var FREE_REPORT_MAX_DAYS=31;
 function startOfDay(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
 function addDays(d,n){var x=startOfDay(d);x.setDate(x.getDate()+n);return x;}
@@ -1961,7 +2009,42 @@ function parseDateInput(v){
      d.getDate()!==Number(m[3]))return null;
   return startOfDay(d);
 }
+var MONTH_NAMES=["Januari","Februari","Maret","April","Mei","Juni","Juli",
+  "Agustus","September","Oktober","November","Desember"];
+function monthLabel(y,m){return MONTH_NAMES[m]+" "+y;}
+function ensureReportDefaults(){
+  var t=new Date();
+  if(!/^\d{4}-\d{2}$/.test(String(ui.reportMonth||"")))
+    ui.reportMonth=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");
+  if(!ui.reportYear)ui.reportYear=t.getFullYear();
+  if(["harian","bulanan","tahunan","rentang"].indexOf(ui.reportMode)<0)
+    ui.reportMode="bulanan";
+}
+function reportMonthParts(){
+  ensureReportDefaults();
+  var m=/^(\d{4})-(\d{2})$/.exec(ui.reportMonth);
+  return{y:Number(m[1]),m:Number(m[2])-1};
+}
+function setReportMonth(y,m){
+  var d=new Date(y,m,1);
+  ui.reportMonth=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+}
+function reportYears(){
+  var cur=new Date().getFullYear(),lo=cur-5,hi=cur;
+  (S.transactions||[]).concat(S.returns||[]).forEach(function(t){
+    var y=new Date(t.ts).getFullYear();
+    if(y<lo)lo=y;if(y>hi)hi=y;});
+  if(ui.reportYear&&ui.reportYear<lo)lo=ui.reportYear;
+  if(ui.reportYear&&ui.reportYear>hi)hi=ui.reportYear;
+  var out=[];for(var y=hi;y>=lo;y--)out.push(y);
+  return out;
+}
+function reportModeLabel(mode){
+  return{harian:"Harian",bulanan:"Bulanan",tahunan:"Tahunan",
+    rentang:"Rentang Tanggal"}[mode]||"Bulanan";
+}
 function reportPresetRange(preset){
+  ensureReportDefaults();
   var today=startOfDay(new Date());
   if(preset==="hari-ini")return{start:today,end:today,label:"Hari Ini"};
   if(preset==="kemarin"){var y=addDays(today,-1);return{start:y,end:y,label:"Kemarin"};}
@@ -1971,8 +2054,11 @@ function reportPresetRange(preset){
   if(preset==="bulan-lalu")
     return{start:new Date(today.getFullYear(),today.getMonth()-1,1),
       end:new Date(today.getFullYear(),today.getMonth(),0),label:"Bulan Lalu"};
-  if(preset==="tahun-ini")
-    return{start:new Date(today.getFullYear(),0,1),end:today,label:"Tahun Ini "+today.getFullYear()};
+  if(preset==="tahun-ini"||preset==="tahun-tertentu"){
+    var yy=preset==="tahun-ini"?today.getFullYear():Number(ui.reportYear);
+    var yEnd=yy===today.getFullYear()?today:new Date(yy,11,31);
+    return{start:new Date(yy,0,1),end:yEnd,label:"Tahun "+yy};
+  }
   if(preset==="bulan-tertentu"){
     var m=/^(\d{4})-(\d{2})$/.exec(String(ui.reportMonth||""));
     if(!m)return null;
@@ -1986,29 +2072,85 @@ function reportPresetRange(preset){
   if(preset==="custom"){
     var from=parseDateInput(ui.reportFrom),to=parseDateInput(ui.reportTo);
     if(!from||!to)return null;
-    return{start:from,end:to,label:"Rentang Pilihan"};
+    return{start:from,end:to,label:"Rentang Tanggal"};
   }
   return{start:new Date(today.getFullYear(),today.getMonth(),1),end:today,label:"Bulan Ini"};
 }
 function currentReportRange(){
+  ensureReportDefaults();
   var r=reportPresetRange(ui.reportPreset);
-  if(!r)return{error:"Tanggalnya belum lengkap / tidak valid. Isi tanggal mulai dan selesai yang benar ya."};
-  r.preset=ui.reportPreset;
+  if(!r){
+    if(ui.reportPreset==="custom")
+      return{error:"Isi tanggal Dari dan Sampai dulu ya — keduanya wajib diisi, "+
+        "baru ketuk Terapkan Rentang."};
+    return{error:"Periode belum valid. Pilih lagi filternya ya."};
+  }
+  r.preset=ui.reportPreset;r.mode=ui.reportMode;
   r.days=Math.round((startOfDay(r.end)-startOfDay(r.start))/86400000)+1;
-  if(r.days<1)return{error:"Tanggal selesai tidak boleh sebelum tanggal mulai."};
-  if(S.plan!=="pro"&&(r.preset==="tahun-ini"||r.preset==="bulan-tertentu"))
+  if(r.days<1)
+    return{error:"Tanggal Sampai ("+fmtDate(r.end.getTime())+") tidak boleh sebelum "+
+      "tanggal Dari ("+fmtDate(r.start.getTime())+"). Tukar atau perbaiki tanggalnya ya.",
+      range:r};
+  if(S.plan!=="pro"&&(r.preset==="tahun-ini"||r.preset==="tahun-tertentu"))
     return{locked:true,range:r,
-      error:"Laporan "+(r.preset==="tahun-ini"?"tahunan":"bulan tertentu")+
-      " adalah fitur Pro. Di paket Free kamu tetap bisa melihat laporan dasar Hari Ini, Kemarin, "+
-      "7 Hari Terakhir, Bulan Ini, Bulan Lalu, dan rentang bebas maksimal "+
-      FREE_REPORT_MAX_DAYS+" hari."};
+      error:"Analisis tahunan "+r.label+" adalah fitur Pro: ringkasan setahun, "+
+      "rincian 12 bulan (omzet, transaksi, retur, laba), bulan terbaik/terendah, dan "+
+      "perbandingan tahun sebelumnya. Di paket Free kamu tetap bisa memakai filter "+
+      "Harian, Bulanan (pilih bulan apa pun + banding bulan sebelumnya), dan Rentang "+
+      "Tanggal maksimal "+FREE_REPORT_MAX_DAYS+" hari."};
   if(S.plan!=="pro"&&r.days>FREE_REPORT_MAX_DAYS)
     return{locked:true,range:r,
       error:"Rentang yang kamu pilih "+r.days+" hari — melebihi batas laporan dasar Free "+
       "maksimal "+FREE_REPORT_MAX_DAYS+" hari sekali lihat, jadi angkanya sengaja tidak ditampilkan "+
-      "supaya tidak menyesatkan. Persempit rentangnya, atau upgrade ke Pro untuk rentang bebas "+
-      "termasuk laporan tahunan."};
+      "supaya tidak menyesatkan. Persempit rentangnya, pakai filter Bulanan, atau upgrade "+
+      "ke Pro untuk rentang bebas termasuk analisis tahunan."};
   return r;
+}
+function prevReportRange(range){
+  /* Periode pembanding yang adil:
+     Bulanan -> bulan kalender sebelumnya (kalau bulan ini belum
+     selesai, dibandingkan dengan tanggal yang sama bulan lalu).
+     Tahunan -> tahun sebelumnya dengan rentang tanggal yang sama.
+     Lainnya -> rentang sama panjang tepat sebelumnya. */
+  if(range.mode==="bulanan"||range.preset==="bulan-tertentu"||
+     range.preset==="bulan-ini"||range.preset==="bulan-lalu"){
+    var y=range.start.getFullYear(),m=range.start.getMonth();
+    var pStart=new Date(y,m-1,1);
+    var monthEnd=new Date(y,m+1,0);
+    var pEnd;
+    if(range.end.getTime()>=monthEnd.getTime())
+      pEnd=new Date(y,m,0);
+    else{
+      pEnd=new Date(y,m-1,range.end.getDate());
+      var pMonthEnd=new Date(y,m,0);
+      if(pEnd>pMonthEnd)pEnd=pMonthEnd;
+    }
+    return{start:pStart,end:pEnd,
+      label:monthLabel(pStart.getFullYear(),pStart.getMonth())};
+  }
+  if(range.mode==="tahunan"||range.preset==="tahun-tertentu"||
+     range.preset==="tahun-ini"){
+    var yy=range.start.getFullYear()-1;
+    var fullYear=range.end.getMonth()===11&&range.end.getDate()===31;
+    return{start:new Date(yy,0,1),
+      end:fullYear?new Date(yy,11,31)
+        :new Date(yy,range.end.getMonth(),range.end.getDate()),
+      label:"Tahun "+yy};
+  }
+  var prevEnd=addDays(range.start,-1);
+  return{start:addDays(prevEnd,-(range.days-1)),end:prevEnd,
+    label:"periode sebelumnya"};
+}
+function yearlyMonths(year){
+  var today=startOfDay(new Date()),out=[];
+  for(var m=0;m<12;m++){
+    var start=new Date(year,m,1),end=new Date(year,m+1,0);
+    var future=start>today;
+    if(year===today.getFullYear()&&m===today.getMonth())end=today;
+    out.push({m:m,name:MONTH_NAMES[m],start:start,end:end,future:future,
+      data:future?null:reportData(start,end)});
+  }
+  return out;
 }
 function reportData(start,end){
   var startMs=startOfDay(start).getTime(),endMs=addDays(end,1).getTime();
@@ -2167,65 +2309,206 @@ function reportChartHtml(range,data){
     (best&&best.net>0?". Tertinggi: <b>"+esc(best.title)+"</b> ("+rp(best.net)+").":".")+
     " Batang merah berarti refund hari itu lebih besar dari penjualannya.</p></div>";
 }
-function reportControlsHtml(range){
+function reportControlsHtml(arg){
+  ensureReportDefaults();
   var isPro=S.plan==="pro";
-  var presets=[["hari-ini","Hari Ini"],["kemarin","Kemarin"],["7-hari","7 Hari Terakhir"],
-    ["bulan-ini","Bulan Ini"],["bulan-lalu","Bulan Lalu"],["tahun-ini","Tahun Ini"]];
-  var fromVal=ui.reportFrom,toVal=ui.reportTo;
-  if(range&&range.start&&ui.reportPreset!=="custom"){
-    fromVal=dateInputValue(range.start);toVal=dateInputValue(range.end);
-  }
-  var today=new Date();
-  var monthVal=ui.reportMonth||(today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0"));
-  return '<div class="card mb"><div class="sec-title"><h2>'+icon("chart")+
+  var err=(arg&&arg.error)?arg:null;
+  var range=err?(err.range||null):arg;
+  var mode=ui.reportMode;
+  var modes=[["harian","Harian"],["bulanan","Bulanan"],
+    ["tahunan","Tahunan"],["rentang","Rentang Tanggal"]];
+  var html='<div class="card mb"><div class="sec-title"><h2>'+icon("chart")+
     ' Laporan Penjualan</h2>'+
-    (isPro?'<span class="badge pro">'+icon("crown")+"PRO · Lanjutan</span>"
+    (isPro?'<span class="badge pro">'+icon("crown")+"PRO</span>"
           :'<span class="badge">FREE · Dasar</span>')+"</div>"+
-    '<p class="muted small mb">'+(isPro
-      ?"Rentang bebas tanpa batas, termasuk tahunan dan bulan tertentu — lengkap dengan perbandingan periode, laba, dan ekspor."
-      :"Laporan dasar gratis: pilih periode cepat, atau rentang tanggal bebas maksimal "+
-       FREE_REPORT_MAX_DAYS+" hari sekali lihat.")+"</p>"+
-    '<div class="chips mb">'+presets.map(function(p){
-      var locked=!isPro&&p[0]==="tahun-ini";
-      return '<button type="button" class="chip'+(ui.reportPreset===p[0]?" active":"")+
-        '" data-action="report-preset" data-preset="'+p[0]+'">'+p[1]+
-        (locked?' <span class="badge pro">PRO</span>':"")+"</button>";
+    '<p class="muted small mb">Pilih filter laporan:</p>'+
+    '<div class="report-modes" role="tablist" aria-label="Filter laporan">'+
+    modes.map(function(m){
+      return '<button type="button" role="tab" aria-selected="'+(mode===m[0])+
+        '" class="report-mode'+(mode===m[0]?" active":"")+
+        '" data-action="report-mode" data-mode="'+m[0]+'"><span>'+m[1]+"</span>"+
+        (m[0]==="tahunan"&&!isPro?'<span class="pro-pill">PRO</span>':"")+"</button>";
+    }).join("")+"</div>";
+  if(mode==="harian"){
+    var presets=[["hari-ini","Hari Ini"],["kemarin","Kemarin"],
+      ["7-hari","7 Hari Terakhir"]];
+    html+='<div class="chips">'+presets.map(function(pr){
+      return '<button type="button" class="chip'+
+        (ui.reportPreset===pr[0]?" active":"")+
+        '" data-action="report-preset" data-preset="'+pr[0]+'">'+pr[1]+"</button>";
     }).join("")+"</div>"+
-    '<div class="dategrid">'+
-    '<label class="f" style="margin-bottom:0">Dari tanggal'+
-    '<input class="input" type="date" id="reportFromInp" value="'+esc(fromVal||"")+
-    '" aria-label="Tanggal mulai laporan"></label>'+
-    '<label class="f" style="margin-bottom:0">Sampai tanggal'+
-    '<input class="input" type="date" id="reportToInp" value="'+esc(toVal||"")+
-    '" aria-label="Tanggal selesai laporan"></label></div>'+
-    '<div class="kasir-actions mt">'+
-    '<button type="button" class="btn primary" data-action="report-custom-apply">'+
-    icon("chart")+"Terapkan Rentang</button>"+
-    (isPro
-      ?'<span style="display:flex;gap:9px;flex:1 1 220px"><input class="input" type="month" id="reportMonthInp" value="'+
-       esc(monthVal)+'" aria-label="Pilih bulan laporan" style="flex:1;min-width:0">'+
-       '<button type="button" class="btn" data-action="report-month-apply">Lihat Bulan</button></span>'
-      :'<button type="button" class="btn" data-action="report-preset" data-preset="bulan-tertentu">'+
-       icon("lock")+"Bulan Tertentu · Pro</button>")+
-    "</div>"+
-    (range&&range.start
-      ?'<p class="small mt"><b>Periode: '+esc(range.label)+" · "+fmtDate(range.start.getTime())+
-       " – "+fmtDate(range.end.getTime())+" ("+range.days+" hari)</b></p>"
-      :"")+
-    '<p class="muted small mt">Basis hitung: penjualan dihitung pada tanggal transaksi; '+
+    '<p class="muted small mt">Grafik omzet bersih per hari untuk periode ini.</p>';
+  }else if(mode==="bulanan"){
+    var parts=reportMonthParts(),today=new Date();
+    var curKey=today.getFullYear()*12+today.getMonth();
+    var selKey=parts.y*12+parts.m;
+    html+='<div class="report-stepper">'+
+      '<button type="button" class="iconbtn" data-action="report-month-step" data-dir="-1" '+
+      'aria-label="Bulan sebelumnya">'+icon("chevL")+"</button>"+
+      '<select class="input" id="reportMonthSel" aria-label="Pilih bulan laporan" style="flex:1.6">'+
+      MONTH_NAMES.map(function(n,i){
+        return '<option value="'+i+'"'+(i===parts.m?" selected":"")+">"+n+"</option>";
+      }).join("")+"</select>"+
+      '<select class="input" id="reportMonthYearSel" aria-label="Pilih tahun laporan" style="flex:0 1 84px">'+
+      reportYears().map(function(y){
+        return '<option value="'+y+'"'+(y===parts.y?" selected":"")+">"+y+"</option>";
+      }).join("")+"</select>"+
+      '<button type="button" class="iconbtn" data-action="report-month-step" data-dir="1" '+
+      'aria-label="Bulan berikutnya">'+icon("chevR")+"</button></div>"+
+      '<div class="chips mt">'+
+      '<button type="button" class="chip'+(selKey===curKey?" active":"")+
+      '" data-action="report-preset" data-preset="bulan-ini">Bulan Ini</button>'+
+      '<button type="button" class="chip'+(selKey===curKey-1?" active":"")+
+      '" data-action="report-preset" data-preset="bulan-lalu">Bulan Lalu</button></div>'+
+      '<p class="muted small mt">Ringkasan <b>'+esc(monthLabel(parts.y,parts.m))+
+      "</b> dengan grafik per hari dan perbandingan bulan sebelumnya"+
+      (isPro?".":" — termasuk di paket Free.")+"</p>";
+  }else if(mode==="tahunan"){
+    var yy=Number(ui.reportYear),ty=new Date().getFullYear();
+    html+='<div class="report-stepper">'+
+      '<button type="button" class="iconbtn" data-action="report-year-step" data-dir="-1" '+
+      'aria-label="Tahun sebelumnya">'+icon("chevL")+"</button>"+
+      '<select class="input" id="reportYearSel" aria-label="Pilih tahun laporan">'+
+      reportYears().map(function(y){
+        return '<option value="'+y+'"'+(y===yy?" selected":"")+">Tahun "+y+"</option>";
+      }).join("")+"</select>"+
+      '<button type="button" class="iconbtn" data-action="report-year-step" data-dir="1" '+
+      'aria-label="Tahun berikutnya">'+icon("chevR")+"</button></div>"+
+      '<div class="chips mt"><button type="button" class="chip'+
+      (yy===ty?" active":"")+'" data-action="report-preset" data-preset="tahun-ini">'+
+      "Tahun Ini ("+ty+")</button></div>"+
+      (isPro
+        ?'<p class="muted small mt">Analisis <b>Tahun '+yy+"</b>: ringkasan setahun, "+
+         "rincian 12 bulan, bulan terbaik/terendah, dan perbandingan tahun sebelumnya.</p>"
+        :'<p class="muted small mt">'+icon("lock")+
+         ' <b>Analisis tahunan adalah fitur Pro.</b> Filter Bulanan dan Rentang Tanggal '+
+         "maks. "+FREE_REPORT_MAX_DAYS+" hari tetap bisa dipakai gratis.</p>");
+  }else{ /* rentang */
+    html+='<div class="dategrid">'+
+      '<label class="f" style="margin-bottom:0">Dari tanggal'+
+      '<input class="input" type="date" id="reportFromInp" value="'+
+      esc(ui.reportFrom||"")+'" aria-label="Tanggal mulai laporan"></label>'+
+      '<label class="f" style="margin-bottom:0">Sampai tanggal'+
+      '<input class="input" type="date" id="reportToInp" value="'+
+      esc(ui.reportTo||"")+'" aria-label="Tanggal selesai laporan"></label></div>'+
+      '<button type="button" class="btn primary block mt" data-action="report-custom-apply">'+
+      icon("calendar")+"Terapkan Rentang</button>"+
+      '<p class="muted small mt">'+(isPro
+        ?"Paket Pro: rentang tanggal bebas tanpa batas hari."
+        :"Paket Free: rentang maksimal <b>"+FREE_REPORT_MAX_DAYS+
+         " hari</b> sekali lihat. Rentang lebih panjang dan analisis tahunan ada di Pro.")+"</p>";
+  }
+  if(err&&!err.locked)
+    html+='<div class="report-error" role="alert">'+esc(err.error)+"</div>";
+  if(range&&range.start){
+    var days=range.days||(Math.round((startOfDay(range.end)-startOfDay(range.start))/86400000)+1);
+    html+='<div class="report-period"><span class="rp-kicker">Periode aktif · '+
+      esc(reportModeLabel(mode))+(err&&err.locked?" · terkunci di Free":"")+"</span>"+
+      '<span class="rp-label">'+esc(range.label)+"</span>"+
+      '<span class="rp-dates">'+fmtDate(range.start.getTime())+" – "+
+      fmtDate(range.end.getTime())+" · "+(days>0?days+" hari":"tanggal belum valid")+"</span></div>";
+  }else{
+    html+='<div class="report-period"><span class="rp-kicker">Periode aktif · '+
+      esc(reportModeLabel(mode))+'</span><span class="rp-label">'+
+      esc(reportModeLabel(mode))+'</span><span class="rp-dates">'+
+      "Lengkapi tanggalnya lalu ketuk Terapkan Rentang.</span></div>";
+  }
+  html+='<p class="muted small mt">Basis hitung: penjualan dihitung pada tanggal transaksi; '+
     '<b>retur/refund mengurangi pada tanggal retur</b> (sama seperti omzet Beranda). '+
-    'Transaksi yang dibatalkan tidak dihitung. Batas tanggal inklusif, memakai waktu lokal HP ini.</p></div>';
+    'Transaksi yang dibatalkan tidak dihitung. Batas tanggal inklusif, waktu lokal HP ini.</p></div>';
+  return html;
 }
 function reportLockedHtml(range){
-  return reportControlsHtml(range.range||null)+
-    '<div class="card empty" style="padding:38px 22px">'+icon("crown")+
-    "<b>"+(range.locked?"Fitur laporan lanjutan Pro":"Periode belum bisa ditampilkan")+"</b>"+
+  var yearly=range.range&&(range.range.preset==="tahun-tertentu"||
+    range.range.preset==="tahun-ini");
+  return reportControlsHtml(range)+
+    '<div class="card empty" style="padding:34px 22px">'+icon("crown")+
+    "<b>"+(range.locked
+      ?(yearly?"Analisis Tahunan — Fitur Pro":"Rentang Panjang — Fitur Pro")
+      :"Periode belum bisa ditampilkan")+"</b>"+
     esc(range.error)+
     '<div class="kasir-actions mt" style="justify-content:center">'+
-    '<button type="button" class="btn" data-action="report-preset" data-preset="bulan-ini">Lihat Laporan Bulan Ini (Free)</button>'+
+    '<button type="button" class="btn" data-action="report-mode" data-mode="bulanan">'+
+    icon("calendar")+"Lihat Laporan Bulanan (Free)</button>"+
     (range.locked?'<button type="button" class="btn amber" data-action="upgrade">'+icon("crown")+
       "Upgrade ke Pro — Rp29.000/bulan</button>":"")+
     "</div></div>";
+}
+function compareRowsHtml(data,prev){
+  function row(label,cur,prevVal,isMoney){
+    return '<div class="kv"><span>'+esc(label)+'<br><span class="muted small">Sebelumnya '+
+      (isMoney?rp(prevVal):num(prevVal))+'</span></span><span style="text-align:right"><b class="num">'+
+      (isMoney?rp(cur):num(cur))+"</b><br>"+deltaHtml(cur,prevVal,isMoney)+"</span></div>";
+  }
+  return row("Omzet bersih",data.net,prev.net,true)+
+    row("Jumlah transaksi",data.txCount,prev.txCount,false)+
+    row("Rata-rata belanja",Math.round(data.avg),Math.round(prev.avg),true);
+}
+function reportMonthlyCompareHtml(range,data){
+  var prevRange=prevReportRange(range);
+  var prev=reportData(prevRange.start,prevRange.end);
+  var partial=range.end.getTime()<new Date(range.start.getFullYear(),
+    range.start.getMonth()+1,0).getTime();
+  return '<div class="card mb"><div class="sec-title"><h2>Perbandingan bulan sebelumnya</h2>'+
+    '<span class="badge">'+esc(prevRange.label)+"</span></div>"+
+    '<p class="muted small">'+esc(range.label)+" dibandingkan dengan "+
+    esc(prevRange.label)+" ("+fmtDate(prevRange.start.getTime())+" – "+
+    fmtDate(prevRange.end.getTime())+")"+
+    (partial?", tanggal yang sama supaya adil karena bulan ini belum selesai.":".")+"</p>"+
+    compareRowsHtml(data,prev)+"</div>";
+}
+function reportYearlyHtml(range,data){
+  var year=range.start.getFullYear();
+  var months=yearlyMonths(year);
+  var elapsed=months.filter(function(m){return !m.future;});
+  var modalComplete=!Object.keys(data.modalMissingNames).length;
+  var max=1,best=null,worst=null;
+  elapsed.forEach(function(m){
+    if(Math.abs(m.data.net)>max)max=Math.abs(m.data.net);
+    if(!best||m.data.net>best.data.net)best=m;
+    if(!worst||m.data.net<worst.data.net)worst=m;
+  });
+  var hasSales=data.gross>0||data.refund>0;
+  var prevRange=prevReportRange(range);
+  var prev=reportData(prevRange.start,prevRange.end);
+  return '<div class="card mb"><div class="sec-title"><h2>'+icon("chart")+
+    " Analisis Tahunan "+year+'</h2><span class="badge pro">PRO</span></div>'+
+    '<p class="muted small">Rincian 12 bulan tahun '+year+
+    " — omzet bersih setelah retur pada tanggal retur.</p>"+
+    (hasSales&&best
+      ?'<div class="kv"><span>Bulan terbaik</span><b>'+esc(best.name)+" "+year+
+       ' · <span class="num">'+rp(best.data.net)+"</span></b></div>"+
+       '<div class="kv"><span>Bulan terendah</span><b>'+esc(worst.name)+" "+year+
+       ' · <span class="num">'+rp(worst.data.net)+"</span></b></div>"
+      :'<p class="muted small mt">Belum ada penjualan di tahun '+year+
+       ", jadi bulan terbaik/terendah belum bisa ditentukan.</p>")+
+    '<div class="mt">'+months.map(function(m){
+      if(m.future)
+        return '<div class="year-row future"><span class="ym">'+esc(m.name)+
+          '<span class="ysub">belum berjalan</span></span>'+
+          '<span class="ybar"><i style="width:0%"></i></span>'+
+          '<span class="ynet">—</span></div>';
+      var d=m.data;
+      var tag=hasSales&&best&&m.m===best.m&&best.data.net>0
+        ?'<span class="badge">Terbaik</span>'
+        :(hasSales&&worst&&m.m===worst.m&&worst.m!==best.m
+          ?'<span class="badge amber">Terendah</span>':"");
+      return '<div class="year-row"><span class="ym">'+esc(m.name)+
+        (tag?"<br>"+tag:"")+"</span>"+
+        '<span><span class="ybar"><i class="'+(d.net<0?"neg":"")+
+        '" style="width:'+Math.max(0,Math.round(Math.abs(d.net)/max*100))+'%"></i></span>'+
+        '<span class="ysub">'+num(d.txCount)+" transaksi · retur "+rp(d.refund)+
+        (modalComplete?" · laba "+rp(d.profit):"")+"</span></span>"+
+        '<span class="ynet num">'+rp(d.net)+"</span></div>";
+    }).join("")+"</div>"+
+    (modalComplete
+      ?'<p class="muted small mt">Laba per bulan dari harga modal yang tercatat saat transaksi.</p>'
+      :'<p class="muted small mt">Laba per bulan tidak ditampilkan karena ada item tahun ini '+
+       "yang belum punya harga beli/modal. Isi di Master Data supaya laba tahunan muncul.</p>")+
+    "<h3 style=\"font-size:16px;margin:16px 0 4px\">Perbandingan tahun sebelumnya</h3>"+
+    '<p class="muted small">Tahun '+year+" dibandingkan dengan "+esc(prevRange.label)+
+    " ("+fmtDate(prevRange.start.getTime())+" – "+fmtDate(prevRange.end.getTime())+").</p>"+
+    compareRowsHtml(data,prev)+"</div>";
 }
 function fmtPctChange(cur,prev){
   if(!prev)return cur?"baru (periode sebelumnya Rp0)":"tetap 0%";
@@ -2244,10 +2527,11 @@ function reportProHtml(range,data){
   if(S.plan!=="pro"){
     return '<div class="card mb locked-card"><div class="sec-title"><h2>'+icon("crown")+
     ' Laporan Lanjutan Pro</h2><span class="badge pro">PRO</span></div>'+
-    '<p class="muted small mb">Laporan dasar di atas gratis selamanya. Yang terkunci di Pro:</p>'+
+    '<p class="muted small mb">Filter Harian, Bulanan (termasuk banding bulan sebelumnya), '+
+    'dan Rentang Tanggal maks. '+FREE_REPORT_MAX_DAYS+' hari gratis selamanya. Yang terkunci di Pro:</p>'+
     '<div class="list">'+
-    ["Rentang bebas tanpa batas, termasuk laporan tahunan & bulan tertentu",
-     "Perbandingan dengan periode sebelumnya (naik/turun Rp dan %)",
+    ["Analisis Tahunan: rincian 12 bulan, bulan terbaik/terendah, banding tahun sebelumnya",
+     "Rentang Tanggal bebas tanpa batas hari + perbandingan periode sebelumnya",
      "Laba kotor & margin dari harga modal produk",
      "Laporan per kategori, per kasir, dan pelanggan teratas",
      "Ekspor CSV laporan/transaksi periode terpilih",
@@ -2258,8 +2542,8 @@ function reportProHtml(range,data){
     '<button type="button" class="btn amber block mt" data-action="upgrade">'+icon("crown")+
     "Upgrade ke Pro — Rp29.000/bulan</button></div>";
   }
-  var prevEnd=addDays(range.start,-1),prevStart=addDays(prevEnd,-(range.days-1));
-  var prev=reportData(prevStart,prevEnd);
+  var prevRange=prevReportRange(range);
+  var prev=reportData(prevRange.start,prevRange.end);
   var margin=data.netRevenueExTax>0?data.profit/data.netRevenueExTax*100:null;
   var modalNames=Object.keys(data.modalMissingNames);
   var categories=Object.keys(data.byCategory).map(function(k){return data.byCategory[k];})
@@ -2270,11 +2554,6 @@ function reportProHtml(range,data){
     .filter(function(c){return c.name.toLowerCase()!=="umum";})
     .sort(function(a,b){return b.net-a.net;}).slice(0,8);
   var umum=data.byCustomer["umum"];
-  function compareRow(label,cur,prevVal,isMoney){
-    return '<div class="kv"><span>'+esc(label)+'<br><span class="muted small">Sebelumnya '+
-      (isMoney?rp(prevVal):num(prevVal))+'</span></span><span style="text-align:right"><b class="num">'+
-      (isMoney?rp(cur):num(cur))+"</b><br>"+deltaHtml(cur,prevVal,isMoney)+"</span></div>";
-  }
   return '<div class="card mb"><div class="sec-title"><h2>'+icon("crown")+
     ' Laporan Lanjutan Pro</h2><span class="badge pro">PRO</span></div>'+
     '<div class="kasir-actions mb">'+
@@ -2284,13 +2563,15 @@ function reportProHtml(range,data){
     "CSV Ringkasan Laporan</button>"+
     '<button type="button" class="btn" data-action="report-wa">'+icon("copy")+
     "Rekap WhatsApp</button></div>"+
-    "<h3 style=\"font-size:16px;margin:6px 0 4px\">Perbandingan periode sebelumnya</h3>"+
-    '<p class="muted small">Dibandingkan dengan '+range.days+" hari sebelumnya: "+
-    fmtDate(prevStart.getTime())+" – "+fmtDate(prevEnd.getTime())+".</p>"+
-    compareRow("Omzet bersih",data.net,prev.net,true)+
-    compareRow("Jumlah transaksi",data.txCount,prev.txCount,false)+
-    compareRow("Rata-rata belanja",Math.round(data.avg),Math.round(prev.avg),true)+
-    "</div>"+
+    (ui.reportMode==="bulanan"||ui.reportMode==="tahunan"
+      ?'<p class="muted small">Perbandingan '+
+       (ui.reportMode==="bulanan"?"bulan":"tahun")+
+       " sebelumnya ada di kartu analisis di atas. Di bawah ini laba, kategori, kasir, "+
+       "dan pelanggan untuk periode aktif yang sama.</p></div>"
+      :"<h3 style=\"font-size:16px;margin:6px 0 4px\">Perbandingan periode sebelumnya</h3>"+
+       '<p class="muted small">Dibandingkan dengan '+esc(prevRange.label)+" ("+
+       fmtDate(prevRange.start.getTime())+" – "+fmtDate(prevRange.end.getTime())+").</p>"+
+       compareRowsHtml(data,prev)+"</div>")+
 
     '<div class="card mb"><div class="sec-title"><h2>Laba kotor &amp; margin</h2></div>'+
     (modalNames.length
@@ -2371,6 +2652,8 @@ function laporanMain(){
       "Omzet bersih per transaksi",false)+
   "</div>"+
   reportChartHtml(range,data)+
+  (ui.reportMode==="bulanan"?reportMonthlyCompareHtml(range,data):"")+
+  (ui.reportMode==="tahunan"&&isPro?reportYearlyHtml(range,data):"")+
   '<div class="cols2"><div class="card"><div class="sec-title"><h2>Per metode pembayaran</h2></div>'+
   methods.map(function(m){
     var share=data.net>0?Math.max(0,Math.min(100,m.net/data.net*100)):0;
@@ -2398,8 +2681,8 @@ function laporanMain(){
   '<div class="mt">'+reportProHtml(range,data)+"</div>";
 }
 function reportWaText(range,data){
-  var prevEnd=addDays(range.start,-1),prevStart=addDays(prevEnd,-(range.days-1));
-  var prev=reportData(prevStart,prevEnd);
+  var prevRange=prevReportRange(range);
+  var prev=reportData(prevRange.start,prevRange.end);
   var top=Object.keys(data.byProduct).map(function(k){return data.byProduct[k];})
     .filter(function(p){return p.qtyNet>0;})
     .sort(function(a,b){return b.qtyNet-a.qtyNet||b.valueNet-a.valueNet;}).slice(0,5);
@@ -2413,8 +2696,8 @@ function reportWaText(range,data){
   out.push("Retur/refund: "+rp(data.refund)+" ("+num(data.retCount)+" retur)");
   out.push("Transaksi: "+num(data.txCount)+" · Item bersih: "+num(data.itemNet));
   out.push("Rata-rata belanja: "+rp(data.avg));
-  out.push("vs periode sebelumnya ("+fmtDate(prevStart.getTime())+" – "+
-    fmtDate(prevEnd.getTime())+"): "+rp(prev.net)+" → "+
+  out.push("vs "+prevRange.label+" ("+fmtDate(prevRange.start.getTime())+" – "+
+    fmtDate(prevRange.end.getTime())+"): "+rp(prev.net)+" → "+
     (data.net>=prev.net?"naik ":"turun ")+rp(Math.abs(data.net-prev.net))+
     " ("+fmtPctChange(data.net,prev.net)+")");
   if(!Object.keys(data.modalMissingNames).length&&data.netRevenueExTax>0)
@@ -2424,6 +2707,23 @@ function reportWaText(range,data){
   out.push("*Per metode pembayaran (bersih)*");
   ["Tunai","QRIS","Transfer","Debit"].forEach(function(m){
     out.push("• "+m+": "+rp(data.byMethod[m].net));});
+  if(range.mode==="tahunan"){
+    var months=yearlyMonths(range.start.getFullYear())
+      .filter(function(m){return !m.future;});
+    var best=null,worst=null;
+    months.forEach(function(m){
+      if(!best||m.data.net>best.data.net)best=m;
+      if(!worst||m.data.net<worst.data.net)worst=m;});
+    if(best&&(data.gross>0||data.refund>0)){
+      out.push("------------------------------");
+      out.push("*Rincian 12 bulan*");
+      months.forEach(function(m){
+        out.push("• "+m.name+": "+rp(m.data.net)+" ("+num(m.data.txCount)+
+          " transaksi, retur "+rp(m.data.refund)+")");});
+      out.push("Bulan terbaik: "+best.name+" ("+rp(best.data.net)+
+        ") · Terendah: "+worst.name+" ("+rp(worst.data.net)+")");
+    }
+  }
   if(top.length){
     out.push("------------------------------");
     out.push("*Produk terlaris*");
@@ -2476,9 +2776,10 @@ function exportReportSummaryCsv(){
   var range=currentReportRange();
   if(range.error||range.locked){toast("Pilih periode laporan yang valid dulu.");return;}
   var data=reportData(range.start,range.end);
-  var prevEnd=addDays(range.start,-1),prevStart=addDays(prevEnd,-(range.days-1));
-  var prev=reportData(prevStart,prevEnd);
+  var prevRange=prevReportRange(range);
+  var prev=reportData(prevRange.start,prevRange.end);
   var rows=[["Laporan Penjualan",S.profile.store||"Toko Saya"],
+    ["Filter",reportModeLabel(range.mode||ui.reportMode)],
     ["Periode",range.label,fmtDate(range.start.getTime()),fmtDate(range.end.getTime()),range.days+" hari"],
     ["Basis","Penjualan pada tanggal transaksi; retur/refund mengurangi pada tanggal retur"],
     [],["Ringkasan","Nilai"],
@@ -2486,7 +2787,8 @@ function exportReportSummaryCsv(){
     ["Retur/refund",Math.round(data.refund)],["Jumlah retur",data.retCount],
     ["Jumlah transaksi",data.txCount],["Item terjual bersih",data.itemNet],
     ["Rata-rata belanja",Math.round(data.avg)],
-    [],["Perbandingan periode sebelumnya","Periode ini","Sebelumnya","Selisih","Perubahan"],
+    [],["Perbandingan dengan "+prevRange.label+" ("+fmtDate(prevRange.start.getTime())+
+      " – "+fmtDate(prevRange.end.getTime())+")","Periode ini","Sebelumnya","Selisih","Perubahan"],
     ["Omzet bersih",Math.round(data.net),Math.round(prev.net),
       Math.round(data.net-prev.net),fmtPctChange(data.net,prev.net)],
     ["Jumlah transaksi",data.txCount,prev.txCount,data.txCount-prev.txCount,
@@ -2498,6 +2800,17 @@ function exportReportSummaryCsv(){
   else rows.push([],["Laba kotor",Math.round(data.profit)],
     ["Margin laba kotor %",data.netRevenueExTax>0
       ?Math.round(data.profit/data.netRevenueExTax*1000)/10:""]);
+  if(range.mode==="tahunan"){
+    var modalComplete=!Object.keys(data.modalMissingNames).length;
+    rows.push([],["Rincian 12 bulan "+range.start.getFullYear(),"Omzet bersih",
+      "Transaksi","Retur/refund","Laba kotor"]);
+    yearlyMonths(range.start.getFullYear()).forEach(function(m){
+      if(m.future)rows.push([m.name,"belum berjalan","","",""]);
+      else rows.push([m.name,Math.round(m.data.net),m.data.txCount,
+        Math.round(m.data.refund),
+        modalComplete?Math.round(m.data.profit):"modal belum lengkap"]);
+    });
+  }
   rows.push([],["Per metode pembayaran (bersih)","Penjualan","Refund","Bersih","Transaksi"]);
   ["Tunai","QRIS","Transfer","Debit"].forEach(function(m){
     var x=data.byMethod[m];
@@ -2971,7 +3284,7 @@ function renderProfil(){
   '</div><button type="button" class="btn primary" data-action="form-submit" data-form="profileForm">'+icon("save")+"Simpan Profil</button></form></div>"+
 
   '<h2 style="font-size:19px;margin:26px 0 6px">Paket Free &amp; Pro</h2>'+
-  '<p class="muted mb">Free gratis selamanya: '+FREE_PRODUCT_LIMIT+' produk, pelanggan tanpa batas, <b>laporan dasar</b> (rentang maks. 31 hari), banner sponsor kecil hanya di Beranda. Pro untuk produk tanpa batas, tanpa banner sponsor, dan <b>laporan lanjutan</b> (tahunan, perbandingan, laba, ekspor) — dari situlah pemilik aplikasi dapat penghasilan, tanpa mengganggu transaksi kasir.</p>'+
+  '<p class="muted mb">Free gratis selamanya: '+FREE_PRODUCT_LIMIT+' produk, pelanggan tanpa batas, <b>laporan dasar</b> (filter Harian, Bulanan, Rentang Tanggal maks. 31 hari), banner sponsor kecil hanya di Beranda. Pro untuk produk tanpa batas, tanpa banner sponsor, dan <b>laporan lanjutan</b> (analisis Tahunan 12 bulan, rentang bebas, laba, ekspor) — dari situlah pemilik aplikasi dapat penghasilan, tanpa mengganggu transaksi kasir.</p>'+
   '<div class="plans mb">'+planCards()+'</div>'+
 
   adGuideHtml()+
@@ -3040,8 +3353,8 @@ function renderProfil(){
   updateAdCalc();
 }
 function planCards(){
-  var freeFeats=["Kasir & transaksi tanpa batas","Tahan keranjang & scan barcode kamera","Maksimal "+FREE_PRODUCT_LIMIT+" produk","Pelanggan tanpa batas — cari nama / no. WA","Retur sebagian + refund & struk retur","Laporan dasar: Hari Ini, Kemarin, 7 Hari, Bulan Ini/Lalu + rentang maks. 31 hari","Omzet bersih setelah retur, metode bayar, grafik harian, 5 produk terlaris","Data tersimpan otomatis di HP","Stok opname & cetak struk Bluetooth","Backup & impor data","Banner sponsor kecil di Beranda saja (tidak di kasir/struk)"];
-  var proFeats=["Semua fitur Free","Produk tanpa batas","Tanpa banner sponsor sama sekali","Laporan lanjutan: rentang bebas, tahunan & bulan tertentu","Perbandingan periode sebelumnya (naik/turun Rp & %)","Laba kotor & margin dari harga modal","Laporan per kategori, per kasir & pelanggan teratas","Ekspor CSV laporan/transaksi + rekap WhatsApp","Prioritas bantuan"];
+  var freeFeats=["Kasir & transaksi tanpa batas","Tahan keranjang & scan barcode kamera","Maksimal "+FREE_PRODUCT_LIMIT+" produk","Pelanggan tanpa batas — cari nama / no. WA","Retur sebagian + refund & struk retur","Laporan dasar: filter Harian, Bulanan (pilih bulan + banding bulan sebelumnya), Rentang Tanggal maks. 31 hari","Omzet bersih setelah retur, metode bayar, grafik, 5 produk terlaris","Data tersimpan otomatis di HP","Stok opname & cetak struk Bluetooth","Backup & impor data","Banner sponsor kecil di Beranda saja (tidak di kasir/struk)"];
+  var proFeats=["Semua fitur Free","Produk tanpa batas","Tanpa banner sponsor sama sekali","Analisis Tahunan: rincian 12 bulan, bulan terbaik/terendah, banding tahun sebelumnya","Rentang Tanggal bebas + perbandingan periode (naik/turun Rp & %)","Laba kotor & margin dari harga modal","Laporan per kategori, per kasir & pelanggan teratas","Ekspor CSV laporan/transaksi + rekap WhatsApp","Prioritas bantuan"];
   function card(name,price,per,feats,featured,btn){
     return '<div class="plan'+(featured?" featured":"")+'"><span class="badge '+(featured?"pro":"grey")+'">'+name+"</span>"+
     '<div class="price num">'+price+'</div><p class="muted small">'+per+"</p><ul>"+
@@ -3059,8 +3372,8 @@ function upgradeSheet(){
   '<p class="sub">Rp29.000/bulan atau Rp290.000/tahun. Produk tanpa batas (Free: '+FREE_PRODUCT_LIMIT+'), tanpa banner sponsor, laporan lanjutan, ekspor CSV. Laporan dasar tetap gratis di Free.</p>'+
   '<div class="kv"><span>Produk</span><b>Tanpa batas</b></div>'+
   '<div class="kv"><span>Banner sponsor di Beranda</span><b>Hilang</b></div>'+
-  '<div class="kv"><span>Laporan dasar (Free)</span><b>Maks. 31 hari</b></div>'+
-  '<div class="kv"><span>Laporan lanjutan (Pro)</span><b>Tahunan + perbandingan + laba</b></div>'+
+  '<div class="kv"><span>Laporan dasar (Free)</span><b>Harian · Bulanan · Rentang maks. 31 hari</b></div>'+
+  '<div class="kv"><span>Laporan lanjutan (Pro)</span><b>Tahunan 12 bulan + rentang bebas + laba</b></div>'+
   '<div class="kv"><span>Per kategori/kasir/pelanggan</span><b>Aktif</b></div>'+
   '<div class="kv"><span>Ekspor CSV & rekap WA</span><b>Aktif</b></div>'+
   '<div class="kv"><span>Pembayaran</span><b>QRIS · E-wallet · Transfer</b></div>'+
@@ -3185,15 +3498,68 @@ document.addEventListener("click",function(e){
   else if(a==="goto-riwayat"){ui.kasirTab="riwayat";switchView("kasir");}
   else if(a==="goto-retur"){ui.kasirTab="retur";switchView("kasir");}
   else if(a==="goto-laporan"){ui.kasirTab="laporan";switchView("kasir");}
-  else if(a==="report-preset"){ui.reportPreset=el.getAttribute("data-preset");renderKasir();}
+  else if(a==="report-mode"){
+    ensureReportDefaults();
+    ui.reportMode=el.getAttribute("data-mode");
+    if(ui.reportMode==="harian"){
+      if(["hari-ini","kemarin","7-hari"].indexOf(ui.reportPreset)<0)
+        ui.reportPreset="hari-ini";
+    }else if(ui.reportMode==="bulanan"){
+      ui.reportPreset="bulan-tertentu";
+    }else if(ui.reportMode==="tahunan"){
+      ui.reportPreset="tahun-tertentu";
+    }else if(ui.reportMode==="rentang"){
+      if(!ui.reportFrom||!ui.reportTo){
+        var t=new Date();
+        ui.reportFrom=dateInputValue(new Date(t.getFullYear(),t.getMonth(),1));
+        ui.reportTo=dateInputValue(t);
+      }
+      ui.reportPreset="custom";
+    }
+    renderKasir();
+  }
+  else if(a==="report-preset"){
+    ensureReportDefaults();
+    var preset=el.getAttribute("data-preset"),now=new Date();
+    if(preset==="bulan-ini"){
+      ui.reportMode="bulanan";
+      setReportMonth(now.getFullYear(),now.getMonth());
+      ui.reportPreset="bulan-tertentu";
+    }else if(preset==="bulan-lalu"){
+      ui.reportMode="bulanan";
+      setReportMonth(now.getFullYear(),now.getMonth()-1);
+      ui.reportPreset="bulan-tertentu";
+    }else if(preset==="tahun-ini"){
+      ui.reportMode="tahunan";ui.reportYear=now.getFullYear();
+      ui.reportPreset="tahun-tertentu";
+    }else if(preset==="bulan-tertentu"){
+      ui.reportMode="bulanan";ui.reportPreset="bulan-tertentu";
+    }else{
+      ui.reportMode="harian";ui.reportPreset=preset;
+    }
+    renderKasir();
+  }
+  else if(a==="report-month-step"){
+    var parts=reportMonthParts();
+    setReportMonth(parts.y,parts.m+Number(el.getAttribute("data-dir")||0));
+    ui.reportMode="bulanan";ui.reportPreset="bulan-tertentu";renderKasir();
+  }
+  else if(a==="report-year-step"){
+    ensureReportDefaults();
+    ui.reportYear=Number(ui.reportYear)+Number(el.getAttribute("data-dir")||0);
+    ui.reportMode="tahunan";ui.reportPreset="tahun-tertentu";renderKasir();
+  }
   else if(a==="report-custom-apply"){
     ui.reportFrom=$("reportFromInp")?$("reportFromInp").value:"";
     ui.reportTo=$("reportToInp")?$("reportToInp").value:"";
-    ui.reportPreset="custom";renderKasir();
+    ui.reportMode="rentang";ui.reportPreset="custom";renderKasir();
+    var rr2=currentReportRange();
+    if(rr2.locked)toast("Rentang lebih dari "+FREE_REPORT_MAX_DAYS+
+      " hari adalah fitur Pro. Di Free pakai filter Bulanan ya.");
   }
   else if(a==="report-month-apply"){
-    ui.reportMonth=$("reportMonthInp")?$("reportMonthInp").value:"";
-    ui.reportPreset="bulan-tertentu";renderKasir();
+    ui.reportMonth=$("reportMonthInp")?$("reportMonthInp").value:ui.reportMonth;
+    ui.reportMode="bulanan";ui.reportPreset="bulan-tertentu";renderKasir();
   }
   else if(a==="export-report-csv")exportReportCsv();
   else if(a==="export-report-summary-csv")exportReportSummaryCsv();
@@ -3448,9 +3814,10 @@ document.addEventListener("click",function(e){
   else if(a==="opname-reset"){ui.opnameDraft={};renderOpname();}
   else if(a==="opname-save")saveOpname();
   else if(a==="upgrade")upgradeSheet();
-  else if(a==="plan-pro-demo"){S.plan="pro";closeSheet();renderAll();toast("Paket Pro aktif (demo). Selamat mencoba!");}
+  else if(a==="plan-pro-demo"){S.plan="pro";closeSheet();renderAll();
+    toast("Paket Pro aktif (demo). Filter Tahunan & Rentang Tanggal bebas sudah terbuka di Laporan!");}
   else if(a==="plan-free"){
-    confirmDialog("Kembali ke Free?","Laporan lanjutan Pro (tahunan, perbandingan, laba, ekspor CSV) akan terkunci lagi. Laporan dasar Free tetap bisa dipakai dan data kamu tetap aman.","Kembali ke Free",function(){
+    confirmDialog("Kembali ke Free?","Analisis Tahunan, rentang bebas, laba, dan ekspor CSV akan terkunci lagi. Filter Harian, Bulanan, dan Rentang Tanggal maks. 31 hari tetap bisa dipakai dan data kamu tetap aman.","Kembali ke Free",function(){
       S.plan="free";renderAll();toast("Kembali ke paket Free.");
     });
   }
@@ -3496,6 +3863,8 @@ document.addEventListener("input",function(e){
       renderKasir();setCartOpen(true);
       var c=$("cashInp");if(c){c.focus();c.setSelectionRange(c.value.length,c.value.length);}
     },450);}
+  else if(id==="reportFromInp")ui.reportFrom=e.target.value;
+  else if(id==="reportToInp")ui.reportTo=e.target.value;
   else if(id==="adUsers"||id==="adViews"||id==="adRpm")updateAdCalc();
   else if(e.target.classList&&e.target.classList.contains("opname-inp")){
     var pid=e.target.getAttribute("data-id");
@@ -3513,6 +3882,18 @@ document.addEventListener("change",function(e){
   if(e.target.id==="importFile"&&e.target.files&&e.target.files[0]){
     importBackup(e.target.files[0]);e.target.value="";
   }
+  else if(e.target.id==="reportMonthSel"||e.target.id==="reportMonthYearSel"){
+    var mp=reportMonthParts();
+    var mSel=$("reportMonthSel"),ySel=$("reportMonthYearSel");
+    setReportMonth(ySel?Number(ySel.value):mp.y,mSel?Number(mSel.value):mp.m);
+    ui.reportMode="bulanan";ui.reportPreset="bulan-tertentu";renderKasir();
+  }
+  else if(e.target.id==="reportYearSel"){
+    ui.reportYear=Number(e.target.value)||new Date().getFullYear();
+    ui.reportMode="tahunan";ui.reportPreset="tahun-tertentu";renderKasir();
+  }
+  else if(e.target.id==="reportFromInp")ui.reportFrom=e.target.value;
+  else if(e.target.id==="reportToInp")ui.reportTo=e.target.value;
   else if(e.target.id&&e.target.id.indexOf("returnCond-")===0&&ui.returnDraft){
     ui.returnDraft.cond[Number(e.target.id.slice("returnCond-".length))]=e.target.value;
   }
