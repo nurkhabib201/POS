@@ -235,6 +235,12 @@ body.cart-open .cartfab{display:none!important}
   border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .header-preview .mark{width:48px;height:48px;border-radius:14px;overflow:hidden;flex:none;background:var(--brand)}
 .header-preview .mark img{width:100%;height:100%;object-fit:cover;display:block}
+/* logo upload (bukan bawaan W): latar putih + contain supaya logo
+   transparan/gelap tetap terlihat, tidak tertutup hijau */
+.brand .mark.custom,.topbar .mark.custom,.header-preview .mark.custom{
+  background:#fff;border:1px solid var(--line);padding:4px}
+.brand .mark.custom img,.topbar .mark.custom img,.header-preview .mark.custom img{
+  object-fit:contain;filter:none}
 .header-preview b{display:block;line-height:1.2;overflow-wrap:anywhere}
 .header-preview span{font-size:12.5px;color:var(--muted)}
 .header-preview .spacer{flex:1}
@@ -1696,6 +1702,9 @@ function renderNav(){
   }).join("");
   var logoImg='<img src="'+esc(headerLogoSrc())+'" alt="">';
   $("brandMark").innerHTML=logoImg;$("topMark").innerHTML=logoImg;
+  var logoCustom=validLogoDataUrl(S.profile.headerLogo);
+  $("brandMark").classList.toggle("custom",logoCustom);
+  $("topMark").classList.toggle("custom",logoCustom);
   var fav=document.querySelector('link[rel="icon"]');
   if(fav&&fav.getAttribute("href")!==headerLogoSrc())fav.href=headerLogoSrc();
   var appleIcon=document.querySelector('link[rel="apple-touch-icon"]');
@@ -3542,7 +3551,7 @@ function photoLogoCardHtml(p){
   var receiptCustom=validLogoDataUrl(p.receiptLogo);
   return '<div id="photoLogoCard">'+
   '<div class="photo-panel" style="margin-top:0"><h3>'+icon("phone")+' Header</h3>'+
-  '<div class="header-preview" style="margin-top:10px"><div class="mark"><img data-header-logo-img src="'+
+  '<div class="header-preview" style="margin-top:10px"><div class="mark'+(headerCustom?" custom":"")+'"><img data-header-logo-img src="'+
     esc(headerLogoSrc())+'" alt="Foto header"></div>'+
   '<div><b>'+esc(p.store||"POS UMKM")+"</b><span>"+
     (S.plan==="pro"?"Paket Pro":"Paket Free")+"</span></div></div>"+
