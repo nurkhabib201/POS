@@ -211,6 +211,24 @@ body.cart-open .cartfab{display:none!important}
 .kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
 .kv:last-child{border-bottom:0}
 .mt{margin-top:16px}.mb{margin-bottom:16px}
+.adslot{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px dashed var(--line);
+  border-radius:var(--radius);padding:13px 15px;margin-bottom:16px}
+.adslot .adtag{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--muted);
+  border:1px solid var(--line);border-radius:6px;padding:3px 7px;flex:none}
+.adslot .grow{flex:1;min-width:0}.adslot b{font-size:14px}
+.adslot p{font-size:12.5px;color:var(--muted)}
+.cust-results{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+.cust-results:empty{display:none}
+.cust-pick{display:flex;align-items:center;gap:11px;text-align:left;background:var(--surface);border:0;
+  border-bottom:1px solid var(--line);padding:11px 13px;width:100%}
+.cust-pick:last-child{border-bottom:0}
+.cust-pick:hover,.cust-pick:focus-visible{background:var(--brand-soft)}
+.cust-pick .avatar{width:36px;height:36px;border-radius:10px;font-size:14px}
+.cust-pick .grow{flex:1;min-width:0}.cust-pick b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust-note{padding:11px 13px;font-size:13px;color:var(--muted);background:var(--surface2)}
+.cust-selected{display:flex;align-items:center;gap:11px;background:var(--brand-soft);
+  border:1px solid var(--brand);border-radius:12px;padding:11px 13px;margin-top:6px}
+.cust-selected .grow{flex:1;min-width:0}.cust-selected b{display:block}
 
 /* ---------- mobile ---------- */
 @media(max-width:900px){
@@ -428,6 +446,7 @@ var ICONS={
 function icon(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+"</svg>";}
 
 /* ================= data ================= */
+var FREE_PRODUCT_LIMIT=100; /* Free: 100 produk. Pelanggan tanpa batas (data lokal, kasir harus cepat). */
 var seq=100;
 function uid(p){seq++;return p+"-"+Date.now().toString(36)+seq;}
 function sampleProducts(){
@@ -521,7 +540,7 @@ function freshState(withSample){
 var S=freshState(true);
 var ui={view:"home",masterTab:"produk",kasirTab:"kasir",masterQ:"",masterCat:"Semua",
   kasirQ:"",kasirCat:"Semua",riwayatQ:"",opnameQ:"",cart:[],payMethod:"Tunai",
-  customerId:"",customerName:"",customerPhone:"",cashierName:"",discount:0,cash:"",opnameDraft:{},printerName:""};
+  customerId:"",customerName:"",customerPhone:"",customerQ:"",masterCustomerQ:"",adDismissed:false,cashierName:"",discount:0,cash:"",opnameDraft:{},printerName:""};
 var printerChar=null;
 
 /* ================= util ================= */
@@ -562,6 +581,70 @@ function cartTotals(){
   var sub=cartSubtotal(),disc=Math.min(Math.max(0,Number(ui.discount)||0),sub);
   var taxBase=sub-disc,tax=Math.round(taxBase*(Number(S.profile.tax)||0)/100);
   return{sub:sub,disc:disc,tax:tax,total:taxBase+tax};
+}
+
+/* Pencarian pelanggan cepat: nama ATAU nomor telepon/WA.
+   Nomor dinormalkan (62/ +62 / spasi / strip dianggap sama) dan
+   cukup ketik beberapa digit terakhir. Hasil dibatasi 8 supaya
+   tetap ringan walau pelanggan ribuan. */
+function digitsOnly(v){return String(v||"").replace(/\D/g,"");}
+function normPhone(v){var d=digitsOnly(v);
+  if(d.indexOf("62")===0)d="0"+d.slice(2);
+  else if(d.charAt(0)==="8")d="0"+d;
+  return d;}
+function customerScore(c,q,qDigits){
+  var name=(c.name||"").toLowerCase(),phone=normPhone(c.phone),score=-1;
+  if(qDigits.length>=3&&phone){
+    if(phone===qDigits)score=Math.max(score,100);
+    else if(phone.slice(-qDigits.length)===qDigits)score=Math.max(score,90);
+    else if(phone.indexOf(qDigits)>=0)score=Math.max(score,70);
+  }
+  if(q){
+    if(name===q)score=Math.max(score,95);
+    else if(name.indexOf(q)===0)score=Math.max(score,85);
+    else if(name.split(/\s+/).some(function(w){return w.indexOf(q)===0;}))score=Math.max(score,75);
+    else if(name.indexOf(q)>=0)score=Math.max(score,60);
+  }
+  return score;
+}
+function searchCustomers(query,limit){
+  var q=String(query||"").trim().toLowerCase();
+  var qDigits=normPhone(query);
+  if(!q)return[];
+  return S.customers.map(function(c){return{c:c,score:customerScore(c,q,qDigits)};})
+    .filter(function(x){return x.score>=0;})
+    .sort(function(a,b){return b.score-a.score||a.c.name.localeCompare(b.c.name);})
+    .slice(0,limit||8).map(function(x){return x.c;});
+}
+function customerPickRow(c){
+  return '<button type="button" class="cust-pick" data-action="customer-pick" data-id="'+c.id+'">'+
+   '<span class="avatar">'+esc((c.name||"?").charAt(0).toUpperCase())+'</span>'+
+   '<span class="grow"><b>'+esc(c.name)+'</b><span class="muted small num">'+esc(c.phone||"tanpa nomor")+
+   (c.note?" · "+esc(c.note):"")+'</span></span>'+icon("check")+"</button>";
+}
+function customerResultsHtml(){
+  var q=ui.customerQ.trim();
+  if(!q)return '<div class="cust-note">'+num(S.customers.length)+
+    ' pelanggan terdaftar. Ketik <b>nama</b> atau <b>nomor WA</b> (cukup 4 digit terakhir) — tidak perlu scroll daftar.</div>';
+  var hits=searchCustomers(q,8);
+  if(hits.length)return hits.map(customerPickRow).join("")+
+    (hits.length===8?'<div class="cust-note">Menampilkan 8 hasil teratas — ketik lebih lengkap untuk mempersempit.</div>':"");
+  return '<div class="cust-note">Tidak ketemu “'+esc(q)+'”. Periksa ejaan/nomornya, isi manual di bawah, atau simpan sebagai pelanggan baru.</div>'+
+   (q.length>=3?'<button type="button" class="cust-pick" data-action="customer-quick-add"><span class="avatar">'+icon("plus")+
+    '</span><span class="grow"><b>Simpan “'+esc(q)+'” sebagai pelanggan baru</b>'+
+    '<span class="muted small">Langsung terpilih untuk transaksi ini</span></span></button>':"");
+}
+/* Iklan kecil paket Free: HANYA di Beranda. Tidak pernah di kasir,
+   keranjang, pembayaran, atau struk — transaksi tidak terganggu.
+   Isi slot ini bisa diganti sponsor/AdSense saat aplikasi diterbitkan;
+   paket Pro menghilangkan iklan sepenuhnya. */
+function adSlotHtml(){
+  if(S.plan==="pro"||ui.adDismissed)return "";
+  return '<div class="adslot" aria-label="Iklan"><span class="adtag">IKLAN</span>'+
+   '<div class="grow"><b>Ruang sponsor untuk UMKM lokal</b>'+
+   '<p>Iklan kecil ini hanya tampil di Beranda paket Free — tidak di kasir atau struk. Pro = tanpa iklan.</p></div>'+
+   '<button type="button" class="btn sm amber" data-action="upgrade">Hilangkan</button>'+
+   '<button type="button" class="iconbtn" aria-label="Tutup iklan untuk sesi ini" data-action="ad-dismiss">'+icon("x")+"</button></div>";
 }
 
 /* ================= navigasi ================= */
@@ -648,6 +731,7 @@ function renderHome(){
     quickBtn("profil","printer","Printer Bluetooth","Hubungkan printer struk")+
     quickBtn("profil","crown","Free vs Pro","Lihat paket langganan")+
   "</div>"+
+  adSlotHtml()+
   '<div class="cols2"><div class="card"><div class="sec-title"><h2>Penjualan 7 hari terakhir</h2>'+
     '<span class="badge">'+rp(days.reduce(function(a,d){return a+d.sum;},0))+'</span></div>'+
     '<div class="chart">'+days.map(function(d){
@@ -707,7 +791,9 @@ function masterProduk(){
     return (ui.masterCat==="Semua"||p.category===ui.masterCat)&&
       (p.name.toLowerCase().indexOf(q)>=0||(p.code||"").toLowerCase().indexOf(q)>=0);});
   var limitNote=S.plan==="free"
-    ?'<p class="muted small mb">Paket Free: '+S.products.length+' dari 50 produk. <button type="button" class="btn sm" data-action="upgrade">Upgrade Pro untuk tanpa batas</button></p>'
+    ?'<p class="muted small mb">Paket Free: <b>'+S.products.length+' dari '+FREE_PRODUCT_LIMIT+' produk</b>'+
+      (S.products.length>=FREE_PRODUCT_LIMIT?' — batas tercapai.':'')+
+      ' <button type="button" class="btn sm" data-action="upgrade">Upgrade Pro: produk tanpa batas + tanpa iklan</button></p>'
     :'<p class="muted small mb">Paket Pro: produk tanpa batas ('+S.products.length+' produk).</p>';
   return '<div class="toolbar"><div class="searchbar">'+icon("search")+
     '<input class="input" id="masterQ" type="search" placeholder="Cari nama produk atau kode…" value="'+esc(ui.masterQ)+'" aria-label="Cari produk"></div></div>'+
@@ -734,14 +820,30 @@ function masterKategori(){
     '<button type="button" class="iconbtn" aria-label="Hapus kategori '+esc(c)+'" data-action="category-del" data-cat="'+esc(c)+'">'+icon("trash")+"</button></div>";
   }).join("")+"</div>":'<div class="empty">'+icon("tag")+"<b>Belum ada kategori</b>Tambah kategori untuk mengelompokkan produk.</div>")+"</div>";
 }
-function masterPelanggan(){
-  return '<p class="muted small mb">Pelanggan bisa dipilih saat transaksi di kasir, dan namanya tercetak di struk.</p>'+
-  '<div class="card">'+(S.customers.length?'<div class="list">'+S.customers.map(function(c){
+function masterCustomerListHtml(){
+  var q=ui.masterCustomerQ.trim();
+  var list=q?searchCustomers(q,50):S.customers.slice(0,50);
+  if(!S.customers.length)
+    return '<div class="empty">'+icon("users")+"<b>Belum ada pelanggan</b>Tambah pelanggan langganan tokomu di sini.</div>";
+  if(!list.length)
+    return '<div class="empty">'+icon("search")+"<b>Tidak ketemu</b>Tidak ada pelanggan dengan nama/nomor “"+esc(q)+"”.</div>";
+  return '<div class="list">'+list.map(function(c){
     return '<div class="row"><div class="avatar">'+esc(c.name.charAt(0))+'</div><div class="grow"><b>'+esc(c.name)+'</b>'+
-    '<span class="muted small">'+esc(c.phone||"-")+(c.note?" · "+esc(c.note):"")+'</span></div>'+
+    '<span class="muted small num">'+esc(c.phone||"-")+(c.note?" · "+esc(c.note):"")+'</span></div>'+
     '<button type="button" class="iconbtn" aria-label="Edit pelanggan" data-action="customer-edit" data-id="'+c.id+'">'+icon("edit")+"</button>"+
     '<button type="button" class="iconbtn" aria-label="Hapus pelanggan" data-action="customer-del" data-id="'+c.id+'">'+icon("trash")+"</button></div>";
-  }).join("")+"</div>":'<div class="empty">'+icon("users")+"<b>Belum ada pelanggan</b>Tambah pelanggan langganan tokomu di sini.</div>")+"</div>";
+  }).join("")+"</div>"+
+  (S.customers.length>list.length?'<p class="muted small mt">Menampilkan '+list.length+' dari '+num(S.customers.length)+
+    ' pelanggan — ketik nama atau nomor WA untuk mempersempit.</p>':"");
+}
+function masterPelanggan(){
+  return '<p class="muted small mb">Pelanggan <b>tanpa batas</b> di semua paket. Di kasir, pelanggan dicari dengan mengetik '+
+  '<b>nama atau nomor WA</b> (cukup 4 digit terakhir), jadi tetap cepat walau pelanggan ribuan.</p>'+
+  '<div class="toolbar"><div class="searchbar">'+icon("search")+
+  '<input class="input" id="masterCustomerQ" type="search" placeholder="Cari nama atau nomor WA pelanggan…" value="'+
+  esc(ui.masterCustomerQ)+'" aria-label="Cari pelanggan berdasarkan nama atau nomor telepon"></div>'+
+  '<span class="badge">'+num(S.customers.length)+' pelanggan</span></div>'+
+  '<div class="card" id="masterCustomerList">'+masterCustomerListHtml()+"</div>";
 }
 function productForm(p){
   var isNew=!p;p=p||{name:"",code:"",category:S.categories[0]||"",buy:"",sell:"",stock:"",unit:"pcs",minStock:5};
@@ -818,6 +920,21 @@ function kasirMain(){
   (cartCount()?'<button type="button" class="cartfab" data-action="cart-open">'+icon("cart")+
     cartCount()+' item<span class="total num">'+rp(t.total)+"</span></button>":"");
 }
+function customerPickerHtml(){
+  var sel=S.customers.find(function(c){return c.id===ui.customerId;});
+  if(sel){
+    return '<div class="f mt" style="margin-bottom:14px"><span style="font-size:13px;font-weight:700">Pelanggan</span>'+
+     '<div class="cust-selected"><span class="avatar" style="width:36px;height:36px;border-radius:10px;font-size:14px">'+
+     esc(sel.name.charAt(0).toUpperCase())+'</span><span class="grow"><b>'+esc(sel.name)+'</b>'+
+     '<span class="muted small num">'+esc(sel.phone||"tanpa nomor")+'</span></span>'+
+     '<button type="button" class="btn sm" data-action="customer-clear">Ganti / Umum</button></div></div>';
+  }
+  return '<label class="f mt">Pelanggan — cari nama / no. WA'+
+   '<span class="searchbar" style="display:block;margin-top:6px">'+icon("search")+
+   '<input class="input" id="customerSearchInp" type="search" autocomplete="off" value="'+esc(ui.customerQ)+
+   '" placeholder="Ketik nama atau nomor, mis. Budi / 0001" aria-label="Cari pelanggan berdasarkan nama atau nomor telepon"></span></label>'+
+   '<div class="cust-results" id="customerResults" style="margin:-6px 0 14px">'+customerResultsHtml()+"</div>";
+}
 function cartPanel(t){
   var cash=Number(ui.cash)||0,change=cash-t.total;
   var items=ui.cart.map(function(c){
@@ -833,11 +950,8 @@ function cartPanel(t){
   (ui.cart.length?'<button type="button" class="btn sm danger" data-action="cart-clear">Kosongkan</button>':"")+
   '<button type="button" class="iconbtn cart-close-x" aria-label="Tutup keranjang" data-action="cart-close">'+icon("x")+"</button></span></div>"+
   (ui.cart.length?items:'<div class="empty" style="padding:26px 10px">'+icon("cart")+"<b>Keranjang kosong</b>Ketuk produk untuk mulai transaksi.</div>")+
-  '<label class="f mt">Pelanggan<select class="input" id="customerSel">'+
-    '<option value="">Umum</option>'+S.customers.map(function(c){
-      return '<option value="'+c.id+'"'+(ui.customerId===c.id?" selected":"")+">"+esc(c.name)+"</option>";}).join("")+
-  "</select></label>"+
-  '<label class="f">Nama pelanggan (opsional)<input class="input" id="custNameInp" value="'+esc(ui.customerName)+'" placeholder="Kosong = Umum" aria-label="Nama pelanggan"></label>'+
+  customerPickerHtml()+
+  '<label class="f">Atau isi manual — nama pelanggan (opsional)<input class="input" id="custNameInp" value="'+esc(ui.customerName)+'" placeholder="Kosong = Umum" aria-label="Nama pelanggan"></label>'+
   '<label class="f">No. WhatsApp pelanggan (opsional)<input class="input" id="custPhoneInp" inputmode="tel" value="'+esc(ui.customerPhone)+'" placeholder="08xxxxxxxxxx — struk WA langsung ke nomor ini" aria-label="Nomor WhatsApp pelanggan"></label>'+
   '<label class="f">Nama kasir<input class="input" id="cashierInp" value="'+esc(ui.cashierName||S.profile.cashier||S.profile.owner||"")+'" placeholder="Nama kasir yang melayani" aria-label="Nama kasir"></label>'+
   '<div class="totline"><span class="muted">Subtotal</span><span class="num">'+rp(t.sub)+"</span></div>"+
@@ -863,11 +977,13 @@ function cartPanel(t){
 function riwayatMain(){
   var q=ui.riwayatQ.toLowerCase();
   var list=S.transactions.filter(function(t){
+    var qd=normPhone(ui.riwayatQ);
     return t.invoice.toLowerCase().indexOf(q)>=0||t.method.toLowerCase().indexOf(q)>=0||
-      (t.customer||"").toLowerCase().indexOf(q)>=0;});
+      (t.customer||"").toLowerCase().indexOf(q)>=0||
+      (qd.length>=3&&normPhone(t.customerPhone).indexOf(qd)>=0);});
   var total=list.reduce(function(a,t){return a+t.total;},0);
   return '<div class="toolbar"><div class="searchbar">'+icon("search")+
-  '<input class="input" id="riwayatQ" type="search" placeholder="Cari nomor struk, metode, pelanggan…" value="'+esc(ui.riwayatQ)+'" aria-label="Cari riwayat transaksi"></div>'+
+  '<input class="input" id="riwayatQ" type="search" placeholder="Cari nomor struk, nama / no. WA pelanggan…" value="'+esc(ui.riwayatQ)+'" aria-label="Cari riwayat transaksi"></div>'+
   '<span class="badge">'+list.length+" transaksi · "+rp(total)+"</span></div>"+
   '<div class="card">'+(list.length?'<div class="list">'+list.map(txRow).join("")+"</div>"
    :'<div class="empty">'+icon("receipt")+"<b>Belum ada riwayat</b>Transaksi yang sudah dibayar akan tercatat di sini.</div>")+"</div>";
@@ -876,7 +992,7 @@ function laporanMain(){
   if(S.plan!=="pro"){
     return '<div class="card empty" style="padding:48px 22px">'+icon("crown")+
     "<b>Laporan lengkap adalah fitur Pro</b>Lihat produk terlaris, penjualan per metode bayar, dan ekspor laporan CSV.<br>"+
-    '<span class="muted">Paket Free tetap bisa kasir, stok opname, backup, dan cetak struk tanpa batas transaksi.</span>'+
+    '<span class="muted">Paket Free tetap bisa kasir tanpa batas transaksi, '+FREE_PRODUCT_LIMIT+' produk, pelanggan tanpa batas, stok opname, backup, dan cetak struk.</span>'+
     '<div class="mt"><button type="button" class="btn amber" data-action="upgrade">'+icon("crown")+"Upgrade ke Pro — Rp29.000/bulan</button></div></div>";
   }
   var all=S.transactions,total=all.reduce(function(a,t){return a+t.total;},0);
@@ -927,7 +1043,7 @@ function checkout(){
       return{id:p.id,name:p.name,price:p.sell,qty:c.qty};})};
   tx.items.forEach(function(i){prod(i.id).stock-=i.qty;});
   S.transactions.unshift(tx);
-  ui.cart=[];ui.discount=0;ui.cash="";ui.customerId="";ui.customerName="";ui.customerPhone="";
+  ui.cart=[];ui.discount=0;ui.cash="";ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";
   document.body.classList.remove("cart-open");
   renderKasir();renderNav();showReceipt(tx,true);
 }
@@ -1139,7 +1255,7 @@ function renderProfil(){
   '</div><button type="button" class="btn primary" data-action="form-submit" data-form="profileForm">'+icon("save")+"Simpan Profil</button></form></div>"+
 
   '<h2 style="font-size:19px;margin:26px 0 6px">Paket Free &amp; Pro</h2>'+
-  '<p class="muted mb">Free gratis selamanya untuk mulai jualan. Pro untuk usaha yang produk dan laporannya makin besar.</p>'+
+  '<p class="muted mb">Free gratis selamanya: '+FREE_PRODUCT_LIMIT+' produk, pelanggan tanpa batas, iklan kecil hanya di Beranda. Pro untuk produk tanpa batas, tanpa iklan, dan laporan lengkap — dari situlah pemilik aplikasi dapat penghasilan, tanpa mengganggu transaksi kasir.</p>'+
   '<div class="plans mb">'+planCards()+'</div>'+
 
   '<div class="cols2"><div class="card"><div class="sec-title"><h2>'+icon("bluetooth")+' Printer Bluetooth</h2></div>'+
@@ -1181,8 +1297,8 @@ function renderProfil(){
   '<button type="button" class="btn danger" data-action="reset-all">'+icon("trash")+"Reset Semua Data</button></div>";
 }
 function planCards(){
-  var freeFeats=["Kasir & transaksi tanpa batas","Maksimal 50 produk","Stok opname","Cetak struk Bluetooth","Backup & impor data","1 toko"];
-  var proFeats=["Semua fitur Free","Produk & pelanggan tanpa batas","Laporan penjualan lengkap","Produk terlaris & laba kotor","Ekspor laporan CSV","Prioritas bantuan"];
+  var freeFeats=["Kasir & transaksi tanpa batas","Maksimal "+FREE_PRODUCT_LIMIT+" produk","Pelanggan tanpa batas — cari nama / no. WA","Stok opname & cetak struk Bluetooth","Backup & impor data","Iklan kecil di Beranda saja (tidak di kasir/struk)"];
+  var proFeats=["Semua fitur Free","Produk tanpa batas","Tanpa iklan sama sekali","Laporan penjualan lengkap","Produk terlaris & laba kotor","Ekspor laporan CSV","Prioritas bantuan"];
   function card(name,price,per,feats,featured,btn){
     return '<div class="plan'+(featured?" featured":"")+'"><span class="badge '+(featured?"pro":"grey")+'">'+name+"</span>"+
     '<div class="price num">'+price+'</div><p class="muted small">'+per+"</p><ul>"+
@@ -1197,8 +1313,9 @@ function planCards(){
 }
 function upgradeSheet(){
   openSheet("<h2>Upgrade ke Pro</h2>"+
-  '<p class="sub">Rp29.000/bulan atau Rp290.000/tahun. Produk tanpa batas, laporan lengkap, ekspor CSV.</p>'+
-  '<div class="kv"><span>Produk &amp; pelanggan</span><b>Tanpa batas</b></div>'+
+  '<p class="sub">Rp29.000/bulan atau Rp290.000/tahun. Produk tanpa batas (Free: '+FREE_PRODUCT_LIMIT+'), tanpa iklan, laporan lengkap, ekspor CSV.</p>'+
+  '<div class="kv"><span>Produk</span><b>Tanpa batas</b></div>'+
+  '<div class="kv"><span>Iklan di Beranda</span><b>Hilang</b></div>'+
   '<div class="kv"><span>Laporan penjualan</span><b>Terlaris + laba kotor</b></div>'+
   '<div class="kv"><span>Ekspor CSV</span><b>Aktif</b></div>'+
   '<div class="kv"><span>Pembayaran</span><b>QRIS · E-wallet · Transfer</b></div>'+
@@ -1318,7 +1435,7 @@ document.addEventListener("click",function(e){
       var plan=S.plan,store=S.profile.store;
       S=freshState(false);S.plan=plan;S.profile.store=store;
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";
-      ui.customerId="";ui.customerName="";ui.customerPhone="";ui.cashierName="";
+      ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cashierName="";
       renderAll();toast("Data contoh dihapus. Selamat mulai!");
     });
   }
@@ -1327,7 +1444,7 @@ document.addEventListener("click",function(e){
       var plan=S.plan;
       S=freshState(true);S.plan=plan;
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";
-      ui.customerId="";ui.customerName="";ui.customerPhone="";ui.cashierName=S.profile.cashier;
+      ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cashierName=S.profile.cashier;
       switchView("home");toast("Data uji coba terisi. Silakan dicoba lagi!");
     });
   }
@@ -1336,7 +1453,7 @@ document.addEventListener("click",function(e){
   else if(a==="kasir-tab"){ui.kasirTab=el.getAttribute("data-tab");renderKasir();}
   else if(a==="kasir-cat"){ui.kasirCat=el.getAttribute("data-cat");renderKasir();}
   else if(a==="product-new"){
-    if(S.plan==="free"&&S.products.length>=50){upgradeSheet();return;}
+    if(S.plan==="free"&&S.products.length>=FREE_PRODUCT_LIMIT){toast("Batas Free "+FREE_PRODUCT_LIMIT+" produk tercapai.");upgradeSheet();return;}
     if(!S.categories.length){toast("Tambah kategori dulu ya.");ui.masterTab="kategori";renderMaster();return;}
     productForm(null);
   }
@@ -1363,10 +1480,28 @@ document.addEventListener("click",function(e){
       S.categories=S.categories.filter(function(c){return c!==cat;});renderAll();toast("Kategori dihapus.");
     });
   }
-  else if(a==="customer-new"){
-    if(S.plan==="free"&&S.customers.length>=20){upgradeSheet();return;}
-    customerForm(null);
+  else if(a==="customer-new")customerForm(null); /* pelanggan tanpa batas di semua paket */
+  else if(a==="customer-pick"){
+    var pc=S.customers.find(function(c){return c.id===id;});
+    if(pc){ui.customerId=pc.id;ui.customerName=pc.name;ui.customerPhone=pc.phone||"";ui.customerQ="";
+      renderKasir();setCartOpen(true);toast("Pelanggan: "+pc.name);}
   }
+  else if(a==="customer-clear"){
+    ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";
+    renderKasir();setCartOpen(true);
+    var cs=$("customerSearchInp");if(cs)cs.focus();
+  }
+  else if(a==="customer-quick-add"){
+    var qv=ui.customerQ.trim();if(!qv)return;
+    var qd2=digitsOnly(qv);
+    var nc=qd2.length>=8&&qd2.length>=qv.replace(/[^0-9]/g,"").length&&/^[+0-9\s-]+$/.test(qv)
+      ?{id:uid("cst"),name:(ui.customerName||"").trim()||("Pelanggan "+qv),phone:qv,note:""}
+      :{id:uid("cst"),name:qv,phone:(ui.customerPhone||"").trim(),note:""};
+    S.customers.unshift(nc);S.sample=false;
+    ui.customerId=nc.id;ui.customerName=nc.name;ui.customerPhone=nc.phone;ui.customerQ="";
+    renderKasir();setCartOpen(true);toast("Pelanggan baru tersimpan: "+nc.name);
+  }
+  else if(a==="ad-dismiss"){ui.adDismissed=true;renderHome();}
   else if(a==="customer-edit")customerForm(S.customers.find(function(c){return c.id===id;}));
   else if(a==="customer-del"){
     confirmDialog("Hapus pelanggan?","Data pelanggan ini akan dihapus.","Hapus",function(){
@@ -1455,8 +1590,12 @@ document.addEventListener("input",function(e){
     var n3=$("riwayatQ");n3.focus();n3.setSelectionRange(v3.length,v3.length);}
   else if(id==="opnameQ"){ui.opnameQ=e.target.value;var v4=e.target.value;renderOpname();
     var n4=$("opnameQ");n4.focus();n4.setSelectionRange(v4.length,v4.length);}
-  else if(id==="custNameInp")ui.customerName=e.target.value;
-  else if(id==="custPhoneInp")ui.customerPhone=e.target.value;
+  else if(id==="customerSearchInp"){ui.customerQ=e.target.value;
+    var cr=$("customerResults");if(cr)cr.innerHTML=customerResultsHtml();}
+  else if(id==="masterCustomerQ"){ui.masterCustomerQ=e.target.value;
+    var ml=$("masterCustomerList");if(ml)ml.innerHTML=masterCustomerListHtml();}
+  else if(id==="custNameInp"){ui.customerName=e.target.value;if(ui.customerId)ui.customerId="";}
+  else if(id==="custPhoneInp"){ui.customerPhone=e.target.value;if(ui.customerId)ui.customerId="";}
   else if(id==="cashierInp")ui.cashierName=e.target.value;
   else if(id==="discountInp"){ui.discount=e.target.value;
     clearTimeout(window.__discT);window.__discT=setTimeout(function(){
@@ -1481,10 +1620,6 @@ document.addEventListener("input",function(e){
   }
 });
 document.addEventListener("change",function(e){
-  if(e.target.id==="customerSel"){ui.customerId=e.target.value;
-    var sel=S.customers.find(function(c){return c.id===ui.customerId;});
-    ui.customerName=sel?sel.name:"";ui.customerPhone=sel?(sel.phone||""):"";
-    renderKasir();setCartOpen(true);}
   if(e.target.id==="importFile"&&e.target.files&&e.target.files[0]){
     importBackup(e.target.files[0]);e.target.value="";
   }
@@ -1540,6 +1675,15 @@ document.addEventListener("submit",function(e){
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape")closeSheet();
+  if(e.key==="Enter"&&e.target&&e.target.id==="customerSearchInp"){
+    e.preventDefault();
+    var hits=searchCustomers(ui.customerQ,1);
+    if(hits.length){ui.customerId=hits[0].id;ui.customerName=hits[0].name;
+      ui.customerPhone=hits[0].phone||"";ui.customerQ="";renderKasir();setCartOpen(true);
+      toast("Pelanggan: "+hits[0].name);}
+    else toast("Pelanggan tidak ketemu — isi manual atau simpan sebagai baru.");
+    return;
+  }
   if(e.key==="Enter"&&e.target&&e.target.form&&
      e.target.tagName!=="TEXTAREA"&&e.target.tagName!=="SELECT"&&e.target.tagName!=="BUTTON"){
     e.preventDefault();handleFormSubmit(e.target.form);

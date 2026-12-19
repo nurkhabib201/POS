@@ -22,8 +22,8 @@ Aplikasi Point of Sale (POS) gratis untuk UMKM Indonesia, dibuat sebagai satu fi
 
 ## Paket
 
-- **Free** — gratis untuk UMKM.
-- **Pro** — fitur laporan dan fitur lanjutan (pembayaran bulanan, dalam pengembangan).
+- **Free** — gratis untuk UMKM, maksimal 100 produk, pelanggan tanpa batas, dengan slot sponsor kecil hanya di Beranda (tidak pernah di kasir/transaksi).
+- **Pro** — Rp29.000/bulan (contoh harga): produk tanpa batas, tanpa iklan, laporan dan ekspor CSV (pembayaran bulanan dalam pengembangan).
 
 ## Lisensi
 
