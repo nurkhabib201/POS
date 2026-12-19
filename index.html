@@ -639,6 +639,19 @@ body.locked #authGate{display:grid;place-items:center}
   border:1.5px dashed var(--brand);border-radius:14px;padding:16px 8px;margin:14px 0;user-select:all;overflow-wrap:anywhere}
 .checkline{display:flex;gap:10px;align-items:center;font-weight:700;margin:14px 0;cursor:pointer}
 .checkline input{width:23px;height:23px;flex:none;accent-color:var(--brand)}
+.switch-row{display:flex;align-items:center;gap:12px;cursor:pointer;padding:6px 0}
+.switch-row .grow{flex:1;min-width:0}
+.switch-row b{display:block}
+.switch-row span{font-size:13px;color:var(--muted)}
+.switch{position:relative;flex:none;width:52px;height:32px}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .15s ease;pointer-events:none}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .15s ease}
+.switch input:checked + i{background:var(--brand)}
+.switch input:checked + i::after{transform:translateX(20px)}
+.switch input:focus-visible + i{outline:3px solid var(--amber);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.switch i,.switch i::after{transition:none}}
 .top-logout{flex:none;padding:8px 11px!important}
 .top-logout svg{width:17px;height:17px}
 .bottomnav.kasir-nav{grid-template-columns:repeat(3,1fr)}
@@ -730,7 +743,8 @@ var ICONS={
  chevL:'<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>',
  chevR:'<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
- power:'<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>'
+ power:'<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
+ activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'
 };
 function icon(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+"</svg>";}
 
@@ -826,6 +840,7 @@ function freshState(withSample){
     transactions:withSample?sampleTransactions(products,customers,profile):[],
     returns:[], heldCarts:[], heldSeq:0, counters:{invoice:{},retur:{}}, lastBackupAt:null,
     auth:null, cloudBackup:{lastAt:null,lastRestoreAt:null},
+    stats:{enabled:true,installId:"",lastPingDay:""},
     opnames:withSample?[{id:"op-contoh-0",ts:yesterday.getTime(),
       checked:products.length,changed:2,value:-31000}]:[]
   };
@@ -1017,6 +1032,10 @@ function normalizeState(st){
   var rawCloud=(st&&st.cloudBackup&&typeof st.cloudBackup==="object")?st.cloudBackup:{};
   out.cloudBackup={lastAt:rawCloud.lastAt?numField(rawCloud.lastAt):null,
     lastRestoreAt:rawCloud.lastRestoreAt?numField(rawCloud.lastRestoreAt):null};
+  var rawStats=(st&&st.stats&&typeof st.stats==="object")?st.stats:{};
+  out.stats={enabled:rawStats.enabled!==false,
+    installId:/^[A-Za-z0-9-]{8,64}$/.test(strField(rawStats.installId))?rawStats.installId:"",
+    lastPingDay:/^\d{4}-\d{2}-\d{2}$/.test(strField(rawStats.lastPingDay))?rawStats.lastPingDay:""};
   return out;
 }
 function storagePayload(){
@@ -1181,6 +1200,53 @@ function syncNativeBanner(){
   if(nativeBannerShown!==show){nativeBannerShown=show;
     try{bridge.setBannerVisible(show);}catch(e){nativeBannerShown=null;}}
 }
+/* ================= statistik anonim (dashboard pemilik) =================
+   Maksimal 1x/hari, hanya setelah login dan saat online. Yang dikirim
+   hanya install_id acak lokal, versi, paket, platform. Tanpa nama
+   toko/pengguna, data transaksi, atau lokasi. Gagal = diam saja,
+   aplikasi tetap jalan offline. Admin bisa mematikan di Setting. */
+var APP_VERSION="1.0";
+var statsPingSentDay=""; /* penjaga sesi ini: jangan dobel walau data dimuat ulang */
+function statsEnabled(){return !S.stats||S.stats.enabled!==false;}
+function ensureInstallId(){
+  if(!S.stats)S.stats={enabled:true,installId:"",lastPingDay:""};
+  if(/^[A-Za-z0-9-]{8,64}$/.test(S.stats.installId||""))return S.stats.installId;
+  var id="";
+  try{if(window.crypto&&crypto.randomUUID)id=crypto.randomUUID();}catch(e){}
+  if(!id){
+    id="";var hex="0123456789abcdef";
+    for(var i=0;i<32;i++)id+=hex[Math.floor(Math.random()*16)];
+    id=id.slice(0,8)+"-"+id.slice(8,12)+"-4"+id.slice(13,16)+"-"+
+      hex[8+Math.floor(Math.random()*4)]+id.slice(17,20)+"-"+id.slice(20,32);
+  }
+  S.stats.installId=id;
+  return id;
+}
+function maybePingStats(){
+  try{
+    if(!authSession||!statsEnabled())return;
+    if(typeof fetch!=="function")return;
+    if(navigator.onLine===false)return; /* offline: coba lagi saat online */
+    var d=new Date();
+    var today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
+      String(d.getDate()).padStart(2,"0");
+    if(statsPingSentDay===today)return;
+    if(S.stats&&S.stats.lastPingDay===today){statsPingSentDay=today;return;}
+    var installId=ensureInstallId();
+    /* tandai dulu sebelum kirim: maksimal 1x/hari walau gagal */
+    S.stats.lastPingDay=today;statsPingSentDay=today;
+    scheduleSave();
+    fetch("https://mikaylatech.web.id/api/pos/ping",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({install_id:installId,version:APP_VERSION,
+        plan:S.plan==="pro"?"pro":"free",
+        platform:nativeBridge()?"android":"web"}),
+      credentials:"omit",referrerPolicy:"no-referrer",keepalive:true
+    }).catch(function(){/* diam saja */});
+  }catch(e){/* diam saja */}
+}
+window.addEventListener("online",function(){maybePingStats();});
 function openSheet(html){if(!authSession&&!pendingRecovery)return;$("sheet").innerHTML=html;$("overlay").classList.add("open");syncNativeBanner();
   $("sheet").scrollTop=0; /* pratinjau struk: logo di atas harus langsung terlihat */
   var f=$("sheet").querySelector("input,select,textarea,button");
@@ -2144,6 +2210,7 @@ function startSession(user){
     if(ui.kasirTab!=="kasir"&&ui.kasirTab!=="riwayat")ui.kasirTab="kasir";
     switchView("kasir");
   }else switchView("home");
+  maybePingStats();
   toast("Halo, "+user.name+".");
 }
 function logout(){
@@ -2568,7 +2635,7 @@ function cloudBackupNow(){
   if(!S.cloudBackup)S.cloudBackup={lastAt:null,lastRestoreAt:null};
   S.cloudBackup.lastAt=S.lastBackupAt;
   var payload=JSON.stringify({app:"pos-umkm",version:4,
-    exportedAt:new Date().toISOString(),state:S});
+    exportedAt:new Date().toISOString(),state:backupStateCopy()});
   cloudFileId().then(function(fileId){
     var boundary="pos-umkm-"+Date.now();
     var metadata=fileId?{}:{name:"pos-umkm-backup.json",parents:["appDataFolder"]};
@@ -4343,9 +4410,14 @@ function renderProfil(){
   setGroup("pasang","phone","Pasang Aplikasi",installCardHtml())+
   setGroup("contoh","refresh","Data Contoh",contohBody)+
   setGroup("iklan","chart","Iklan",adGuideHtml())+
+  setGroup("statistik","activity","Statistik",
+    '<label class="switch-row"><span class="grow"><b>Statistik Anonim</b>'+
+    '<span>Hitung pengguna aktif. Tanpa data toko.</span></span>'+
+    '<span class="switch"><input type="checkbox" id="statsToggle" aria-label="Statistik Anonim"'+
+    (statsEnabled()?" checked":"")+'><i></i></span></label>')+
   '<button type="button" class="btn danger block" data-action="logout" style="margin-top:6px">'+
     icon("power")+"Logout · "+esc(sessionName())+"</button>"+
-  '<p class="ver-foot">POS UMKM v1.0</p>';
+  '<p class="ver-foot">POS UMKM v'+APP_VERSION+"</p>";
   updateAdCalc();
 }
 function planCards(){
@@ -4377,10 +4449,15 @@ function upgradeSheet(){
 }
 
 /* ================= backup & ekspor ================= */
+function backupStateCopy(){
+  var copy=JSON.parse(JSON.stringify(S));
+  if(copy.stats){delete copy.stats.installId;delete copy.stats.lastPingDay;}
+  return copy;
+}
 function exportBackup(){
   if(!isAdmin()){toast("Khusus Admin.");return;}
   S.lastBackupAt=Date.now();
-  var data={app:"pos-umkm",version:4,exportedAt:new Date().toISOString(),state:S};
+  var data={app:"pos-umkm",version:4,exportedAt:new Date().toISOString(),state:backupStateCopy()};
   var d=new Date();
   download("backup-pos-umkm-"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+
     String(d.getDate()).padStart(2,"0")+".json",JSON.stringify(data,null,2),"application/json");
@@ -5346,6 +5423,13 @@ document.addEventListener("change",function(e){
     e.target.value="";
   }
   else if(e.target.id==="sameLogoCheck")setSameLogo(e.target.checked);
+  else if(e.target.id==="statsToggle"){
+    if(!S.stats)S.stats={enabled:true,installId:"",lastPingDay:""};
+    S.stats.enabled=!!e.target.checked;
+    markDirtySave();
+    toast(S.stats.enabled?"Statistik aktif.":"Statistik mati.");
+    if(S.stats.enabled)maybePingStats();
+  }
   else if(e.target.id==="importFile"&&e.target.files&&e.target.files[0]){
     importBackup(e.target.files[0]);e.target.value="";
   }
