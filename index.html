@@ -592,6 +592,10 @@ input,select,textarea{font-size:16px}
 .bottomnav .navbadge{position:absolute;top:-16px;right:calc(50% - 34px);min-width:20px;height:20px;
   padding:0 5px;border-radius:999px;background:#f5b942;color:#3a2a05;font-size:11px;font-weight:900;
   display:grid;place-items:center}
+/* APK native: banner AdMob di bawah Beranda Free */
+body.native-banner .main{padding-bottom:calc(200px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.native-banner .bottomnav{bottom:68px}
+body.native-banner #toast{bottom:calc(224px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(max-width:370px){
   .kpi .val{font-size:17px}.quick button{font-size:12px;padding:11px 8px}
   .bottomnav button{font-size:10.5px}.paymethods button{font-size:12px;padding:10px 2px}
@@ -1103,12 +1107,30 @@ function fmtTime(ts){return new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minu
 var toastTimer=null;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
-function openSheet(html){$("sheet").innerHTML=html;$("overlay").classList.add("open");
+/* Bridge APK native (AdMob): ID iklan ada di APK, bukan di web ini.
+   Banner native hanya di Beranda paket Free; layar lain, modal
+   (pembayaran/struk), keranjang, dan Pro selalu false. */
+var nativeBannerShown=null,nativeBridgeRef=null;
+function nativeBridge(){try{var b=window.PosNative;
+  return (b&&typeof b.setBannerVisible==="function")?b:null;}catch(e){return null;}}
+function syncNativeBanner(){
+  var bridge=nativeBridge();
+  if(bridge!==nativeBridgeRef){nativeBridgeRef=bridge;nativeBannerShown=null;}
+  var show=!!bridge&&ui.view==="home"&&S.plan!=="pro"&&
+    !$("overlay").classList.contains("open")&&
+    !document.body.classList.contains("cart-open");
+  document.body.classList.toggle("native-banner",show);
+  if(!bridge)return;
+  var sp=$("sponsorSlot");if(sp)sp.remove(); /* jangan dobel dengan sponsor web */
+  if(nativeBannerShown!==show){nativeBannerShown=show;
+    try{bridge.setBannerVisible(show);}catch(e){nativeBannerShown=null;}}
+}
+function openSheet(html){$("sheet").innerHTML=html;$("overlay").classList.add("open");syncNativeBanner();
   $("sheet").scrollTop=0; /* pratinjau struk: logo di atas harus langsung terlihat */
   var f=$("sheet").querySelector("input,select,textarea,button");
   if(f){try{f.focus({preventScroll:true});}catch(e){f.focus();}}}
 function closeSheet(){if(typeof stopScanner==="function")stopScanner();
-  $("overlay").classList.remove("open");$("sheet").innerHTML="";}
+  $("overlay").classList.remove("open");$("sheet").innerHTML="";syncNativeBanner();}
 var confirmCb=null;
 function confirmDialog(title,msg,btnLabel,cb){
   confirmCb=cb;
@@ -1551,9 +1573,8 @@ function customerResultsHtml(){
    Paket Pro menghilangkan banner ini sepenuhnya, dan pengguna Free
    bisa menutupnya untuk sesi ini. Ini BUKAN iklan Google: link tujuan
    dikunci di kode ini (bukan isian Setting pengguna) supaya tidak bisa
-   diganti pengguna. Nanti kalau akun AdSense (web) / AdMob (Android)
-   disetujui, unit iklan Google bisa menggantikan slot sponsor ini —
-   panduannya ada di Setting. */
+   diganti pengguna. Di APK native slot ini digantikan banner AdMob
+   lewat bridge PosNative (lihat syncNativeBanner). */
 var SPONSOR={
  icon:"image",
  brand:"Tools Edit Foto Canvas Gratis",
@@ -1574,7 +1595,7 @@ function sponsorCreativeHtml(){
 function sponsorSlotHtml(force){
   /* force=true hanya untuk pratinjau di Setting; di Beranda banner
      hilang untuk paket Pro dan setelah ditutup pengguna. */
-  if(!force&&(S.plan==="pro"||ui.adDismissed))return "";
+  if(!force&&(S.plan==="pro"||ui.adDismissed||nativeBridge()))return "";
   return '<div class="sponsor"'+(force?"":' id="sponsorSlot"')+
    ' aria-label="Sponsor: '+esc(SPONSOR.brand)+'">'+
    '<div class="sponsor-head"><b>Sponsor</b>'+
@@ -1693,14 +1714,14 @@ function renderNav(){
 function switchView(v){
   ui.view=v;
   NAV.forEach(function(n){$("view-"+n.view).classList.toggle("active",n.view===v);});
-  renderNav();renderView(v);window.scrollTo({top:0});
+  renderNav();renderView(v);syncNativeBanner();window.scrollTo({top:0});
 }
 function renderView(v){
   if(v==="home")renderHome();else if(v==="master")renderMaster();
   else if(v==="kasir")renderKasir();else if(v==="opname")renderOpname();
   else if(v==="profil")renderProfil();
 }
-function renderAll(){renderNav();renderView(ui.view);scheduleSave();}
+function renderAll(){renderNav();renderView(ui.view);syncNativeBanner();scheduleSave();}
 
 /* ================= BERANDA ================= */
 function sameDay(ts,d){var x=new Date(ts);
@@ -1911,6 +1932,7 @@ function setCartOpen(open){
   var cp=$("cartPanel");
   if(cp)cp.classList.toggle("open",!!open);
   document.body.classList.toggle("cart-open",!!open);
+  syncNativeBanner();
 }
 function renderKasir(){
   var cartWasOpen=document.body.classList.contains("cart-open");
@@ -4378,6 +4400,7 @@ if(window.top===window.self&&/^https?:$/.test(location.protocol)&&
   catch(e){/* abaikan */}
 }
 initStorage(); /* muat data tersimpan di HP ini (kalau ada) */
+setInterval(syncNativeBanner,1000);
 switchView("home");
 </script>
 </body>
