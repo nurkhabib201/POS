@@ -447,6 +447,14 @@ label.btn{cursor:pointer}
 .home-group .set-body{padding-top:6px}
 .home-group .group-actions{display:flex;justify-content:flex-end;margin-bottom:2px}
 .ver-foot{text-align:center;color:var(--muted);font-size:12px;font-weight:600;margin:18px 0 4px}
+.update-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface);
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.update-info{flex:1;min-width:150px}
+.update-info b{display:block;font-size:14.5px}
+.update-status{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:1px}
+.update-status.latest{color:var(--green)}
+.update-status.available{color:var(--amber)}
+.update-status.error{color:var(--red)}
 /* ---------- mobile ---------- */
 @media(max-width:900px){
   .app{grid-template-columns:1fr}
@@ -1202,7 +1210,7 @@ function syncNativeBanner(){
 /* Statistik tidak dikirim ke mana pun dan tidak ada menunya di Setting.
    Field S.stats versi lama tetap dipertahankan saat data dimuat/backup
    (lihat normalizeState) supaya data lama tidak hilang. */
-var APP_VERSION="1.0";
+var APP_VERSION="1.0.4";
 function openSheet(html){if(!authSession&&!pendingRecovery)return;$("sheet").innerHTML=html;$("overlay").classList.add("open");syncNativeBanner();
   $("sheet").scrollTop=0; /* pratinjau struk: logo di atas harus langsung terlihat */
   var f=$("sheet").querySelector("input,select,textarea,button");
@@ -4311,7 +4319,7 @@ function renderProfil(){
   setGroup("contoh","refresh","Data Contoh",contohBody)+
   '<button type="button" class="btn danger block" data-action="logout" style="margin-top:6px">'+
     icon("power")+"Logout · "+esc(sessionName())+"</button>"+
-  '<p class="ver-foot">POS UMKM v'+APP_VERSION+"</p>";
+  updateRowHtml();
 }
 function planCards(){
   var freeFeats=["Login Admin & Kasir","Kasir tanpa batas",FREE_PRODUCT_LIMIT+" produk","Retur + tahan keranjang","Scan barcode","Laporan harian & bulanan","Banner sponsor"];
@@ -4631,6 +4639,68 @@ function setSameLogo(on){
   }
   markDirtySave();renderNav();refreshPhotoCard();
   toast(on?"Foto sama untuk keduanya.":"Foto terpisah.");
+}
+/* Cek update APK: bandingkan versi terpasang (bridge PosNative bila
+   ada) dengan version.json di GitHub Pages. File itu dibuat di repo
+   saat push: {versionCode, versionName, apkUrl, notes}. */
+var updateCheck={status:"idle",versionName:"",apkUrl:""};
+function installedVersion(){
+  var code=5,name=APP_VERSION;
+  try{var b=window.PosNative;
+    if(b&&typeof b.getVersionCode==="function"){
+      var c=Number(b.getVersionCode());if(isFinite(c)&&c>0)code=c;}
+    if(b&&typeof b.getVersionName==="function"){
+      var n=String(b.getVersionName()||"").trim();if(n)name=n;}
+  }catch(e){}
+  return{code:code,name:name};
+}
+function updateRowHtml(){
+  var st=updateCheck.status,msg="";
+  if(st==="checking")msg="Mengecek…";
+  else if(st==="latest")msg="Sudah terbaru";
+  else if(st==="available")msg="Update tersedia v"+esc(updateCheck.versionName);
+  else if(st==="error")msg="Gagal cek, coba lagi";
+  return '<div class="update-row" id="updateRow"><div class="update-info">'+
+  "<b>POS UMKM v"+esc(installedVersion().name)+"</b>"+
+  (msg?'<span class="update-status '+st+'" aria-live="polite">'+msg+"</span>":"")+
+  "</div>"+
+  (st==="available"
+    ?'<a class="btn sm primary" href="'+esc(updateCheck.apkUrl)+
+     '" target="_blank" rel="noopener noreferrer">'+icon("download")+"Download Update</a>"
+    :"")+
+  '<button type="button" class="btn sm" data-action="check-update"'+
+  (st==="checking"?" disabled":"")+">"+icon("refresh")+"Cek Update</button></div>";
+}
+function refreshUpdateRow(){
+  var el=$("updateRow");if(el)el.outerHTML=updateRowHtml();
+}
+function validUpdateUrl(u){
+  try{var url=new URL(String(u||""));
+    if(url.protocol==="https:"||url.protocol==="http:")return url.href;
+  }catch(e){}
+  return "https://mikaylatech.web.id/pos-umkm/download";
+}
+function checkUpdate(){
+  if(updateCheck.status==="checking")return;
+  updateCheck.status="checking";refreshUpdateRow();
+  var opts={cache:"no-store"},timer=null;
+  if(window.AbortController){
+    try{var ctrl=new AbortController();opts.signal=ctrl.signal;
+      timer=setTimeout(function(){ctrl.abort();},10000);}catch(e){}
+  }
+  fetch("https://nurkhabib201.github.io/POS/version.json?ts="+Date.now(),opts)
+  .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+  .then(function(data){
+    var serverCode=Number(data&&data.versionCode);
+    if(!isFinite(serverCode)||serverCode<=0)throw new Error("version.json tidak valid");
+    if(serverCode>installedVersion().code){
+      updateCheck.status="available";
+      updateCheck.versionName=String(data.versionName||"").trim()||String(serverCode);
+      updateCheck.apkUrl=validUpdateUrl(data.apkUrl);
+    }else updateCheck.status="latest";
+  })
+  .catch(function(){updateCheck.status="error";})
+  .then(function(){if(timer)clearTimeout(timer);refreshUpdateRow();});
 }
 function reloadLatestVersion(){
   toast("Memuat ulang…");
@@ -5143,6 +5213,7 @@ document.addEventListener("click",function(e){
   else if(a==="logo-remove-header")removeLogo("header");
   else if(a==="logo-remove-receipt")removeLogo("receipt");
   else if(a==="reload-latest")reloadLatestVersion();
+  else if(a==="check-update")checkUpdate();
   else if(a==="printer-connect")connectPrinter();
   else if(a==="printer-test"){
     printBluetooth((S.profile.store||"POS UMKM")+"\nTes cetak printer\nBerhasil! Printer siap dipakai.\n"+new Date().toLocaleString("id-ID"),true);
