@@ -792,7 +792,7 @@ var ui={view:"home",masterTab:"produk",kasirTab:"kasir",masterQ:"",masterCat:"Se
   cashierName:"",discount:0,cash:"",opnameDraft:{},printerName:"",
   reportMode:"bulanan",reportPreset:"bulan-tertentu",reportFrom:"",reportTo:"",
   reportMonth:"",reportYear:0,installDismissed:false,logoUpload:{header:null,receipt:null},
-  setOpen:{foto:true}};
+  setOpen:"foto"};
 var printerChar=null;
 /* Logo bawaan: kotak hijau tua membulat dengan huruf W putih tebal.
    Ada DUA foto terpisah di Setting paling atas: headerLogo (header
@@ -1659,7 +1659,7 @@ function adGuideHtml(){
   '<div class="box"><span>Estimasi/bulan</span><b id="adMonthlyOut">—</b></div>'+
   '<div class="box"><span>Estimasi/tahun</span><b id="adYearlyOut">—</b></div>'+
   '<div class="box"><span>Cair ±Rp1,3 jt</span><b id="adPayoutOut">—</b></div></div>'+
-  '<details><summary>'+icon("store")+'AdSense (web)</summary><ol class="steps">'+
+  '<details name="iklan-panduan"><summary>'+icon("store")+'AdSense (web)</summary><ol class="steps">'+
   '<li>Siapkan <b>domain sendiri</b>. github.io susah lolos.</li>'+
   '<li>Buat halaman fitur, tutorial, <b>privasi</b>, kontak.</li>'+
   '<li>Daftar <b>adsense.google.com</b>, negara Indonesia.</li>'+
@@ -1667,13 +1667,13 @@ function adGuideHtml(){
   '<li>Pasang unit Display di slot Beranda (Free saja).</li>'+
   '<li>Isi pembayaran + PIN. Cair di ±<b>Rp1.300.000</b>.</li>'+
   "</ol></details>"+
-  '<details><summary>'+icon("phone")+'AdMob (Android)</summary><ol class="steps">'+
+  '<details name="iklan-panduan"><summary>'+icon("phone")+'AdMob (Android)</summary><ol class="steps">'+
   '<li>Daftar <b>admob.google.com</b>.</li>'+
   '<li>Tambah aplikasi, buat unit <b>Banner</b>.</li>'+
   '<li>Pasang SDK, banner di Beranda Free. Tes pakai unit tes.</li>'+
   '<li>Hubungkan Play Store + <b>app-ads.txt</b>.</li>'+
   "</ol></details>"+
-  '<details><summary>'+icon("shield")+'Aturan aman</summary><ul class="steps">'+
+  '<details name="iklan-panduan"><summary>'+icon("shield")+'Aturan aman</summary><ul class="steps">'+
   '<li><b>Jangan klik iklan sendiri.</b></li>'+
   '<li>Jauhkan dari tombol kasir/struk.</li>'+
   '<li>Tanpa pop-up saat transaksi.</li>'+
@@ -3318,7 +3318,7 @@ function saveOpname(){
 
 /* ================= PROFIL, PAKET, BACKUP ================= */
 function setGroup(key,ic,title,body,badge){
-  return '<details class="set-group"'+(ui.setOpen[key]?" open":"")+'>'+
+  return '<details class="set-group" name="setting-menu"'+(ui.setOpen===key?" open":"")+'>'+
   '<summary data-set="'+key+'">'+icon(ic)+esc(title)+
   '<span class="spacer"></span>'+(badge||"")+"</summary>"+
   '<div class="set-body guide">'+body+"</div></details>";
@@ -3871,7 +3871,22 @@ function installApp(){
 /* ================= aksi ================= */
 document.addEventListener("click",function(e){
   var setSum=e.target.closest?e.target.closest("[data-set]"):null;
-  if(setSum&&setSum.parentElement)ui.setOpen[setSum.getAttribute("data-set")]=!setSum.parentElement.open;
+  if(setSum&&setSum.parentElement){
+    /* single-open accordion: hanya satu menu Setting terbuka */
+    var setWillOpen=!setSum.parentElement.open;
+    ui.setOpen=setWillOpen?setSum.getAttribute("data-set"):"";
+    if(setWillOpen){
+      var openGroups=document.querySelectorAll("#view-profil .set-group[open]");
+      for(var gi=0;gi<openGroups.length;gi++)
+        if(openGroups[gi]!==setSum.parentElement)openGroups[gi].removeAttribute("open");
+    }
+  }
+  var guideSum=e.target.closest?e.target.closest("#view-profil .set-group details > summary"):null;
+  if(guideSum&&guideSum.parentElement&&!guideSum.parentElement.open){
+    var openGuides=document.querySelectorAll("#view-profil .set-group details[open]");
+    for(var gj=0;gj<openGuides.length;gj++)
+      if(openGuides[gj]!==guideSum.parentElement)openGuides[gj].removeAttribute("open");
+  }
   var el=e.target.closest("[data-action]");
   if(e.target===$("overlay")){closeSheet();return;}
   if(!el)return;
