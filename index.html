@@ -283,6 +283,28 @@ body.cart-open .cartfab{display:none!important}
 .tabs .tab{font-size:13.5px;padding:10px 2px}
 .tabs .badge{font-size:10px;padding:2px 6px}
 .storage-ok{color:var(--green);font-weight:800}
+/* tahan keranjang + scan barcode */
+.held-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.held-item .hhead{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.held-item .hhead .grow{flex:1;min-width:150px}
+.held-item .hhead b{display:block;font-size:16px}
+.held-lines{margin:10px 0;padding:10px 12px;background:var(--surface2);border-radius:11px;font-size:13.5px}
+.held-lines div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.held-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.held-actions .btn{flex:1 1 130px}
+.scan-video-wrap{background:#0b1511;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/3;display:none;margin-bottom:14px}
+.scan-video-wrap.on{display:block}
+.scan-video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.scan-frame{position:absolute;inset:18% 12%;border:3px solid #f5b942;border-radius:16px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.18)}
+.scan-status{border-radius:13px;padding:12px 14px;background:var(--surface2);font-size:14px;margin-bottom:14px}
+.scan-status.ok{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.scan-status.warn{background:var(--amber-soft);color:var(--ink)}
+.scan-manual{display:flex;gap:9px;flex-wrap:wrap}
+.scan-manual input{flex:1 1 190px}
+.kasir-actions{display:flex;gap:9px;flex-wrap:wrap}
+.kasir-actions .btn{flex:1 1 150px}
+.count-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#f5b942;color:#3a2a05;font-size:12px;font-weight:900}
+.prod .stock svg{width:14px;height:14px;vertical-align:-2px}
 .storage-warn{color:var(--amber);font-weight:800}
 
 /* ---------- mobile ---------- */
@@ -498,14 +520,17 @@ var ICONS={
  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
  gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
  shield:'<path d="M12 2 4 5v6c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
- retur:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'
+ retur:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+ pause:'<circle cx="12" cy="12" r="9"/><path d="M10 8v8M14 8v8"/>',
+ barcode:'<path d="M4 6v12M7.5 6v12M11 6v12M14 6v12M17.5 6v12M20.5 6v12"/>',
+ scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10.5 8v8M14 8v8M17 8v8"/>'
 };
 function icon(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+"</svg>";}
 
 /* ================= data ================= */
 var FREE_PRODUCT_LIMIT=100; /* Free: 100 produk. Pelanggan tanpa batas (data lokal, kasir harus cepat). */
 var seq=100;
-function uid(p){seq++;return p+"-"+Date.now().toString(36)+seq;}
+function uid(p){seq++;return p+"-"+Date.now().toString(36)+seq+"-"+Math.random().toString(36).slice(2,8);}
 function sampleProducts(){
   var rows=[
    ["Kopi Susu Gula Aren","Minuman",8000,15000,40,"porsi",10],
@@ -522,7 +547,9 @@ function sampleProducts(){
    ["Minyak Goreng 1 L","Sembako",18500,21000,3,"liter",5],
    ["Telur Ayam 1 kg","Sembako",25000,28000,10,"kg",4]
   ];
+  var sampleBarcodes={0:"TEST-KOPI-001",2:"TEST-TEH-002",4:"TEST-AYAM-003",8:"TEST-AIR-004",9:"TEST-BERAS-005"};
   return rows.map(function(r,i){return{id:"prd-contoh-"+i,name:r[0],code:"SKU-"+String(i+1).padStart(3,"0"),
+    barcode:sampleBarcodes[i]||"",
     category:r[1],buy:r[2],sell:r[3],stock:r[4],unit:r[5],minStock:r[6]};});
 }
 function sampleCustomers(){
@@ -590,7 +617,7 @@ function freshState(withSample){
     categories:["Makanan","Minuman","Snack","Sembako"],
     products:products, customers:customers,
     transactions:withSample?sampleTransactions(products,customers,profile):[],
-    returns:[], counters:{invoice:{},retur:{}}, lastBackupAt:null,
+    returns:[], heldCarts:[], heldSeq:0, counters:{invoice:{},retur:{}}, lastBackupAt:null,
     opnames:withSample?[{id:"op-contoh-0",ts:yesterday.getTime(),
       checked:products.length,changed:2,value:-31000}]:[]
   };
@@ -599,7 +626,7 @@ var S=freshState(true);
 var ui={view:"home",masterTab:"produk",kasirTab:"kasir",masterQ:"",masterCat:"Semua",
   kasirQ:"",kasirCat:"Semua",riwayatQ:"",returQ:"",opnameQ:"",cart:[],payMethod:"Tunai",
   customerId:"",customerName:"",customerPhone:"",customerQ:"",masterCustomerQ:"",adDismissed:false,
-  backupNagDismissed:false,returnDraft:null,
+  backupNagDismissed:false,returnDraft:null,cartNote:"",cartTaxRate:null,
   cashierName:"",discount:0,cash:"",opnameDraft:{},printerName:""};
 var printerChar=null;
 
@@ -634,7 +661,7 @@ function normalizeState(st){
     out.profile[k]=strField(out.profile[k]);});
   out.profile.tax=Math.min(100,Math.max(0,numField(out.profile.tax)));
   out.profile.paper=out.profile.paper==="80"?"80":"58";
-  ["categories","products","customers","transactions","returns","opnames"].forEach(function(k){
+  ["categories","products","customers","transactions","returns","opnames","heldCarts"].forEach(function(k){
     if(!Array.isArray(out[k]))out[k]=base[k];});
   out.categories=out.categories.map(strField).filter(Boolean);
   var seen={},idMap={};
@@ -655,9 +682,15 @@ function normalizeState(st){
   out.products=out.products.filter(function(p){return p&&typeof p==="object";});
   out.products.forEach(function(p){
     p.id=mapId(p.id,"prd");
-    ["name","code","category","unit"].forEach(function(k){p[k]=strField(p[k]);});
+    ["name","code","barcode","category","unit"].forEach(function(k){p[k]=strField(p[k]).trim();});
     ["buy","sell","stock","minStock"].forEach(function(k){p[k]=numField(p[k]);});
   });
+  if(out.sample){
+    var contohBarcode={"prd-contoh-0":"TEST-KOPI-001","prd-contoh-2":"TEST-TEH-002",
+      "prd-contoh-4":"TEST-AYAM-003","prd-contoh-8":"TEST-AIR-004","prd-contoh-9":"TEST-BERAS-005"};
+    out.products.forEach(function(p){
+      if(!p.barcode&&contohBarcode[p.id])p.barcode=contohBarcode[p.id];});
+  }
   out.customers=out.customers.filter(function(c){return c&&typeof c==="object";});
   out.customers.forEach(function(c){
     c.id=mapId(c.id,"cst");
@@ -667,7 +700,7 @@ function normalizeState(st){
   out.transactions.forEach(function(t){
     t.id=mapId(t.id,"tx");
     ["invoice","method","store","address","phone","email","footer","cashier",
-     "customer","customerPhone"].forEach(function(k){t[k]=strField(t[k]);});
+     "customer","customerPhone","note"].forEach(function(k){t[k]=strField(t[k]);});
     ["ts","subtotal","discount","tax","total","cash","change"].forEach(function(k){
       t[k]=numField(t[k]);});
     if(!Array.isArray(t.items))t.items=[];
@@ -693,6 +726,24 @@ function normalizeState(st){
       i.restocked=!!i.restocked;
     });
   });
+  out.heldCarts=out.heldCarts.filter(function(h){return h&&typeof h==="object";});
+  out.heldCarts.forEach(function(h){
+    h.id=mapId(h.id,"held");
+    ["label","customerId","customerName","customerPhone","cashierName","payMethod","note"].forEach(function(k){
+      h[k]=strField(h[k]);});
+    if(h.customerId)h.customerId=refId(h.customerId,"cst");
+    if(["Tunai","QRIS","Transfer","Debit"].indexOf(h.payMethod)<0)h.payMethod="Tunai";
+    ["ts","discount","subtotal","tax","total","taxRate","seqNo"].forEach(function(k){h[k]=numField(h[k]);});
+    h.cash=h.cash==null?"":strField(h.cash);
+    if(!Array.isArray(h.items))h.items=[];
+    h.items=h.items.filter(function(i){return i&&typeof i==="object"&&numField(i.qty)>0;});
+    h.items.forEach(function(i){
+      i.id=refId(i.id,"prd");i.name=strField(i.name);
+      i.price=numField(i.price);i.qty=numField(i.qty);
+    });
+  });
+  out.heldCarts=out.heldCarts.filter(function(h){return h.items.length>0;});
+  out.heldSeq=Math.max(0,Math.floor(numField(out.heldSeq)));
   out.opnames=out.opnames.filter(function(o){return o&&typeof o==="object";});
   out.opnames.forEach(function(o){
     o.id=mapId(o.id,"op");
@@ -715,7 +766,8 @@ function storagePayload(){
   return{app:"pos-umkm",version:2,savedAt:Date.now(),state:S,
     draft:{cart:ui.cart,payMethod:ui.payMethod,customerId:ui.customerId,
       customerName:ui.customerName,customerPhone:ui.customerPhone,
-      cashierName:ui.cashierName,discount:ui.discount,cash:ui.cash}};
+      cashierName:ui.cashierName,discount:ui.discount,cash:ui.cash,
+      cartNote:ui.cartNote,cartTaxRate:ui.cartTaxRate}};
 }
 function applyPayload(payload){
   if(!payload||!payload.state)return false;
@@ -726,6 +778,8 @@ function applyPayload(payload){
   ui.customerId=d.customerId||"";ui.customerName=d.customerName||"";
   ui.customerPhone=d.customerPhone||"";ui.cashierName=d.cashierName||S.profile.cashier||"";
   ui.discount=d.discount||0;ui.cash=d.cash||"";
+  ui.cartNote=d.cartNote||"";
+  ui.cartTaxRate=(d.cartTaxRate===null||d.cartTaxRate===undefined)?null:Number(d.cartTaxRate);
   storageInfo.lastSavedAt=payload.savedAt||null;
   return true;
 }
@@ -833,7 +887,10 @@ function requestPersistentStorage(){
 }
 window.addEventListener("pagehide",function(){if(storageInfo.ready||storageInfo.dirty)saveState();});
 document.addEventListener("visibilitychange",function(){
-  if(document.visibilityState==="hidden"&&(storageInfo.ready||storageInfo.dirty))saveState();
+  if(document.visibilityState==="hidden"){
+    if(typeof stopScanner==="function")stopScanner();
+    if(storageInfo.ready||storageInfo.dirty)saveState();
+  }
 });
 
 /* ================= util ================= */
@@ -852,7 +909,8 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
 function openSheet(html){$("sheet").innerHTML=html;$("overlay").classList.add("open");
   var f=$("sheet").querySelector("input,select,textarea,button");if(f)f.focus();}
-function closeSheet(){$("overlay").classList.remove("open");$("sheet").innerHTML="";}
+function closeSheet(){if(typeof stopScanner==="function")stopScanner();
+  $("overlay").classList.remove("open");$("sheet").innerHTML="";}
 var confirmCb=null;
 function confirmDialog(title,msg,btnLabel,cb){
   confirmCb=cb;
@@ -872,8 +930,340 @@ function cartCount(){return ui.cart.reduce(function(a,c){return a+c.qty;},0);}
 function cartSubtotal(){return ui.cart.reduce(function(a,c){var p=prod(c.id);return a+(p?p.sell*c.qty:0);},0);}
 function cartTotals(){
   var sub=cartSubtotal(),disc=Math.min(Math.max(0,Number(ui.discount)||0),sub);
-  var taxBase=sub-disc,tax=Math.round(taxBase*(Number(S.profile.tax)||0)/100);
-  return{sub:sub,disc:disc,tax:tax,total:taxBase+tax};
+  var taxRate=(ui.cartTaxRate===null||ui.cartTaxRate===undefined)
+    ?(Number(S.profile.tax)||0):Number(ui.cartTaxRate)||0;
+  var taxBase=sub-disc,tax=Math.round(taxBase*taxRate/100);
+  return{sub:sub,disc:disc,tax:tax,taxRate:taxRate,total:taxBase+tax};
+}
+
+
+/* ================= tahan keranjang =================
+   Keranjang tertahan disimpan di S.heldCarts, jadi ikut tersimpan
+   permanen di HP (localStorage + IndexedDB) dan ikut file backup.
+   Stok TIDAK berkurang saat ditahan — stok baru berkurang saat
+   checkout, sama seperti keranjang aktif. */
+function heldCarts(){if(!Array.isArray(S.heldCarts))S.heldCarts=[];return S.heldCarts;}
+function clearActiveCart(){
+  ui.cart=[];ui.discount=0;ui.cash="";ui.customerId="";ui.customerName="";
+  ui.customerPhone="";ui.customerQ="";ui.cartNote="";ui.cartTaxRate=null;
+  ui.payMethod="Tunai";
+}
+function holdCurrentCart(opts){
+  opts=opts||{};
+  if(!ui.cart.length){if(!opts.quiet)toast("Keranjang masih kosong, belum bisa ditahan.");return null;}
+  var t=cartTotals();
+  S.heldSeq=(Number(S.heldSeq)||0)+1;
+  var cust=S.customers.find(function(c){return c.id===ui.customerId;});
+  var custName=(ui.customerName||"").trim()||(cust?cust.name:"");
+  var held={id:uid("held"),seqNo:S.heldSeq,
+    label:custName||("Keranjang #"+S.heldSeq),ts:Date.now(),
+    items:ui.cart.map(function(c){var pr=prod(c.id);
+      return{id:c.id,qty:c.qty,name:pr?pr.name:"Produk",price:pr?pr.sell:0};}),
+    customerId:ui.customerId||"",customerName:custName,
+    customerPhone:(ui.customerPhone||"").trim()||(cust?cust.phone:"")||"",
+    cashierName:(ui.cashierName||"").trim()||S.profile.cashier||S.profile.owner||"",payMethod:ui.payMethod,
+    discount:t.disc,tax:t.tax,taxRate:t.taxRate,subtotal:t.sub,total:t.total,
+    cash:ui.cash,note:(ui.cartNote||"").trim()};
+  heldCarts().unshift(held);
+  clearActiveCart();
+  document.body.classList.remove("cart-open");
+  markDirtySave();
+  if(!opts.quiet){
+    renderKasir();renderNav();
+    toast("Keranjang ditahan: "+held.label+" ("+rp(held.total)+"). Stok belum berkurang.");
+  }
+  return held;
+}
+function heldIssues(h){
+  var issues=[],adjusted=[];
+  h.items.forEach(function(i){
+    var pr=prod(i.id);
+    if(!pr){issues.push("Produk “"+(i.name||"tanpa nama")+"” sudah tidak ada di Master Data, akan dikeluarkan.");return;}
+    if(pr.stock<=0){issues.push("Stok "+pr.name+" sekarang habis, akan dikeluarkan.");return;}
+    var qty=i.qty;
+    if(qty>pr.stock){issues.push("Stok "+pr.name+" tinggal "+pr.stock+" "+pr.unit+
+      " (ditahan "+qty+"), qty akan disesuaikan jadi "+pr.stock+".");qty=pr.stock;}
+    if(i.price&&pr.sell!==i.price)issues.push("Harga "+pr.name+" berubah dari "+rp(i.price)+
+      " menjadi "+rp(pr.sell)+".");
+    adjusted.push({id:i.id,qty:qty});
+  });
+  return{issues:issues,adjusted:adjusted};
+}
+function openHeldList(){
+  var list=heldCarts();
+  openSheet("<h2>Keranjang Tertahan</h2>"+
+  '<p class="sub">Keranjang yang ditahan tersimpan di HP ini dan ikut backup. Stok belum berkurang — '+
+  'stok baru berkurang saat pembayaran selesai.</p>'+
+  (list.length?list.map(function(h){
+    var count=h.items.reduce(function(a,i){return a+i.qty;},0);
+    return '<div class="held-item"><div class="hhead"><div class="grow"><b>'+esc(h.label)+"</b>"+
+    '<span class="muted small">#'+esc(h.seqNo||"-")+" · "+fmtDate(h.ts)+" "+fmtTime(h.ts)+" · "+count+" item"+
+    (h.customerPhone?" · "+esc(h.customerPhone):"")+
+    (h.cashierName?" · Kasir: "+esc(h.cashierName):"")+"</span></div>"+
+    '<b class="num">'+rp(h.total)+"</b></div>"+
+    '<div class="held-lines">'+h.items.map(function(i){
+      return "<div><span>"+esc(i.name)+" × "+i.qty+'</span><span class="num">'+rp(i.price*i.qty)+"</span></div>";
+    }).join("")+
+    (h.discount?'<div><span>Diskon</span><span class="num">−'+rp(h.discount)+"</span></div>":"")+
+    (h.tax?'<div><span>Pajak '+esc(h.taxRate)+'%</span><span class="num">'+rp(h.tax)+"</span></div>":"")+
+    "</div>"+
+    (h.note?'<p class="small"><b>Catatan:</b> '+esc(h.note)+"</p>":"")+
+    '<p class="muted small">Bayar: '+esc(h.payMethod||"Tunai")+"</p>"+
+    '<div class="held-actions">'+
+    '<button type="button" class="btn primary" data-action="held-resume" data-id="'+esc(h.id)+'">Lanjutkan</button>'+
+    '<button type="button" class="btn danger" data-action="held-delete" data-id="'+esc(h.id)+'">'+icon("trash")+"Hapus</button>"+
+    "</div></div>";
+  }).join("")
+  :'<div class="empty">'+icon("pause")+"<b>Belum ada keranjang tertahan</b>"+
+   "Saat keranjang aktif berisi, ketuk <b>Tahan Keranjang</b> untuk menyimpannya dan melayani pelanggan berikutnya dulu.</div>")+
+  '<div class="actions"><button type="button" class="btn primary" data-action="close-sheet">Tutup</button></div>');
+}
+function attemptResumeHeld(id){
+  var h=heldCarts().find(function(x){return x.id===id;});
+  if(!h){toast("Keranjang tertahan tidak ditemukan.");openHeldList();return;}
+  if(ui.cart.length){
+    var t=cartTotals();
+    openSheet("<h2>Keranjang aktif masih berisi</h2>"+
+    '<p class="sub">Ada '+cartCount()+" item ("+rp(t.total)+") di keranjang aktif. Supaya tidak hilang, "+
+    'tahan dulu keranjang aktif itu, baru lanjutkan “'+esc(h.label)+'”.</p>'+
+    '<div class="actions" style="flex-wrap:wrap">'+
+    '<button type="button" class="btn" data-action="held-list">Batal</button>'+
+    '<button type="button" class="btn primary" data-action="held-resume-hold-active" data-id="'+esc(h.id)+'">'+
+    icon("pause")+"Tahan Aktif, Lalu Lanjutkan</button></div>");
+    return;
+  }
+  var check=heldIssues(h);
+  if(check.issues.length){
+    openSheet("<h2>Perlu dicek dulu</h2>"+
+    '<p class="sub">Sejak “'+esc(h.label)+'” ditahan, ada perubahan:</p>'+
+    '<div class="banner">'+icon("alert")+'<div class="grow">'+
+    check.issues.map(function(x){return "<p class=\"small\">• "+esc(x)+"</p>";}).join("")+
+    "</div></div>"+
+    (check.adjusted.length
+      ?'<p class="muted small">Kalau dilanjutkan, keranjang dipulihkan dengan penyesuaian di atas. '+
+       'Kalau batal, keranjang tertahan tetap tersimpan apa adanya.</p>'
+      :'<p class="muted small">Semua itemnya sudah tidak tersedia, jadi keranjang ini tidak bisa dilanjutkan. '+
+       'Kamu bisa menghapusnya.</p>')+
+    '<div class="actions" style="flex-wrap:wrap">'+
+    '<button type="button" class="btn" data-action="held-list">Batal</button>'+
+    (check.adjusted.length
+      ?'<button type="button" class="btn primary" data-action="held-resume-adjust" data-id="'+esc(h.id)+'">Tetap Lanjutkan</button>'
+      :'<button type="button" class="btn danger" data-action="held-delete" data-id="'+esc(h.id)+'">Hapus Keranjang Ini</button>')+
+    "</div>");
+    return;
+  }
+  doResumeHeld(id,null);
+}
+function doResumeHeld(id,adjustedItems){
+  var h=heldCarts().find(function(x){return x.id===id;});
+  if(!h)return;
+  S.heldCarts=heldCarts().filter(function(x){return x.id!==id;});
+  ui.cart=(adjustedItems||h.items.map(function(i){return{id:i.id,qty:i.qty};}))
+    .filter(function(c){return prod(c.id)&&c.qty>0;});
+  var cust=S.customers.find(function(c){return c.id===h.customerId;});
+  ui.customerId=cust?cust.id:"";
+  ui.customerName=h.customerName||(cust?cust.name:"");
+  ui.customerPhone=h.customerPhone||(cust?cust.phone:"")||"";
+  ui.customerQ="";
+  ui.cashierName=h.cashierName||ui.cashierName||S.profile.cashier||"";
+  ui.payMethod=h.payMethod||"Tunai";
+  ui.discount=h.discount||0;ui.cash=h.cash||"";
+  ui.cartNote=h.note||"";ui.cartTaxRate=(h.taxRate===undefined?null:Number(h.taxRate)||0);
+  ui.kasirTab="kasir";
+  closeSheet();
+  markDirtySave();
+  renderKasir();renderNav();setCartOpen(true);
+  toast("Keranjang dilanjutkan: "+h.label+" — "+cartCount()+" item, "+rp(cartTotals().total)+".");
+}
+function deleteHeld(id){
+  var h=heldCarts().find(function(x){return x.id===id;});
+  confirmDialog("Hapus keranjang tertahan?",
+    "“"+(h?h.label:"")+"” ("+(h?rp(h.total):"")+") akan dihapus permanen. Stok tidak berubah karena memang belum berkurang.",
+    "Hapus",function(){
+      S.heldCarts=heldCarts().filter(function(x){return x.id!==id;});
+      markDirtySave();renderKasir();renderNav();
+      toast("Keranjang tertahan dihapus.");
+      openHeldList();
+    });
+}
+
+/* ================= scan barcode kamera =================
+   Kamera belakang (getUserMedia) + BarcodeDetector bawaan browser
+   bila tersedia (Chrome Android). Kalau tidak didukung / izin
+   ditolak, kasir tetap bisa ketik kode manual — tidak ada klaim
+   berhasil tanpa kamera. Kamera selalu dimatikan saat modal
+   ditutup, kode tidak ditemukan, atau halaman disembunyikan. */
+var scanState={stream:null,detector:null,timer:null,active:false,starting:false,
+  lastCode:"",lastAt:0,audio:null};
+function findProductByCode(code){
+  var q=String(code||"").trim().toLowerCase();
+  if(!q)return null;
+  return S.products.find(function(p){return (p.barcode||"").trim().toLowerCase()===q;})||
+         S.products.find(function(p){return (p.code||"").trim().toLowerCase()===q;})||null;
+}
+function addProductToCart(pr){
+  var item=ui.cart.find(function(c){return c.id===pr.id;});
+  var cur=item?item.qty:0;
+  if(cur+1>pr.stock)return false;
+  if(item)item.qty++;else ui.cart.push({id:pr.id,qty:1});
+  return true;
+}
+function beepSuccess(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!scanState.audio)scanState.audio=new AC();
+    if(scanState.audio.state==="suspended")scanState.audio.resume();
+    var o=scanState.audio.createOscillator(),g=scanState.audio.createGain();
+    o.type="sine";o.frequency.value=880;
+    g.gain.setValueAtTime(0.12,scanState.audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,scanState.audio.currentTime+0.12);
+    o.connect(g);g.connect(scanState.audio.destination);
+    o.start();o.stop(scanState.audio.currentTime+0.13);
+  }catch(e){/* bunyi hanya bonus */}
+  if(navigator.vibrate)navigator.vibrate(80);
+}
+function setScanStatus(msg,kind){
+  var el=$("scanStatus");
+  if(el){el.className="scan-status"+(kind?" "+kind:"");el.innerHTML=msg;}
+}
+function openScanSheet(){
+  var contoh=S.sample?S.products.filter(function(p){return p.barcode;}).slice(0,5):[];
+  openSheet("<h2>Scan Barcode</h2>"+
+  '<p class="sub">Arahkan kamera belakang ke barcode produk (EAN, UPC, Code 128, atau QR). '+
+  'Produk yang cocok langsung masuk keranjang +1. Kamera mati otomatis saat jendela ini ditutup.</p>'+
+  '<div class="scan-video-wrap" id="scanVideoWrap"><video id="scanVideo" playsinline muted></video>'+
+  '<div class="scan-frame" aria-hidden="true"></div></div>'+
+  '<div class="scan-status" id="scanStatus">Menyiapkan kamera…</div>'+
+  '<div id="scanResult"></div>'+
+  '<label class="f">Atau ketik kode / barcode manual'+
+  '<span class="scan-manual"><input class="input" id="scanManualInp" autocomplete="off" '+
+  'placeholder="Contoh: TEST-KOPI-001" aria-label="Ketik kode barcode manual">'+
+  '<button type="button" class="btn primary" data-action="scan-manual-submit">'+icon("barcode")+"Tambah</button></span></label>"+
+  (contoh.length?'<p class="muted small mb">Barcode contoh buat tes manual (bukan barcode resmi):</p>'+
+    '<div class="chips mb">'+contoh.map(function(p){
+      return '<button type="button" class="chip" data-action="scan-manual-code" data-code="'+esc(p.barcode)+'">'+
+      esc(p.barcode)+" · "+esc(p.name)+"</button>";}).join("")+"</div>":"")+
+  '<div class="actions" style="flex-wrap:wrap">'+
+  '<button type="button" class="btn" id="scanStartBtn" data-action="scan-start">'+icon("scan")+"Mulai Kamera</button>"+
+  '<button type="button" class="btn primary" data-action="close-sheet">Selesai</button></div>');
+  var inp=$("scanManualInp");if(inp)inp.blur();
+  startScanner();
+}
+function stopScanner(){
+  scanState.active=false;scanState.starting=false;
+  if(scanState.timer){clearTimeout(scanState.timer);scanState.timer=null;}
+  if(scanState.stream){
+    scanState.stream.getTracks().forEach(function(tr){try{tr.stop();}catch(e){}});
+    scanState.stream=null;
+  }
+  var v=$("scanVideo");if(v)v.srcObject=null;
+  var w=$("scanVideoWrap");if(w)w.classList.remove("on");
+  var b=$("scanStartBtn");
+  if(b)b.innerHTML=icon("scan")+"Mulai Kamera";
+}
+function startScanner(){
+  if(scanState.active||scanState.starting)return;
+  var result=$("scanResult");if(result)result.innerHTML="";
+  if(!window.BarcodeDetector){
+    setScanStatus("<b>Browser ini belum mendukung scan barcode kamera</b> (BarcodeDetector tidak tersedia). "+
+      "Coba Chrome Android versi terbaru, atau ketik kodenya manual di bawah — cara manual selalu bisa dipakai.","warn");
+    return;
+  }
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+    setScanStatus("<b>Kamera tidak tersedia di browser/perangkat ini.</b> "+
+      "Ketik kode barcode-nya manual di bawah ya.","warn");
+    return;
+  }
+  scanState.starting=true;
+  setScanStatus("Meminta izin kamera… Izinkan akses kamera supaya barcode bisa dipindai.");
+  var wanted=["ean_13","ean_8","upc_a","upc_e","code_128","code_39","qr_code","itf"];
+  var makeDetector=function(){
+    if(window.BarcodeDetector.getSupportedFormats){
+      return window.BarcodeDetector.getSupportedFormats().then(function(supported){
+        var formats=wanted.filter(function(f){return supported.indexOf(f)>=0;});
+        return new window.BarcodeDetector(formats.length?{formats:formats}:undefined);
+      }).catch(function(){return new window.BarcodeDetector();});
+    }
+    return Promise.resolve(new window.BarcodeDetector());
+  };
+  makeDetector().then(function(detector){
+    scanState.detector=detector;
+    return navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
+  }).then(function(stream){
+    scanState.starting=false;
+    var v=$("scanVideo");
+    if(!v){stream.getTracks().forEach(function(tr){tr.stop();});return;}
+    scanState.stream=stream;scanState.active=true;
+    v.srcObject=stream;
+    var w=$("scanVideoWrap");if(w)w.classList.add("on");
+    var b=$("scanStartBtn");if(b)b.innerHTML=icon("x")+"Matikan Kamera";
+    setScanStatus("Kamera aktif. Arahkan ke barcode produk…");
+    var playPromise=v.play();
+    if(playPromise&&playPromise.catch)playPromise.catch(function(){});
+    scanLoop();
+  }).catch(function(err){
+    scanState.starting=false;scanState.active=false;
+    var name=err&&err.name;
+    if(name==="NotAllowedError"||name==="SecurityError")
+      setScanStatus("<b>Izin kamera ditolak.</b> Izinkan akses kamera di pengaturan browser untuk halaman ini, "+
+        "lalu ketuk Mulai Kamera lagi — atau ketik kodenya manual di bawah.","warn");
+    else if(name==="NotFoundError"||name==="OverconstrainedError")
+      setScanStatus("<b>Kamera tidak ditemukan</b> di perangkat ini. Ketik kode barcode-nya manual di bawah ya.","warn");
+    else
+      setScanStatus("<b>Kamera gagal dibuka.</b> Coba lagi, atau ketik kode barcode-nya manual di bawah.","warn");
+  });
+}
+function scanLoop(){
+  if(!scanState.active)return;
+  var v=$("scanVideo");
+  if(!v||!scanState.detector)return;
+  scanState.detector.detect(v).then(function(codes){
+    if(!scanState.active)return;
+    if(codes&&codes.length&&codes[0].rawValue){
+      handleCodeInput(codes[0].rawValue,"kamera");
+    }
+    if(scanState.active)scanState.timer=setTimeout(scanLoop,250);
+  }).catch(function(){
+    if(scanState.active)scanState.timer=setTimeout(scanLoop,400);
+  });
+}
+function handleCodeInput(rawCode,source){
+  var code=String(rawCode||"").trim();
+  if(!code){setScanStatus("Kodenya masih kosong. Ketik kode barcode-nya dulu ya.","warn");return;}
+  var now=Date.now();
+  if(code===scanState.lastCode&&now-scanState.lastAt<2500)return; /* cegah scan ganda beruntun */
+  scanState.lastCode=code;scanState.lastAt=now;
+  var pr=findProductByCode(code);
+  if(!pr){
+    stopScanner();
+    setScanStatus("<b>Kode tidak ditemukan:</b> "+esc(code)+
+      ". Kode ini belum terdaftar sebagai barcode/kode produk mana pun.","warn");
+    var r=$("scanResult");
+    if(r)r.innerHTML='<div class="held-actions" style="margin:0 0 14px">'+
+      '<button type="button" class="btn primary" data-action="scan-add-product" data-code="'+esc(code)+'">'+
+      icon("plus")+"Tambah Produk Baru</button>"+
+      '<button type="button" class="btn" data-action="scan-search-manual" data-code="'+esc(code)+'">'+
+      icon("search")+"Cari Manual di Kasir</button>"+
+      '<button type="button" class="btn" data-action="scan-again">'+icon("scan")+"Scan Lagi</button></div>";
+    if(navigator.vibrate)navigator.vibrate([60,40,60]);
+    return;
+  }
+  if(!addProductToCart(pr)){
+    setScanStatus("<b>Stok "+esc(pr.name)+" tidak cukup</b> (stok "+num(pr.stock)+" "+esc(pr.unit)+
+      "). Produk tidak ditambahkan.","warn");
+    toast("Stok "+pr.name+" tidak cukup.");
+    if(navigator.vibrate)navigator.vibrate([60,40,60]);
+    return;
+  }
+  beepSuccess();
+  scheduleSave();renderKasir();renderNav();
+  var inCart=(ui.cart.find(function(c){return c.id===pr.id;})||{}).qty||0;
+  setScanStatus("<b>"+esc(pr.name)+"</b> masuk keranjang (qty "+inCart+"). Total keranjang "+
+    rp(cartTotals().total)+". Scan produk berikutnya, atau ketuk Selesai.","ok");
+  toast(pr.name+" +1 ke keranjang.");
+  var inp=$("scanManualInp");if(inp&&source==="manual")inp.value="";
 }
 
 /* ================= retur sebagian =================
@@ -1279,21 +1669,22 @@ function masterProduk(){
   var q=ui.masterQ.toLowerCase();
   var list=S.products.filter(function(p){
     return (ui.masterCat==="Semua"||p.category===ui.masterCat)&&
-      (p.name.toLowerCase().indexOf(q)>=0||(p.code||"").toLowerCase().indexOf(q)>=0);});
+      (p.name.toLowerCase().indexOf(q)>=0||(p.code||"").toLowerCase().indexOf(q)>=0||
+       (p.barcode||"").toLowerCase().indexOf(q)>=0);});
   var limitNote=S.plan==="free"
     ?'<p class="muted small mb">Paket Free: <b>'+S.products.length+' dari '+FREE_PRODUCT_LIMIT+' produk</b>'+
       (S.products.length>=FREE_PRODUCT_LIMIT?' — batas tercapai.':'')+
       ' <button type="button" class="btn sm" data-action="upgrade">Upgrade Pro: produk tanpa batas + tanpa banner sponsor</button></p>'
     :'<p class="muted small mb">Paket Pro: produk tanpa batas ('+S.products.length+' produk).</p>';
   return '<div class="toolbar"><div class="searchbar">'+icon("search")+
-    '<input class="input" id="masterQ" type="search" placeholder="Cari nama produk atau kode…" value="'+esc(ui.masterQ)+'" aria-label="Cari produk"></div></div>'+
+    '<input class="input" id="masterQ" type="search" placeholder="Cari nama, kode, atau barcode…" value="'+esc(ui.masterQ)+'" aria-label="Cari produk"></div></div>'+
     '<div class="chips mb">'+["Semua"].concat(S.categories).map(function(c){
       return '<button type="button" class="chip'+(ui.masterCat===c?" active":"")+'" data-action="master-cat" data-cat="'+esc(c)+'">'+esc(c)+"</button>";
     }).join("")+"</div>"+limitNote+
     '<div class="card">'+(list.length?'<div class="list">'+list.map(function(p){
       var margin=p.sell-p.buy;
       return '<div class="row prow"><div class="avatar">'+esc(p.name.charAt(0))+'</div><div class="grow"><b>'+esc(p.name)+'</b>'+
-      '<span class="muted small">'+esc(p.code||"-")+" · "+esc(p.category)+" · Modal "+rp(p.buy)+" · Untung "+rp(margin)+'</span></div>'+
+      '<span class="muted small">'+esc(p.code||"-")+(p.barcode?" · Barcode "+esc(p.barcode):"")+" · "+esc(p.category)+" · Modal "+rp(p.buy)+" · Untung "+rp(margin)+'</span></div>'+
       '<div class="pprice" style="text-align:right"><b class="num">'+rp(p.sell)+'</b><br>'+
       (p.stock<=0?'<span class="badge red">Habis</span>':p.stock<=p.minStock?'<span class="badge amber">Stok '+num(p.stock)+"</span>":
        '<span class="badge">Stok '+num(p.stock)+" "+esc(p.unit)+"</span>")+'</div>'+
@@ -1335,13 +1726,15 @@ function masterPelanggan(){
   '<span class="badge">'+num(S.customers.length)+' pelanggan</span></div>'+
   '<div class="card" id="masterCustomerList">'+masterCustomerListHtml()+"</div>";
 }
-function productForm(p){
-  var isNew=!p;p=p||{name:"",code:"",category:S.categories[0]||"",buy:"",sell:"",stock:"",unit:"pcs",minStock:5};
+function productForm(p,prefillBarcode){
+  var isNew=!p;p=p||{name:"",code:"",barcode:prefillBarcode||"",category:S.categories[0]||"",buy:"",sell:"",stock:"",unit:"pcs",minStock:5};
   var units=["pcs","porsi","gelas","botol","pack","kg","gram","liter","ml","dus","lembar","pasang"];
-  openSheet("<h2>"+(isNew?"Tambah Produk":"Edit Produk")+'</h2><p class="sub">Harga jual dan stok dipakai langsung di kasir.</p>'+
+  openSheet("<h2>"+(isNew?"Tambah Produk":"Edit Produk")+'</h2><p class="sub">Harga jual dan stok dipakai langsung di kasir. '+
+  'Barcode opsional — kalau diisi harus unik, supaya scan kamera di kasir langsung menemukan produk ini.</p>'+
   '<form id="productForm"><input type="hidden" name="id" value="'+esc(p.id||"")+'"><div class="formgrid">'+
   '<label class="f full">Nama produk<input class="input" name="name" aria-label="Nama" required value="'+esc(p.name)+'" placeholder="Contoh: Kopi Susu"></label>'+
   '<label class="f">Kode / SKU<input class="input" name="code" aria-label="Kode SKU" value="'+esc(p.code)+'" placeholder="SKU-001"></label>'+
+  '<label class="f">Kode / Barcode (opsional)<input class="input" id="productBarcodeInp" name="barcode" aria-label="Barcode" value="'+esc(p.barcode||"")+'" placeholder="Scan / ketik barcode kemasan"></label>'+
   '<label class="f">Kategori<select class="input" name="category" aria-label="Kategori">'+
     S.categories.map(function(c){return '<option'+(c===p.category?" selected":"")+">"+esc(c)+"</option>";}).join("")+"</select></label>"+
   '<label class="f">Harga beli / modal (Rp)<input class="input" name="buy" aria-label="Harga beli" type="number" min="0" inputmode="numeric" value="'+esc(p.buy)+'"></label>'+
@@ -1373,7 +1766,7 @@ function setCartOpen(open){
 function renderKasir(){
   var cartWasOpen=document.body.classList.contains("cart-open");
   var tabs=[["kasir","Kasir"],["riwayat","Riwayat"],["retur","Retur"],["laporan","Laporan"]];
-  var html='<div class="pagehead"><div><h1>Transaksi</h1><p class="sub">Ketuk produk untuk masuk keranjang, lalu bayar dan cetak struk.</p></div></div>'+
+  var html='<div class="pagehead"><div><h1>Transaksi</h1><p class="sub">Ketuk produk atau scan barcode untuk masuk keranjang, tahan keranjang bila pelanggan berikutnya sudah antre, lalu bayar dan cetak struk.</p></div></div>'+
   '<div class="tabs" role="tablist">'+tabs.map(function(t){
     return '<button type="button" class="tab'+(ui.kasirTab===t[0]?" active":"")+'" data-action="kasir-tab" data-tab="'+t[0]+'">'+t[1]+
     (t[0]==="laporan"&&S.plan!=="pro"?' <span class="badge pro">PRO</span>':"")+"</button>";
@@ -1388,11 +1781,17 @@ function renderKasir(){
 function kasirMain(){
   var q=ui.kasirQ.toLowerCase();
   var list=S.products.filter(function(p){
-    return (ui.kasirCat==="Semua"||p.category===ui.kasirCat)&&p.name.toLowerCase().indexOf(q)>=0;});
+    return (ui.kasirCat==="Semua"||p.category===ui.kasirCat)&&
+      (p.name.toLowerCase().indexOf(q)>=0||(p.code||"").toLowerCase().indexOf(q)>=0||
+       (p.barcode||"").toLowerCase().indexOf(q)>=0);});
   var t=cartTotals();
   return '<div class="kasir"><div>'+
   '<div class="toolbar"><div class="searchbar">'+icon("search")+
-  '<input class="input" id="kasirQ" type="search" placeholder="Cari produk…" value="'+esc(ui.kasirQ)+'" aria-label="Cari produk di kasir"></div></div>'+
+  '<input class="input" id="kasirQ" type="search" placeholder="Cari nama / kode / barcode…" value="'+esc(ui.kasirQ)+'" aria-label="Cari produk di kasir"></div></div>'+
+  '<div class="kasir-actions mb">'+
+  '<button type="button" class="btn primary" data-action="scan-open">'+icon("scan")+"Scan Barcode</button>"+
+  '<button type="button" class="btn" data-action="held-list">'+icon("pause")+"Keranjang Tertahan"+
+    (heldCarts().length?' <span class="count-badge">'+heldCarts().length+"</span>":"")+"</button></div>"+
   '<div class="chips mb">'+["Semua"].concat(S.categories).map(function(c){
     return '<button type="button" class="chip'+(ui.kasirCat===c?" active":"")+'" data-action="kasir-cat" data-cat="'+esc(c)+'">'+esc(c)+"</button>";
   }).join("")+"</div>"+
@@ -1403,7 +1802,8 @@ function kasirMain(){
         var inCart=(ui.cart.find(function(c){return c.id===p.id;})||{}).qty||0;
         return '<button type="button" class="prod" data-action="cart-add" data-id="'+esc(p.id)+'" '+(p.stock<=0?"disabled":"")+
         ' aria-label="Tambah '+esc(p.name)+' ke keranjang"><span class="badge grey" style="align-self:flex-start">'+esc(p.category)+"</span>"+
-        "<b>"+esc(p.name)+'</b><span class="stock">'+(p.stock<=0?"Stok habis":"Stok "+num(p.stock)+" "+esc(p.unit))+
+        "<b>"+esc(p.name)+'</b>'+(p.barcode?'<span class="stock num">'+icon("barcode")+" "+esc(p.barcode)+"</span>":"")+
+        '<span class="stock">'+(p.stock<=0?"Stok habis":"Stok "+num(p.stock)+" "+esc(p.unit))+
         (inCart?" · di keranjang "+inCart:"")+'</span><span class="price num">'+rp(p.sell)+"</span></button>";
       }).join("")+"</div>"
     :'<div class="card empty">'+icon("search")+"<b>Produk tidak ditemukan</b>Coba kata kunci atau kategori lain.</div>")+
@@ -1445,10 +1845,11 @@ function cartPanel(t){
   '<label class="f">Atau isi manual — nama pelanggan (opsional)<input class="input" id="custNameInp" value="'+esc(ui.customerName)+'" placeholder="Kosong = Umum" aria-label="Nama pelanggan"></label>'+
   '<label class="f">No. WhatsApp pelanggan (opsional)<input class="input" id="custPhoneInp" inputmode="tel" value="'+esc(ui.customerPhone)+'" placeholder="08xxxxxxxxxx — struk WA langsung ke nomor ini" aria-label="Nomor WhatsApp pelanggan"></label>'+
   '<label class="f">Nama kasir<input class="input" id="cashierInp" value="'+esc(ui.cashierName||S.profile.cashier||S.profile.owner||"")+'" placeholder="Nama kasir yang melayani" aria-label="Nama kasir"></label>'+
+  '<label class="f">Catatan keranjang (opsional)<input class="input" id="cartNoteInp" value="'+esc(ui.cartNote||"")+'" placeholder="Contoh: tanpa pedas, ambil nanti" aria-label="Catatan keranjang"></label>'+
   '<div class="totline"><span class="muted">Subtotal</span><span class="num">'+rp(t.sub)+"</span></div>"+
   '<div class="totline" style="align-items:center"><span class="muted">Diskon (Rp)</span>'+
     '<input class="input num" id="discountInp" type="number" min="0" inputmode="numeric" style="width:130px;text-align:right" value="'+esc(ui.discount||"")+'" placeholder="0" aria-label="Diskon rupiah"></div>'+
-  (Number(S.profile.tax)>0?'<div class="totline"><span class="muted">Pajak '+esc(S.profile.tax)+'%</span><span class="num">'+rp(t.tax)+"</span></div>":"")+
+  (t.taxRate>0?'<div class="totline"><span class="muted">Pajak '+esc(t.taxRate)+'%</span><span class="num">'+rp(t.tax)+"</span></div>":"")+
   '<div class="totline grand"><span>Total</span><span class="num">'+rp(t.total)+"</span></div>"+
   '<div class="paymethods" role="group" aria-label="Metode pembayaran">'+
     ["Tunai","QRIS","Transfer","Debit"].map(function(m){
@@ -1461,6 +1862,13 @@ function cartPanel(t){
        return '<button type="button" data-action="cash-quick" data-amt="'+a+'">'+rp(a)+"</button>";}).join("")+"</div>"+
      (ui.cash!==""?'<div class="totline mt"><span class="muted">'+(change>=0?"Kembalian":"Kurang")+'</span><b class="num" style="color:'+(change>=0?"var(--green)":"var(--red)")+'">'+rp(Math.abs(change))+"</b></div>":"")
     :'<p class="muted small mb">Pembayaran '+esc(ui.payMethod)+' dianggap lunas sebesar total belanja.</p>')+
+  (ui.cart.length?'<div class="kasir-actions mt">'+
+    '<button type="button" class="btn amber" data-action="cart-hold">'+icon("pause")+"Tahan Keranjang</button>"+
+    '<button type="button" class="btn" data-action="held-list">'+icon("pause")+"Tertahan"+
+      (heldCarts().length?' <span class="count-badge">'+heldCarts().length+"</span>":"")+"</button></div>"+
+    '<p class="muted small mt">Ditahan = disimpan untuk dilanjutkan nanti, keranjang aktif kosong buat pelanggan berikutnya. Stok belum berkurang.</p>'
+   :(heldCarts().length?'<button type="button" class="btn block mt" data-action="held-list">'+icon("pause")+
+      'Lihat Keranjang Tertahan <span class="count-badge">'+heldCarts().length+"</span></button>":""))+
   '<button type="button" class="btn primary block mt checkout-sticky" data-action="checkout" '+(ui.cart.length?"":"disabled")+'>'+
     icon("wallet")+"Bayar "+(ui.cart.length?rp(t.total):"")+"</button>"+
   "</aside>";
@@ -1502,7 +1910,7 @@ function laporanMain(){
   if(S.plan!=="pro"){
     return '<div class="card empty" style="padding:48px 22px">'+icon("crown")+
     "<b>Laporan lengkap adalah fitur Pro</b>Lihat produk terlaris, penjualan per metode bayar, dan ekspor laporan CSV.<br>"+
-    '<span class="muted">Paket Free tetap bisa kasir tanpa batas transaksi, '+FREE_PRODUCT_LIMIT+' produk, pelanggan tanpa batas, retur sebagian, stok opname, backup, dan cetak struk.</span>'+
+    '<span class="muted">Paket Free tetap bisa kasir tanpa batas transaksi, tahan keranjang, scan barcode kamera, '+FREE_PRODUCT_LIMIT+' produk, pelanggan tanpa batas, retur sebagian, stok opname, backup, dan cetak struk.</span>'+
     '<div class="mt"><button type="button" class="btn amber" data-action="upgrade">'+icon("crown")+"Upgrade ke Pro — Rp29.000/bulan</button></div></div>";
   }
   var all=S.transactions,rets=S.returns||[];
@@ -1561,7 +1969,9 @@ function checkout(){
   var cash=ui.payMethod==="Tunai"?(Number(ui.cash)||0):t.total;
   if(ui.payMethod==="Tunai"&&cash<t.total){toast("Uang diterima kurang "+rp(t.total-cash));return;}
   for(var i=0;i<ui.cart.length;i++){var p=prod(ui.cart[i].id);
-    if(!p||p.stock<ui.cart[i].qty){toast("Stok "+(p?p.name:"produk")+" tidak cukup");return;}}
+    if(!p){toast("Ada produk di keranjang yang sudah dihapus dari Master Data. Keluarkan dulu itemnya.");return;}
+    if(p.stock<ui.cart[i].qty){toast("Stok "+p.name+" tinggal "+p.stock+" "+p.unit+
+      ", di keranjang "+ui.cart[i].qty+". Kurangi qty-nya dulu.");return;}}
   var inv=nextDocNumber("INV","invoice",S.transactions);
   var cust=S.customers.find(function(c){return c.id===ui.customerId;});
   var tx={id:uid("tx"),invoice:inv,ts:Date.now(),method:ui.payMethod,
@@ -1570,6 +1980,7 @@ function checkout(){
     cashier:(ui.cashierName||"").trim()||S.profile.cashier||S.profile.owner||"",
     customer:(ui.customerName||"").trim()||(cust?cust.name:"")||"Umum",
     customerPhone:(ui.customerPhone||"").trim()||(cust?cust.phone:"")||"",
+    note:(ui.cartNote||"").trim(),
     subtotal:t.sub,discount:t.disc,tax:t.tax,total:t.total,
     cash:cash,change:cash-t.total,
     items:ui.cart.map(function(c){var p=prod(c.id);
@@ -1577,6 +1988,7 @@ function checkout(){
   tx.items.forEach(function(i){prod(i.id).stock-=i.qty;});
   S.transactions.unshift(tx);
   ui.cart=[];ui.discount=0;ui.cash="";ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";
+  ui.cartNote="";ui.cartTaxRate=null;ui.payMethod="Tunai";
   document.body.classList.remove("cart-open");
   markDirtySave();
   renderKasir();renderNav();showReceipt(tx,true);
@@ -1613,6 +2025,7 @@ function receiptText(tx){
   out.push(pair("Jam "+fmtTime(tx.ts),tx.method));
   out=out.concat(wrap("Kasir: "+(tx.cashier||"-")));
   out=out.concat(wrap("Pelanggan: "+(tx.customer||"Umum")));
+  if(tx.note)out=out.concat(wrap("Catatan: "+tx.note));
   out.push(line());
   tx.items.forEach(function(i){
     out=out.concat(wrap(i.name));
@@ -1649,6 +2062,7 @@ function waReceiptText(tx){
   out.push("Kasir: "+(tx.cashier||"-"));
   out.push("Pelanggan: "+(tx.customer||"Umum"));
   out.push("Pembayaran: "+tx.method);
+  if(tx.note)out.push("Catatan: "+tx.note);
   out.push(sep);
   out.push("*Detail Belanja*");
   tx.items.forEach(function(i){
@@ -2000,7 +2414,7 @@ function renderProfil(){
 
   '<div class="card mb"><div class="sec-title"><h2>'+icon("save")+' Penyimpanan di HP</h2>'+
   (storageInfo.error?'<span class="badge red">Perlu perhatian</span>':'<span class="badge">Tersimpan otomatis</span>')+"</div>"+
-  '<p class="muted small mb">Produk, pelanggan, transaksi, retur, stok, dan profil <b>tersimpan otomatis di HP ini</b> '+
+  '<p class="muted small mb">Produk, pelanggan, transaksi, retur, keranjang tertahan, stok, dan profil <b>tersimpan otomatis di HP ini</b> '+
   'setiap ada perubahan — tetap ada walau halaman ditutup atau HP dimatikan, dan bisa dipakai tanpa internet setelah halaman termuat. '+
   'Data terikat pada browser dan alamat halaman ini, jadi kalau data browser dibersihkan, ganti HP, atau ganti alamat, '+
   'data tidak ikut pindah. File backup di bawah tetap jadi penyelamatnya.</p>'+
@@ -2026,13 +2440,14 @@ function renderProfil(){
   '<button type="button" class="btn" data-action="printer-test">'+icon("printer")+"Tes Cetak</button></div></div>"+
 
   '<div class="card"><div class="sec-title"><h2>'+icon("shield")+' Backup Data</h2></div>'+
-  '<p class="muted small mb">Unduh file backup berisi produk, pelanggan, transaksi, retur, dan profil. '+
+  '<p class="muted small mb">Unduh file backup berisi produk (termasuk barcode), pelanggan, transaksi, retur, keranjang tertahan, dan profil. '+
   'Simpan file-nya di Google Drive / kirim ke WA sendiri, lalu impor lagi kapan pun untuk memulihkan data '+
   '(mis. setelah ganti HP).</p>'+
   '<div class="kv"><span>Produk</span><b>'+num(S.products.length)+"</b></div>"+
   '<div class="kv"><span>Transaksi</span><b>'+num(S.transactions.length)+"</b></div>"+
   '<div class="kv"><span>Retur</span><b>'+num((S.returns||[]).length)+"</b></div>"+
   '<div class="kv"><span>Pelanggan</span><b>'+num(S.customers.length)+"</b></div>"+
+  '<div class="kv"><span>Keranjang tertahan</span><b>'+num(heldCarts().length)+"</b></div>"+
   '<div class="kv"><span>Backup terakhir</span><b>'+
     (S.lastBackupAt?fmtDate(S.lastBackupAt)+" · "+fmtTime(S.lastBackupAt):"Belum pernah")+"</b></div>"+
   '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
@@ -2061,7 +2476,7 @@ function renderProfil(){
   updateAdCalc();
 }
 function planCards(){
-  var freeFeats=["Kasir & transaksi tanpa batas","Maksimal "+FREE_PRODUCT_LIMIT+" produk","Pelanggan tanpa batas — cari nama / no. WA","Retur sebagian + refund & struk retur","Data tersimpan otomatis di HP","Stok opname & cetak struk Bluetooth","Backup & impor data","Banner sponsor kecil di Beranda saja (tidak di kasir/struk)"];
+  var freeFeats=["Kasir & transaksi tanpa batas","Tahan keranjang & scan barcode kamera","Maksimal "+FREE_PRODUCT_LIMIT+" produk","Pelanggan tanpa batas — cari nama / no. WA","Retur sebagian + refund & struk retur","Data tersimpan otomatis di HP","Stok opname & cetak struk Bluetooth","Backup & impor data","Banner sponsor kecil di Beranda saja (tidak di kasir/struk)"];
   var proFeats=["Semua fitur Free","Produk tanpa batas","Tanpa banner sponsor sama sekali","Laporan penjualan lengkap","Produk terlaris & laba kotor","Ekspor laporan CSV","Prioritas bantuan"];
   function card(name,price,per,feats,featured,btn){
     return '<div class="plan'+(featured?" featured":"")+'"><span class="badge '+(featured?"pro":"grey")+'">'+name+"</span>"+
@@ -2110,6 +2525,7 @@ function importBackup(file){
       if(!st||!Array.isArray(st.products)||!st.profile)throw new Error("format");
       S=normalizeState(st); /* backup lama tanpa retur tetap bisa dipulihkan */
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.returnDraft=null;
+      ui.cartNote="";ui.cartTaxRate=null;ui.payMethod="Tunai";
       ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";
       ui.cashierName=S.profile.cashier||"";
       markDirtySave();
@@ -2120,8 +2536,8 @@ function importBackup(file){
 }
 function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
 function exportCsvProducts(){
-  var rows=[["Kode","Nama Produk","Kategori","Harga Beli","Harga Jual","Stok","Satuan"]];
-  S.products.forEach(function(p){rows.push([p.code,p.name,p.category,p.buy,p.sell,p.stock,p.unit]);});
+  var rows=[["Kode","Barcode","Nama Produk","Kategori","Harga Beli","Harga Jual","Stok","Satuan"]];
+  S.products.forEach(function(p){rows.push([p.code,p.barcode||"",p.name,p.category,p.buy,p.sell,p.stock,p.unit]);});
   download("produk-pos-umkm.csv",rows.map(function(r){return r.map(csvCell).join(";");}).join("\n"),"text/csv;charset=utf-8");
   toast("CSV produk terunduh.");
 }
@@ -2212,7 +2628,7 @@ document.addEventListener("click",function(e){
     confirmDialog("Hapus data contoh?","Produk, pelanggan, transaksi, dan riwayat opname contoh akan dihapus, profil toko dikosongkan. Kamu bisa mengisinya lagi kapan pun lewat Setting → Data Uji Coba.","Hapus Contoh",function(){
       var plan=S.plan,store=S.profile.store;
       S=freshState(false);S.plan=plan;S.profile.store=store;
-      ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";
+      ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.cartNote="";ui.cartTaxRate=null;
       ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cashierName="";
       renderAll();toast("Data contoh dihapus. Selamat mulai!");
     });
@@ -2221,7 +2637,7 @@ document.addEventListener("click",function(e){
     confirmDialog("Isi data uji coba?","Profil toko, produk, pelanggan, dan transaksi contoh akan diisi lagi dan menggantikan data saat ini. Kalau ada data penting, unduh backup dulu ya.","Isi Data Uji Coba",function(){
       var plan=S.plan;
       S=freshState(true);S.plan=plan;
-      ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";
+      ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.cartNote="";ui.cartTaxRate=null;
       ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cashierName=S.profile.cashier;
       switchView("home");toast("Data uji coba terisi. Silakan dicoba lagi!");
     });
@@ -2317,7 +2733,7 @@ document.addEventListener("click",function(e){
     if(it){it.qty--;if(it.qty<=0)ui.cart=ui.cart.filter(function(c){return c.id!==id;});}
     scheduleSave();renderKasir();renderNav();
   }
-  else if(a==="cart-clear"){ui.cart=[];ui.discount=0;ui.cash="";document.body.classList.remove("cart-open");scheduleSave();renderKasir();renderNav();}
+  else if(a==="cart-clear"){clearActiveCart();document.body.classList.remove("cart-open");scheduleSave();renderKasir();renderNav();}
   else if(a==="cart-open")setCartOpen(true);
   else if(a==="cart-close")setCartOpen(false);
   else if(a==="pay-method"){ui.payMethod=el.getAttribute("data-method");scheduleSave();renderKasir();
@@ -2326,6 +2742,47 @@ document.addEventListener("click",function(e){
     var amt=el.getAttribute("data-amt");
     ui.cash=amt==="pas"?String(cartTotals().total):amt;scheduleSave();renderKasir();
     setCartOpen(true);
+  }
+  else if(a==="cart-hold")holdCurrentCart();
+  else if(a==="held-list")openHeldList();
+  else if(a==="held-resume")attemptResumeHeld(id);
+  else if(a==="held-resume-hold-active"){
+    if(holdCurrentCart({quiet:true})){
+      renderKasir();renderNav();
+      attemptResumeHeld(id);
+    }
+  }
+  else if(a==="held-resume-adjust"){
+    var hh=heldCarts().find(function(x){return x.id===id;});
+    if(hh)doResumeHeld(id,heldIssues(hh).adjusted);
+  }
+  else if(a==="held-delete")deleteHeld(id);
+  else if(a==="scan-open")openScanSheet();
+  else if(a==="scan-start"){
+    if(scanState.active){stopScanner();setScanStatus("Kamera dimatikan. Ketuk Mulai Kamera untuk memindai lagi, atau ketik kode manual.");}
+    else{scanState.lastCode="";startScanner();}
+  }
+  else if(a==="scan-again"){
+    var sr=$("scanResult");if(sr)sr.innerHTML="";
+    scanState.lastCode="";startScanner();
+  }
+  else if(a==="scan-manual-submit"){
+    var sm=$("scanManualInp");
+    handleCodeInput(sm?sm.value:"","manual");
+  }
+  else if(a==="scan-manual-code")handleCodeInput(el.getAttribute("data-code"),"manual");
+  else if(a==="scan-add-product"){
+    var bc=el.getAttribute("data-code")||"";
+    if(S.plan==="free"&&S.products.length>=FREE_PRODUCT_LIMIT){
+      closeSheet();toast("Batas Free "+FREE_PRODUCT_LIMIT+" produk tercapai.");upgradeSheet();return;}
+    if(!S.categories.length){closeSheet();toast("Tambah kategori dulu ya.");ui.masterTab="kategori";switchView("master");return;}
+    closeSheet();productForm(null,bc);
+  }
+  else if(a==="scan-search-manual"){
+    var sq=el.getAttribute("data-code")||"";
+    closeSheet();ui.kasirTab="kasir";ui.kasirQ=sq;ui.kasirCat="Semua";
+    renderKasir();
+    toast("Mencari “"+sq+"” di daftar produk kasir.");
   }
   else if(a==="checkout")checkout();
   else if(a==="tx-detail"){
@@ -2417,6 +2874,7 @@ document.addEventListener("click",function(e){
   else if(a==="reset-all"){
     confirmDialog("Reset semua data?","Produk, pelanggan, transaksi, dan profil akan dihapus permanen dari halaman ini.","Ya, Reset",function(){
       S=freshState(false);ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.customerId="";
+      ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cartNote="";ui.cartTaxRate=null;
       renderAll();toast("Semua data direset. Mulai dari kosong.");
     });
   }
@@ -2440,6 +2898,7 @@ document.addEventListener("input",function(e){
   else if(id==="custNameInp"){ui.customerName=e.target.value;if(ui.customerId)ui.customerId="";scheduleSave();}
   else if(id==="custPhoneInp"){ui.customerPhone=e.target.value;if(ui.customerId)ui.customerId="";scheduleSave();}
   else if(id==="cashierInp"){ui.cashierName=e.target.value;scheduleSave();}
+  else if(id==="cartNoteInp"){ui.cartNote=e.target.value;scheduleSave();}
   else if(id==="discountInp"){ui.discount=e.target.value;scheduleSave();
     clearTimeout(window.__discT);window.__discT=setTimeout(function(){
       renderKasir();setCartOpen(true);
@@ -2483,11 +2942,22 @@ function handleFormSubmit(f){
   var fd=new FormData(f);
   if(f.getAttribute("id")==="productForm"){
     var data={name:String(fd.get("name")||"").trim(),code:String(fd.get("code")||"").trim(),
+      barcode:String(fd.get("barcode")||"").trim(),
       category:String(fd.get("category")||""),buy:Number(fd.get("buy"))||0,
       sell:Number(fd.get("sell"))||0,stock:Number(fd.get("stock"))||0,
       unit:String(fd.get("unit")||"pcs"),minStock:Number(fd.get("minStock"))||0};
     if(!data.name)return;
     var pid=String(fd.get("id")||"");
+    if(data.barcode){
+      var dup=S.products.find(function(x){
+        return x.id!==pid&&(((x.barcode||"").trim().toLowerCase()===data.barcode.toLowerCase())||
+          ((x.code||"").trim().toLowerCase()===data.barcode.toLowerCase()));});
+      if(dup){
+        toast("Barcode “"+data.barcode+"” sudah dipakai produk “"+dup.name+"”. Barcode harus unik.");
+        var bInp=$("productBarcodeInp");if(bInp){bInp.focus();bInp.select();}
+        return;
+      }
+    }
     if(pid){Object.assign(prod(pid),data);toast("Produk diperbarui.");}
     else{data.id=uid("prd");S.products.unshift(data);S.sample=false;toast("Produk ditambahkan.");}
     closeSheet();renderAll();
@@ -2522,6 +2992,9 @@ document.addEventListener("submit",function(e){
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape")closeSheet();
+  if(e.key==="Enter"&&e.target&&e.target.id==="scanManualInp"){
+    e.preventDefault();handleCodeInput(e.target.value,"manual");return;
+  }
   if(e.key==="Enter"&&e.target&&e.target.id==="customerSearchInp"){
     e.preventDefault();
     var hits=searchCustomers(ui.customerQ,1);
