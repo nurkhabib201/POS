@@ -559,27 +559,33 @@ input,select,textarea{font-size:16px}
 .prodgrid{grid-template-columns:1fr 1fr;gap:11px}
 .prod{min-height:124px;padding:13px}
 /* sheet keranjang: header aplikasi tetap terlihat di atas, judul sheet
-   dan tombol Bayar/Tahan selalu terlihat, hanya isi tengah yang scroll */
+   dan tombol Bayar/Tahan selalu terlihat, hanya isi tengah yang scroll.
+   Tinggi sheet PASTI (bukan max-height): di WebView Android, flex column
+   di dalam max-height bisa meluber sehingga footer Bayar/Tahan menimpa
+   isi di atasnya. Footer satu aliran normal tanpa bayangan ke atas,
+   jadi tidak ada layer yang tumpang tindih. */
 .cart{position:fixed;left:0;right:0;margin-inline:auto;bottom:0;top:auto;z-index:70;width:min(100%,430px);
-  display:flex;flex-direction:column;overflow:hidden;padding:0;
+  display:flex;flex-direction:column;overflow:hidden;padding:0;isolation:isolate;
   border-radius:24px 24px 0 0;
-  max-height:calc(100vh - 88px - env(safe-area-inset-top,0px));
-  max-height:calc(100dvh - 88px - env(safe-area-inset-top,0px));
+  height:calc(100vh - 88px - env(safe-area-inset-top,0px));
+  height:calc(100dvh - 88px - env(safe-area-inset-top,0px));
   transform:translateY(105%);visibility:hidden;
   transition:transform .25s ease,visibility 0s linear .25s;
   box-shadow:0 -12px 40px rgba(11,60,48,.28)}
 .cart.open{transform:translateY(0);visibility:visible;transition:transform .25s ease}
 @media(prefers-reduced-motion:reduce){.cart,.cart.open{transition:none}}
-.cart-head{flex:none;padding:15px 18px 11px;border-bottom:1px solid var(--line);background:var(--surface)}
+/* navigasi bawah tidak ikut tampil di belakang sheet keranjang */
+body.cart-open .bottomnav{visibility:hidden}
+.cart-head{flex:0 0 auto;padding:15px 18px 11px;border-bottom:1px solid var(--line);background:var(--surface)}
 .cart-head .sec-title{margin-bottom:0}
 .cart-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;padding:2px 18px 16px}
-.cart-actions{flex:none;padding:12px 18px calc(14px + var(--safe-b));
-  border-top:1px solid var(--line);background:var(--surface);
-  box-shadow:0 -8px 20px rgba(11,60,48,.10)}
-.cart-actions .btn.primary{min-height:52px;font-size:16px}
-.cart-actions .kasir-actions{margin-top:10px}
-.cart-actions .kasir-actions .btn{min-height:48px}
+  -webkit-overflow-scrolling:touch;padding:2px 18px 24px}
+.cart-actions{flex:0 0 auto;display:flex;flex-direction:column;gap:12px;
+  padding:14px 18px calc(14px + var(--safe-b));
+  border-top:1px solid var(--line);background:var(--surface)}
+.cart-actions .btn.primary{min-height:54px;font-size:16px}
+.cart-actions .kasir-actions{flex-wrap:nowrap;margin-top:0}
+.cart-actions .kasir-actions .btn{flex:1 1 0;min-width:0;min-height:50px}
 .cart-close-x{display:inline-grid!important}
 .cartfab{display:flex;position:fixed;left:0;right:0;margin-inline:auto;
   width:min(calc(100% - 32px),398px);z-index:54;align-items:center;gap:10px;
@@ -660,8 +666,6 @@ body.locked #authGate{display:grid;place-items:center}
   border:1.5px dashed var(--brand);border-radius:14px;padding:16px 8px;margin:14px 0;user-select:all;overflow-wrap:anywhere}
 .checkline{display:flex;gap:10px;align-items:center;font-weight:700;margin:14px 0;cursor:pointer}
 .checkline input{width:23px;height:23px;flex:none;accent-color:var(--brand)}
-.top-logout{flex:none;padding:8px 11px!important}
-.top-logout svg{width:17px;height:17px}
 .bottomnav.kasir-nav{grid-template-columns:repeat(3,1fr)}
 .login-actions{display:flex;gap:8px;flex-wrap:wrap}
 .login-actions .btn{flex:1 1 130px}
@@ -688,7 +692,6 @@ body.locked #authGate{display:grid;place-items:center}
       <div class="mark" id="topMark">P</div>
       <div><b id="topName">POS UMKM</b><br><span id="topSub">Paket Free</span></div>
       <div class="spacer"></div><span id="topPlan"></span>
-      <button type="button" class="btn sm danger top-logout" id="topLogout" data-action="logout" hidden>Logout</button>
     </div>
 
     <!-- BERANDA -->
@@ -2622,17 +2625,13 @@ function renderNav(){
   $("brandSub").textContent=identity;
   $("topSub").textContent=identity;
   $("topPlan").innerHTML=kasir?"":(S.plan==="pro"?'<span class="badge pro">'+icon("crown")+"PRO</span>":'<span class="badge grey">FREE</span>');
-  var topLogout=$("topLogout");
-  topLogout.hidden=false;
-  topLogout.innerHTML=icon("power")+"Logout";
   $("planBox").innerHTML=kasir?"":(S.plan==="pro"
     ?"<b>"+icon("crown")+"Paket Pro</b>"+
      '<button type="button" class="btn amber block sm" data-action="nav" data-view="profil">Paket</button>'
     :"<b>"+icon("crown")+"Pro · Rp29.000/bln</b>"+
      '<button type="button" class="btn amber block sm" data-action="upgrade">Upgrade</button>');
   $("sideUser").innerHTML='<div class="planbox" style="margin-top:10px"><b>'+icon("user")+
-    esc(sessionName())+'</b><p>'+(kasir?"Kasir":"Admin")+'</p>'+
-    '<button type="button" class="btn block sm danger" data-action="logout">'+icon("power")+"Logout</button></div>";
+    esc(sessionName())+'</b><p>'+(kasir?"Kasir":"Admin")+"</p></div>";
 }
 function switchView(v){
   if(!authSession){renderAuthGate();syncNativeBanner();return;}
@@ -4317,9 +4316,9 @@ function renderProfil(){
     printerChar?'<span class="badge">Terhubung</span>':"")+
   setGroup("backup","shield","Backup",backupBody)+
   setGroup("contoh","refresh","Data Contoh",contohBody)+
-  '<button type="button" class="btn danger block" data-action="logout" style="margin-top:6px">'+
-    icon("power")+"Logout · "+esc(sessionName())+"</button>"+
-  updateRowHtml();
+  updateRowHtml()+
+  '<button type="button" class="btn danger block" data-action="logout" style="margin-top:10px">'+
+    icon("power")+"Logout · "+esc(sessionName())+"</button>";
 }
 function planCards(){
   var freeFeats=["Login Admin & Kasir","Kasir tanpa batas",FREE_PRODUCT_LIMIT+" produk","Retur + tahan keranjang","Scan barcode","Laporan harian & bulanan","Banner sponsor"];
