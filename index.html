@@ -137,11 +137,11 @@ label.f .input{margin-top:6px;font-weight:400}
   display:grid;place-items:center;font-weight:800;flex:none;font-size:16px}
 .row .grow{flex:1;min-width:0}
 .row .grow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.empty{text-align:center;padding:38px 18px;color:var(--muted)}
+.empty{text-align:center;padding:26px 16px;color:var(--muted)}
 .empty svg{width:42px;height:42px;margin-bottom:10px;color:var(--line)}
 .empty b{color:var(--ink);display:block;font-size:16px;margin-bottom:4px}
-.banner{display:flex;gap:13px;align-items:flex-start;background:var(--amber-soft);border:1px solid var(--amber);
-  border-radius:var(--radius);padding:15px 17px;margin-bottom:18px}
+.banner{display:flex;gap:11px;align-items:flex-start;background:var(--amber-soft);border:1px solid var(--amber);
+  border-radius:var(--radius);padding:12px 14px;margin-bottom:14px}
 .banner svg{color:var(--amber);margin-top:2px}
 .banner .grow{flex:1}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -227,7 +227,7 @@ body.cart-open .cartfab{display:none!important}
 .photo-card{border:2px solid var(--brand);box-shadow:var(--shadow)}
 .photo-card .sec-title h2{display:flex;align-items:center;gap:9px}
 .photo-card .sec-title h2 svg{color:var(--brand)}
-.photo-panel{border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:14px;background:var(--surface)}
+.photo-panel{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--surface)}
 .photo-panel h3{font-size:16px;display:flex;align-items:center;gap:8px}
 .photo-panel h3 svg{color:var(--brand);width:19px;height:19px}
 .photo-panel .desc{color:var(--muted);font-size:13.5px;margin:5px 0 12px}
@@ -240,26 +240,26 @@ body.cart-open .cartfab{display:none!important}
 .header-preview .spacer{flex:1}
 .receipt-mini{background:#fff;color:#14201c;border:1px solid var(--line);border-radius:14px;
   padding:16px 14px 13px;margin-bottom:12px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.receipt-mini img{display:block;width:78px;height:78px;object-fit:contain;margin:0 auto 8px;border-radius:16px}
+.receipt-mini img{display:block;width:54px;height:54px;object-fit:contain;margin:0 auto 8px;border-radius:16px}
 .receipt-mini b{display:block;font-size:15px;overflow-wrap:anywhere}
 .receipt-mini .rline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-size:12px;color:#44554d;margin-top:3px}
 .receipt-mini .rtotal{border-top:1px dashed #c9d6cf;margin-top:9px;padding-top:8px;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700}
-.photo-status{font-size:13.5px;font-weight:700;margin:0 0 12px;overflow-wrap:anywhere}
+.photo-status{font-size:13px;font-weight:700;margin:0 0 8px;overflow-wrap:anywhere}
 .photo-status.default{color:var(--muted);font-weight:600}
 .photo-status.ok{color:var(--green)}
 .photo-status.err{color:var(--red)}
 .photo-status.busy{color:var(--amber)}
 .logo-actions.big{margin-top:0}
 .logo-actions.big .btn{min-height:50px;font-size:15px}
-.upload-wrap{position:relative;display:inline-flex;flex:1 1 190px}
+.upload-wrap{position:relative;display:inline-flex;flex:1 1 150px}
 .upload-wrap .btn{flex:1;width:100%}
 .logo-file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .logo-file-input:focus-visible + label{outline:3px solid var(--amber);outline-offset:2px}
 label.btn{cursor:pointer}
-.logo-same{display:flex;gap:12px;align-items:flex-start;background:var(--brand-soft);
-  border:1px solid var(--brand);border-radius:14px;padding:14px;margin-top:14px;cursor:pointer}
+.logo-same{display:flex;gap:10px;align-items:center;background:var(--brand-soft);
+  border:1px solid var(--brand);border-radius:12px;padding:10px 12px;margin-top:10px;cursor:pointer}
 .logo-same input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--brand)}
 .logo-same b{display:block;font-size:15px}
 .logo-same span{font-size:13px;color:var(--muted)}
@@ -282,11 +282,11 @@ label.btn{cursor:pointer}
   opacity:0;pointer-events:none;transition:.22s;max-width:min(92vw,480px);text-align:center;box-shadow:var(--shadow)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.plan{border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--surface)}
+.plan{border:1.5px solid var(--line);border-radius:var(--radius);padding:15px;background:var(--surface)}
 .plan.featured{border-color:#f5b942;box-shadow:var(--shadow)}
 .plan .price{font-size:27px;font-weight:900;margin:10px 0 2px}
-.plan ul{margin:14px 0 18px;padding:0;list-style:none}
-.plan li{display:flex;gap:9px;padding:5px 0;font-size:14.5px}
+.plan ul{margin:10px 0 14px;padding:0;list-style:none}
+.plan li{display:flex;gap:8px;padding:3px 0;font-size:14px}
 .plan li svg{width:17px;height:17px;color:var(--green);margin-top:3px}
 .steps{margin:0;padding-left:20px}.steps li{padding:4px 0}
 .kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -440,6 +440,21 @@ label.btn{cursor:pointer}
 .year-row .ynet{font-weight:900;text-align:right;white-space:nowrap}
 .year-row.future{opacity:.45}
 
+/* menu Setting: daftar ringkas buka-tutup */
+.set-group{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.set-group>summary{list-style:none;display:flex;align-items:center;gap:11px;padding:14px 15px;
+  font-weight:800;font-size:15.5px;cursor:pointer;min-height:52px}
+.set-group>summary::-webkit-details-marker{display:none}
+.set-group>summary svg{color:var(--brand)}
+.set-group>summary .spacer{flex:1}
+.set-group>summary::after{content:"\203A";font-size:22px;line-height:1;color:var(--muted);
+  transition:transform .15s ease}
+.set-group[open]>summary::after{transform:rotate(90deg)}
+.set-group[open]>summary{border-bottom:1px solid var(--line)}
+.set-body{padding:12px 14px 14px}
+.set-body .kv{padding:7px 0}
+.ver{font-size:11px;font-weight:700;color:var(--muted);margin-left:6px;vertical-align:2px}
+.ver-foot{text-align:center;color:var(--muted);font-size:12px;font-weight:600;margin:18px 0 4px}
 /* ---------- mobile ---------- */
 @media(max-width:900px){
   .app{grid-template-columns:1fr}
@@ -504,16 +519,16 @@ body{background:var(--outside)}
   border-bottom:1px solid var(--line)}
 .topbar .mark{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;
   display:grid;place-items:center;font-weight:900;flex:none}
-.topbar b{display:block;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar b{display:inline-block;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw;vertical-align:bottom}
 .topbar>div:nth-child(2){min-width:0}
 .topbar span{font-size:12.5px;color:var(--muted)}
 .topbar .spacer{flex:1}
-.pagehead{align-items:stretch;margin-bottom:16px}
+.pagehead{align-items:stretch;margin-bottom:12px}
 .pagehead>div{flex:1 1 100%}
 .pagehead h1{font-size:23px}
 .pagehead>.btn{flex:1}
 .pagehead>.badge{align-self:flex-start}
-.card{padding:16px;border-radius:18px}
+.card{padding:14px;border-radius:16px}
 input,select,textarea{font-size:16px}
 .kpis{grid-template-columns:1fr 1fr;gap:12px}
 .kpi .val{font-size:20px;overflow-wrap:anywhere}
@@ -589,7 +604,7 @@ input,select,textarea{font-size:16px}
 <div class="app">
   <aside class="sidebar" aria-label="Menu utama">
     <div class="brand"><div class="mark" id="brandMark">P</div>
-      <div><b id="brandName">POS UMKM</b><span id="brandSub">Kasir usaha kecil</span></div></div>
+      <div><b id="brandName">POS UMKM</b><span class="ver" style="color:inherit;opacity:.75">v1.0</span><br><span id="brandSub">Paket Free</span></div></div>
     <nav id="sideNav"></nav>
     <div class="spacer"></div>
     <div class="planbox" id="planBox"></div>
@@ -598,7 +613,7 @@ input,select,textarea{font-size:16px}
   <main class="main">
     <div class="topbar">
       <div class="mark" id="topMark">P</div>
-      <div><b id="topName">POS UMKM</b><span id="topSub">Kasir usaha kecil</span></div>
+      <div><b id="topName">POS UMKM</b><span class="ver">v1.0</span><br><span id="topSub">Paket Free</span></div>
       <div class="spacer"></div><span id="topPlan"></span>
     </div>
 
@@ -766,7 +781,8 @@ var ui={view:"home",masterTab:"produk",kasirTab:"kasir",masterQ:"",masterCat:"Se
   backupNagDismissed:false,returnDraft:null,cartNote:"",cartTaxRate:null,
   cashierName:"",discount:0,cash:"",opnameDraft:{},printerName:"",
   reportMode:"bulanan",reportPreset:"bulan-tertentu",reportFrom:"",reportTo:"",
-  reportMonth:"",reportYear:0,installDismissed:false,logoUpload:{header:null,receipt:null}};
+  reportMonth:"",reportYear:0,installDismissed:false,logoUpload:{header:null,receipt:null},
+  setOpen:{foto:true}};
 var printerChar=null;
 /* Logo bawaan: kotak hijau tua membulat dengan huruf W putih tebal.
    Ada DUA foto terpisah di Setting paling atas: headerLogo (header
@@ -978,7 +994,7 @@ function saveState(){
   }catch(e){
     storageInfo.error="Penyimpanan HP penuh / diblokir browser.";
     if(!storageInfo.errorShown){storageInfo.errorShown=true;
-      toast("Data gagal tersimpan di HP — segera Unduh Backup di Setting.");}
+      toast("Gagal tersimpan. Backup sekarang.");}
   }
 }
 function scheduleSave(){
@@ -1056,15 +1072,14 @@ function initStorage(){
 }
 function requestPersistentStorage(){
   if(!(navigator.storage&&navigator.storage.persist)){
-    toast("Browser ini belum mendukung kunci penyimpanan permanen. Data tetap tersimpan otomatis di HP ini.");
+    toast("Tidak didukung browser ini.");
     return;
   }
   navigator.storage.persist().then(function(granted){
     storageInfo.persisted=!!granted;
-    toast(granted?"Penyimpanan permanen di HP diaktifkan."
-      :"Browser belum mengizinkan kunci permanen — data tetap tersimpan otomatis, rajin backup ya.");
+    toast(granted?"Penyimpanan dikunci.":"Belum diizinkan. Rajin backup.");
     if(ui.view==="profil")renderProfil();
-  }).catch(function(){toast("Gagal meminta penyimpanan permanen.");});
+  }).catch(function(){toast("Gagal.");});
 }
 window.addEventListener("pagehide",function(){if(storageInfo.ready||storageInfo.dirty)saveState();});
 document.addEventListener("visibilitychange",function(){
@@ -1133,7 +1148,7 @@ function clearActiveCart(){
 }
 function holdCurrentCart(opts){
   opts=opts||{};
-  if(!ui.cart.length){if(!opts.quiet)toast("Keranjang masih kosong, belum bisa ditahan.");return null;}
+  if(!ui.cart.length){if(!opts.quiet)toast("Keranjang kosong.");return null;}
   var t=cartTotals();
   S.heldSeq=(Number(S.heldSeq)||0)+1;
   var cust=S.customers.find(function(c){return c.id===ui.customerId;});
@@ -1153,7 +1168,7 @@ function holdCurrentCart(opts){
   markDirtySave();
   if(!opts.quiet){
     renderKasir();renderNav();
-    toast("Keranjang ditahan: "+held.label+" ("+rp(held.total)+"). Stok belum berkurang.");
+    toast("Ditahan: "+held.label+" · "+rp(held.total));
   }
   return held;
 }
@@ -1161,22 +1176,18 @@ function heldIssues(h){
   var issues=[],adjusted=[];
   h.items.forEach(function(i){
     var pr=prod(i.id);
-    if(!pr){issues.push("Produk “"+(i.name||"tanpa nama")+"” sudah tidak ada di Master Data, akan dikeluarkan.");return;}
-    if(pr.stock<=0){issues.push("Stok "+pr.name+" sekarang habis, akan dikeluarkan.");return;}
+    if(!pr){issues.push("“"+(i.name||"Produk")+"” sudah dihapus.");return;}
+    if(pr.stock<=0){issues.push("Stok "+pr.name+" habis.");return;}
     var qty=i.qty;
-    if(qty>pr.stock){issues.push("Stok "+pr.name+" tinggal "+pr.stock+" "+pr.unit+
-      " (ditahan "+qty+"), qty akan disesuaikan jadi "+pr.stock+".");qty=pr.stock;}
-    if(i.price&&pr.sell!==i.price)issues.push("Harga "+pr.name+" berubah dari "+rp(i.price)+
-      " menjadi "+rp(pr.sell)+".");
+    if(qty>pr.stock){issues.push("Stok "+pr.name+" sisa "+pr.stock+", qty jadi "+pr.stock+".");qty=pr.stock;}
+    if(i.price&&pr.sell!==i.price)issues.push("Harga "+pr.name+": "+rp(i.price)+" → "+rp(pr.sell)+".");
     adjusted.push({id:i.id,qty:qty});
   });
   return{issues:issues,adjusted:adjusted};
 }
 function openHeldList(){
   var list=heldCarts();
-  openSheet("<h2>Keranjang Tertahan</h2>"+
-  '<p class="sub">Keranjang yang ditahan tersimpan di HP ini dan ikut backup. Stok belum berkurang — '+
-  'stok baru berkurang saat pembayaran selesai.</p>'+
+  openSheet("<h2>Tertahan</h2>"+
   (list.length?list.map(function(h){
     var count=h.items.reduce(function(a,i){return a+i.qty;},0);
     return '<div class="held-item"><div class="hhead"><div class="grow"><b>'+esc(h.label)+"</b>"+
@@ -1197,41 +1208,36 @@ function openHeldList(){
     '<button type="button" class="btn danger" data-action="held-delete" data-id="'+esc(h.id)+'">'+icon("trash")+"Hapus</button>"+
     "</div></div>";
   }).join("")
-  :'<div class="empty">'+icon("pause")+"<b>Belum ada keranjang tertahan</b>"+
-   "Saat keranjang aktif berisi, ketuk <b>Tahan Keranjang</b> untuk menyimpannya dan melayani pelanggan berikutnya dulu.</div>")+
+  :'<div class="empty">'+icon("pause")+"<b>Kosong</b></div>")+
   '<div class="actions"><button type="button" class="btn primary" data-action="close-sheet">Tutup</button></div>');
 }
 function attemptResumeHeld(id){
   var h=heldCarts().find(function(x){return x.id===id;});
-  if(!h){toast("Keranjang tertahan tidak ditemukan.");openHeldList();return;}
+  if(!h){toast("Tidak ditemukan.");openHeldList();return;}
   if(ui.cart.length){
     var t=cartTotals();
-    openSheet("<h2>Keranjang aktif masih berisi</h2>"+
-    '<p class="sub">Ada '+cartCount()+" item ("+rp(t.total)+") di keranjang aktif. Supaya tidak hilang, "+
-    'tahan dulu keranjang aktif itu, baru lanjutkan “'+esc(h.label)+'”.</p>'+
+    openSheet("<h2>Keranjang berisi</h2>"+
+    '<p class="sub">'+cartCount()+" item · "+rp(t.total)+". Tahan dulu?</p>"+
     '<div class="actions" style="flex-wrap:wrap">'+
     '<button type="button" class="btn" data-action="held-list">Batal</button>'+
     '<button type="button" class="btn primary" data-action="held-resume-hold-active" data-id="'+esc(h.id)+'">'+
-    icon("pause")+"Tahan Aktif, Lalu Lanjutkan</button></div>");
+    icon("pause")+"Tahan & Lanjut</button></div>");
     return;
   }
   var check=heldIssues(h);
   if(check.issues.length){
-    openSheet("<h2>Perlu dicek dulu</h2>"+
-    '<p class="sub">Sejak “'+esc(h.label)+'” ditahan, ada perubahan:</p>'+
+    openSheet("<h2>Cek Dulu</h2>"+
     '<div class="banner">'+icon("alert")+'<div class="grow">'+
     check.issues.map(function(x){return "<p class=\"small\">• "+esc(x)+"</p>";}).join("")+
     "</div></div>"+
     (check.adjusted.length
-      ?'<p class="muted small">Kalau dilanjutkan, keranjang dipulihkan dengan penyesuaian di atas. '+
-       'Kalau batal, keranjang tertahan tetap tersimpan apa adanya.</p>'
-      :'<p class="muted small">Semua itemnya sudah tidak tersedia, jadi keranjang ini tidak bisa dilanjutkan. '+
-       'Kamu bisa menghapusnya.</p>')+
+      ?""
+      :'<p class="muted small">Item sudah tidak tersedia.</p>')+
     '<div class="actions" style="flex-wrap:wrap">'+
     '<button type="button" class="btn" data-action="held-list">Batal</button>'+
     (check.adjusted.length
-      ?'<button type="button" class="btn primary" data-action="held-resume-adjust" data-id="'+esc(h.id)+'">Tetap Lanjutkan</button>'
-      :'<button type="button" class="btn danger" data-action="held-delete" data-id="'+esc(h.id)+'">Hapus Keranjang Ini</button>')+
+      ?'<button type="button" class="btn primary" data-action="held-resume-adjust" data-id="'+esc(h.id)+'">Lanjutkan</button>'
+      :'<button type="button" class="btn danger" data-action="held-delete" data-id="'+esc(h.id)+'">Hapus</button>')+
     "</div>");
     return;
   }
@@ -1256,16 +1262,16 @@ function doResumeHeld(id,adjustedItems){
   closeSheet();
   markDirtySave();
   renderKasir();renderNav();setCartOpen(true);
-  toast("Keranjang dilanjutkan: "+h.label+" — "+cartCount()+" item, "+rp(cartTotals().total)+".");
+  toast("Dilanjutkan: "+h.label);
 }
 function deleteHeld(id){
   var h=heldCarts().find(function(x){return x.id===id;});
-  confirmDialog("Hapus keranjang tertahan?",
-    "“"+(h?h.label:"")+"” ("+(h?rp(h.total):"")+") akan dihapus permanen. Stok tidak berubah karena memang belum berkurang.",
+  confirmDialog("Hapus?",
+    "“"+(h?h.label:"")+"” · "+(h?rp(h.total):""),
     "Hapus",function(){
       S.heldCarts=heldCarts().filter(function(x){return x.id!==id;});
       markDirtySave();renderKasir();renderNav();
-      toast("Keranjang tertahan dihapus.");
+      toast("Dihapus.");
       openHeldList();
     });
 }
@@ -1313,22 +1319,20 @@ function setScanStatus(msg,kind){
 function openScanSheet(){
   var contoh=S.sample?S.products.filter(function(p){return p.barcode;}).slice(0,5):[];
   openSheet("<h2>Scan Barcode</h2>"+
-  '<p class="sub">Arahkan kamera belakang ke barcode produk (EAN, UPC, Code 128, atau QR). '+
-  'Produk yang cocok langsung masuk keranjang +1. Kamera mati otomatis saat jendela ini ditutup.</p>'+
   '<div class="scan-video-wrap" id="scanVideoWrap"><video id="scanVideo" playsinline muted></video>'+
   '<div class="scan-frame" aria-hidden="true"></div></div>'+
-  '<div class="scan-status" id="scanStatus">Menyiapkan kamera…</div>'+
+  '<div class="scan-status" id="scanStatus">Kamera…</div>'+
   '<div id="scanResult"></div>'+
-  '<label class="f">Atau ketik kode / barcode manual'+
+  '<label class="f">Kode manual'+
   '<span class="scan-manual"><input class="input" id="scanManualInp" autocomplete="off" '+
-  'placeholder="Contoh: TEST-KOPI-001" aria-label="Ketik kode barcode manual">'+
+  'placeholder="Kode / barcode" aria-label="Ketik kode barcode manual">'+
   '<button type="button" class="btn primary" data-action="scan-manual-submit">'+icon("barcode")+"Tambah</button></span></label>"+
-  (contoh.length?'<p class="muted small mb">Barcode contoh buat tes manual (bukan barcode resmi):</p>'+
+  (contoh.length?'<p class="muted small mb">Contoh:</p>'+
     '<div class="chips mb">'+contoh.map(function(p){
       return '<button type="button" class="chip" data-action="scan-manual-code" data-code="'+esc(p.barcode)+'">'+
       esc(p.barcode)+" · "+esc(p.name)+"</button>";}).join("")+"</div>":"")+
   '<div class="actions" style="flex-wrap:wrap">'+
-  '<button type="button" class="btn" id="scanStartBtn" data-action="scan-start">'+icon("scan")+"Mulai Kamera</button>"+
+  '<button type="button" class="btn" id="scanStartBtn" data-action="scan-start">'+icon("scan")+"Kamera</button>"+
   '<button type="button" class="btn primary" data-action="close-sheet">Selesai</button></div>');
   var inp=$("scanManualInp");if(inp)inp.blur();
   startScanner();
@@ -1343,23 +1347,21 @@ function stopScanner(){
   var v=$("scanVideo");if(v)v.srcObject=null;
   var w=$("scanVideoWrap");if(w)w.classList.remove("on");
   var b=$("scanStartBtn");
-  if(b)b.innerHTML=icon("scan")+"Mulai Kamera";
+  if(b)b.innerHTML=icon("scan")+"Kamera";
 }
 function startScanner(){
   if(scanState.active||scanState.starting)return;
   var result=$("scanResult");if(result)result.innerHTML="";
   if(!window.BarcodeDetector){
-    setScanStatus("<b>Browser ini belum mendukung scan barcode kamera</b> (BarcodeDetector tidak tersedia). "+
-      "Coba Chrome Android versi terbaru, atau ketik kodenya manual di bawah — cara manual selalu bisa dipakai.","warn");
+    setScanStatus("<b>Scan kamera tidak didukung.</b> Pakai kode manual.","warn");
     return;
   }
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
-    setScanStatus("<b>Kamera tidak tersedia di browser/perangkat ini.</b> "+
-      "Ketik kode barcode-nya manual di bawah ya.","warn");
+    setScanStatus("<b>Kamera tidak tersedia.</b> Pakai kode manual.","warn");
     return;
   }
   scanState.starting=true;
-  setScanStatus("Meminta izin kamera… Izinkan akses kamera supaya barcode bisa dipindai.");
+  setScanStatus("Izin kamera…");
   var wanted=["ean_13","ean_8","upc_a","upc_e","code_128","code_39","qr_code","itf"];
   var makeDetector=function(){
     if(window.BarcodeDetector.getSupportedFormats){
@@ -1381,8 +1383,8 @@ function startScanner(){
     scanState.stream=stream;scanState.active=true;
     v.srcObject=stream;
     var w=$("scanVideoWrap");if(w)w.classList.add("on");
-    var b=$("scanStartBtn");if(b)b.innerHTML=icon("x")+"Matikan Kamera";
-    setScanStatus("Kamera aktif. Arahkan ke barcode produk…");
+    var b=$("scanStartBtn");if(b)b.innerHTML=icon("x")+"Matikan";
+    setScanStatus("Arahkan ke barcode…");
     var playPromise=v.play();
     if(playPromise&&playPromise.catch)playPromise.catch(function(){});
     scanLoop();
@@ -1390,12 +1392,11 @@ function startScanner(){
     scanState.starting=false;scanState.active=false;
     var name=err&&err.name;
     if(name==="NotAllowedError"||name==="SecurityError")
-      setScanStatus("<b>Izin kamera ditolak.</b> Izinkan akses kamera di pengaturan browser untuk halaman ini, "+
-        "lalu ketuk Mulai Kamera lagi — atau ketik kodenya manual di bawah.","warn");
+      setScanStatus("<b>Izin kamera ditolak.</b> Pakai kode manual.","warn");
     else if(name==="NotFoundError"||name==="OverconstrainedError")
-      setScanStatus("<b>Kamera tidak ditemukan</b> di perangkat ini. Ketik kode barcode-nya manual di bawah ya.","warn");
+      setScanStatus("<b>Kamera tidak ditemukan.</b> Pakai kode manual.","warn");
     else
-      setScanStatus("<b>Kamera gagal dibuka.</b> Coba lagi, atau ketik kode barcode-nya manual di bawah.","warn");
+      setScanStatus("<b>Kamera gagal.</b> Pakai kode manual.","warn");
   });
 }
 function scanLoop(){
@@ -1414,38 +1415,35 @@ function scanLoop(){
 }
 function handleCodeInput(rawCode,source){
   var code=String(rawCode||"").trim();
-  if(!code){setScanStatus("Kodenya masih kosong. Ketik kode barcode-nya dulu ya.","warn");return;}
+  if(!code){setScanStatus("Kode kosong.","warn");return;}
   var now=Date.now();
   if(code===scanState.lastCode&&now-scanState.lastAt<2500)return; /* cegah scan ganda beruntun */
   scanState.lastCode=code;scanState.lastAt=now;
   var pr=findProductByCode(code);
   if(!pr){
     stopScanner();
-    setScanStatus("<b>Kode tidak ditemukan:</b> "+esc(code)+
-      ". Kode ini belum terdaftar sebagai barcode/kode produk mana pun.","warn");
+    setScanStatus("<b>Tidak ditemukan:</b> "+esc(code),"warn");
     var r=$("scanResult");
     if(r)r.innerHTML='<div class="held-actions" style="margin:0 0 14px">'+
       '<button type="button" class="btn primary" data-action="scan-add-product" data-code="'+esc(code)+'">'+
-      icon("plus")+"Tambah Produk Baru</button>"+
+      icon("plus")+"Produk Baru</button>"+
       '<button type="button" class="btn" data-action="scan-search-manual" data-code="'+esc(code)+'">'+
-      icon("search")+"Cari Manual di Kasir</button>"+
+      icon("search")+"Cari</button>"+
       '<button type="button" class="btn" data-action="scan-again">'+icon("scan")+"Scan Lagi</button></div>";
     if(navigator.vibrate)navigator.vibrate([60,40,60]);
     return;
   }
   if(!addProductToCart(pr)){
-    setScanStatus("<b>Stok "+esc(pr.name)+" tidak cukup</b> (stok "+num(pr.stock)+" "+esc(pr.unit)+
-      "). Produk tidak ditambahkan.","warn");
-    toast("Stok "+pr.name+" tidak cukup.");
+    setScanStatus("<b>Stok kurang:</b> "+esc(pr.name),"warn");
+    toast("Stok kurang.");
     if(navigator.vibrate)navigator.vibrate([60,40,60]);
     return;
   }
   beepSuccess();
   scheduleSave();renderKasir();renderNav();
   var inCart=(ui.cart.find(function(c){return c.id===pr.id;})||{}).qty||0;
-  setScanStatus("<b>"+esc(pr.name)+"</b> masuk keranjang (qty "+inCart+"). Total keranjang "+
-    rp(cartTotals().total)+". Scan produk berikutnya, atau ketuk Selesai.","ok");
-  toast(pr.name+" +1 ke keranjang.");
+  setScanStatus("<b>"+esc(pr.name)+"</b> × "+inCart+" · "+rp(cartTotals().total),"ok");
+  toast(pr.name+" +1");
   var inp=$("scanManualInp");if(inp&&source==="manual")inp.value="";
 }
 
@@ -1534,20 +1532,18 @@ function searchCustomers(query,limit){
 function customerPickRow(c){
   return '<button type="button" class="cust-pick" data-action="customer-pick" data-id="'+esc(c.id)+'">'+
    '<span class="avatar">'+esc((c.name||"?").charAt(0).toUpperCase())+'</span>'+
-   '<span class="grow"><b>'+esc(c.name)+'</b><span class="muted small num">'+esc(c.phone||"tanpa nomor")+
+   '<span class="grow"><b>'+esc(c.name)+'</b><span class="muted small num">'+esc(c.phone||"-")+
    (c.note?" · "+esc(c.note):"")+'</span></span>'+icon("check")+"</button>";
 }
 function customerResultsHtml(){
   var q=ui.customerQ.trim();
-  if(!q)return '<div class="cust-note">'+num(S.customers.length)+
-    ' pelanggan terdaftar. Ketik <b>nama</b> atau <b>nomor WA</b> (cukup 4 digit terakhir) — tidak perlu scroll daftar.</div>';
+  if(!q)return '<div class="cust-note">'+num(S.customers.length)+' pelanggan. Ketik nama / no. WA.</div>';
   var hits=searchCustomers(q,8);
   if(hits.length)return hits.map(customerPickRow).join("")+
-    (hits.length===8?'<div class="cust-note">Menampilkan 8 hasil teratas — ketik lebih lengkap untuk mempersempit.</div>':"");
-  return '<div class="cust-note">Tidak ketemu “'+esc(q)+'”. Periksa ejaan/nomornya, isi manual di bawah, atau simpan sebagai pelanggan baru.</div>'+
+    (hits.length===8?'<div class="cust-note">8 teratas.</div>':"");
+  return '<div class="cust-note">Tidak ketemu.</div>'+
    (q.length>=3?'<button type="button" class="cust-pick" data-action="customer-quick-add"><span class="avatar">'+icon("plus")+
-    '</span><span class="grow"><b>Simpan “'+esc(q)+'” sebagai pelanggan baru</b>'+
-    '<span class="muted small">Langsung terpilih untuk transaksi ini</span></span></button>':"");
+    '</span><span class="grow"><b>Simpan “'+esc(q)+'”</b></span></button>':"");
 }
 /* Banner sponsor / house-ad: promo produk pemilik POS UMKM sendiri.
    HANYA di bagian bawah Beranda paket Free — tidak pernah di kasir,
@@ -1581,35 +1577,24 @@ function sponsorSlotHtml(force){
   if(!force&&(S.plan==="pro"||ui.adDismissed))return "";
   return '<div class="sponsor"'+(force?"":' id="sponsorSlot"')+
    ' aria-label="Sponsor: '+esc(SPONSOR.brand)+'">'+
-   '<div class="sponsor-head"><b>Sponsor</b><span>·</span><span>promo produk pemilik POS UMKM</span>'+
+   '<div class="sponsor-head"><b>Sponsor</b>'+
    '<span class="promo-tag">PROMO</span><span class="spacer"></span>'+
    '<button type="button" class="sponsor-iconbtn" data-action="ad-info" aria-label="Kenapa banner sponsor ini tampil?">i</button>'+
    (force?"":'<button type="button" class="sponsor-iconbtn" data-action="ad-dismiss" aria-label="Tutup banner sponsor untuk sesi ini">'+icon("x")+"</button>")+
    "</div>"+
    '<div class="sponsor-creative">'+sponsorCreativeHtml()+"</div>"+
-   '<div class="sponsor-foot"><p>Banner ini hanya di bawah Beranda paket Free — '+
-   'tidak di kasir, keranjang, pembayaran, atau struk.</p>'+
+   '<div class="sponsor-foot">'+
    (force?"":'<button type="button" class="btn sm amber" data-action="upgrade">Hilangkan (Pro)</button>')+
    "</div></div>";
 }
 function adInfoSheet(){
-  openSheet("<h2>Kenapa banner ini tampil?</h2>"+
-  '<p class="sub">Ini <b>sponsor/promo produk pemilik POS UMKM</b>, bukan iklan Google. '+
-  'Promo seperti ini membantu aplikasi kasirnya tetap gratis untuk UMKM.</p>'+
-  '<div class="kv"><span>Produk sponsor</span><b>'+esc(SPONSOR.brand)+'</b></div>'+
-  '<div class="kv"><span>Posisi banner</span><b>Bawah Beranda saja</b></div>'+
-  '<div class="kv"><span>Di kasir / struk</span><b>Tidak pernah</b></div>'+
-  '<div class="kv"><span>Paket Pro</span><b>Tanpa banner sponsor</b></div>'+
-  '<p class="muted small mt">Ketuk <b>'+esc(SPONSOR.cta)+'</b> untuk membuka tools edit fotonya di tab baru. '+
-  'Banner bisa ditutup dengan tombol × untuk sesi ini.</p>'+
+  openSheet("<h2>Sponsor</h2>"+
+  '<div class="kv"><span>Produk</span><b>'+esc(SPONSOR.brand)+'</b></div>'+
+  '<div class="kv"><span>Posisi</span><b>Beranda (Free)</b></div>'+
   '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Tutup</button>'+
   '<a class="btn primary" href="'+SPONSOR.url+'" target="_blank" rel="noopener noreferrer">'+
   esc(SPONSOR.cta)+"</a></div>");
 }
-/* Kalkulator estimasi pendapatan iklan (asumsi, bukan janji).
-   Tayangan/bulan = pengguna aktif harian × buka Beranda per hari × 30.
-   Pendapatan = tayangan/1.000 × RPM (pendapatan per 1.000 tayangan). */
-var AD_PAYOUT_THRESHOLD=1300000; /* ambang pembayaran AdSense Indonesia ± Rp1,3 juta */
 function updateAdCalc(){
   var u=$("adUsers"),v=$("adViews"),r=$("adRpm");
   if(!u||!v||!r)return;
@@ -1626,63 +1611,47 @@ function updateAdCalc(){
     :monthly>0?"±"+String(Math.ceil(AD_PAYOUT_THRESHOLD/monthly*10)/10).replace(".",",")+" bulan":"—";
 }
 function adGuideHtml(){
-  return '<div class="card mb guide" id="adGuide"><div class="sec-title"><h2>'+icon("chart")+
-  ' Iklan Google: Cara Daftar (Info Pemilik)</h2></div>'+
-  '<p class="muted small mb">Biar UMKM dapat aplikasi gratis dan kamu tetap dapat uang: paket Free menampilkan '+
-  '<b>satu banner sponsor kecil di bawah Beranda</b> (tidak pernah di kasir/struk), paket Pro tanpa banner. '+
-  'Banner saat ini berisi <b>promo produkmu sendiri — Tools Edit Foto Canvas Gratis</b> — bukan iklan Google, '+
-  'dan link-nya terkunci di kode aplikasi, bukan isian Setting pengguna. Kalau nanti mau iklan Google: '+
-  'untuk web namanya <b>Google AdSense</b>, untuk aplikasi Android namanya <b>Google AdMob</b>, dan unit iklannya '+
-  'bisa menggantikan slot sponsor ini.</p>'+
-  '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
-  '<button type="button" class="btn primary" data-action="ad-preview">Lihat Banner Sponsornya</button>'+
-  '<button type="button" class="btn" data-action="goto-ad-slot">Lihat di Beranda</button></div>'+
-
-  '<h3 style="margin:22px 0 4px;font-size:16px">Kalkulator estimasi penghasilan iklan</h3>'+
-  '<p class="muted small">Geser-geser untuk melihat gambaran. Ini <b>asumsi perkiraan, bukan janji</b> — hasil asli '+
-  'tergantung pengiklan, musim, dan berapa banyak UMKM yang aktif membuka Beranda tiap hari.</p>'+
+  return '<p class="muted small mb">Banner sponsor di Beranda (Free). Pro: tanpa banner.</p>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+  '<button type="button" class="btn primary" data-action="ad-preview">Lihat Banner</button>'+
+  '<button type="button" class="btn" data-action="goto-ad-slot">Di Beranda</button></div>'+
+  '<h3 style="margin:18px 0 4px;font-size:15px">Estimasi iklan</h3>'+
+  '<p class="muted small">Perkiraan saja, bukan janji.</p>'+
   '<div class="chips mt">'+
-  '<button type="button" class="chip" data-action="ad-preset" data-users="50">Baru mulai · 50 UMKM</button>'+
-  '<button type="button" class="chip" data-action="ad-preset" data-users="500">Berkembang · 500 UMKM</button>'+
-  '<button type="button" class="chip" data-action="ad-preset" data-users="2000">Ramai · 2.000 UMKM</button></div>'+
-  '<div class="calc-row"><label>UMKM aktif per hari <output id="adUsersOut"></output></label>'+
+  '<button type="button" class="chip" data-action="ad-preset" data-users="50">50 UMKM</button>'+
+  '<button type="button" class="chip" data-action="ad-preset" data-users="500">500 UMKM</button>'+
+  '<button type="button" class="chip" data-action="ad-preset" data-users="2000">2.000 UMKM</button></div>'+
+  '<div class="calc-row"><label>UMKM aktif/hari <output id="adUsersOut"></output></label>'+
   '<input type="range" id="adUsers" min="10" max="5000" step="10" value="100" aria-label="UMKM aktif per hari"></div>'+
-  '<div class="calc-row"><label>Buka Beranda per UMKM <output id="adViewsOut"></output></label>'+
+  '<div class="calc-row"><label>Buka Beranda/hari <output id="adViewsOut"></output></label>'+
   '<input type="range" id="adViews" min="1" max="10" step="1" value="3" aria-label="Buka Beranda per hari"></div>'+
-  '<div class="calc-row"><label>RPM — pendapatan per 1.000 tayangan <output id="adRpmOut"></output></label>'+
+  '<div class="calc-row"><label>RPM /1.000 tayangan <output id="adRpmOut"></output></label>'+
   '<input type="range" id="adRpm" min="2000" max="50000" step="1000" value="15000" aria-label="RPM rupiah per seribu tayangan"></div>'+
   '<div class="calc-out">'+
-  '<div class="box"><span>Tayangan iklan / bulan</span><b id="adImprOut">—</b></div>'+
-  '<div class="box"><span>Estimasi iklan / bulan</span><b id="adMonthlyOut">—</b></div>'+
-  '<div class="box"><span>Estimasi iklan / tahun</span><b id="adYearlyOut">—</b></div>'+
-  '<div class="box"><span>Capai ambang cair ±Rp1,3 jt</span><b id="adPayoutOut">—</b></div></div>'+
-  '<p class="muted small mt">Pembanding: <b>5 pelanggan Pro saja = Rp145.000/bulan</b> dan jauh lebih pasti. '+
-  'Iklan itu bonus saat penggunanya sudah ramai — mesin uang utamanya tetap Pro Rp29.000/bulan.</p>'+
-
-  '<details open><summary>'+icon("store")+'Cara daftar AdSense (versi web)</summary><ol class="steps">'+
-  '<li><b>Siapkan domain sendiri</b> (mis. posumkm.com). Alamat github.io dan halaman yang isinya cuma aplikasi kasir biasanya <b>susah lolos</b> peninjauan AdSense.</li>'+
-  '<li>Buat halaman publik pendamping: penjelasan fitur, tutorial pakai, <b>kebijakan privasi</b>, dan kontak. Aplikasi kasirnya tetap jadi halaman utama.</li>'+
-  '<li>Daftar di <b>adsense.google.com</b> dengan akun Google kamu, isi negara pembayaran <b>Indonesia</b>, lalu tambahkan situs/domainmu.</li>'+
-  '<li>Verifikasi kepemilikan situs sesuai petunjuk Google (kode verifikasi / file <b>ads.txt</b>), lalu tunggu peninjauan. Kalau ditolak, perbaiki alasannya dan ajukan lagi.</li>'+
-  '<li>Setelah disetujui, buat <b>unit iklan Display responsif</b> dan pasang kodenya menggantikan banner sponsor di bawah Beranda — hanya untuk paket Free.</li>'+
-  '<li>Isi info pembayaran: nama sesuai KTP &amp; rekening, alamat, info pajak, dan verifikasi PIN yang dikirim ke alamatmu. Uang cair ke rekening setelah saldo mencapai ambang <b>±Rp1.300.000</b>.</li>'+
+  '<div class="box"><span>Tayangan/bulan</span><b id="adImprOut">—</b></div>'+
+  '<div class="box"><span>Estimasi/bulan</span><b id="adMonthlyOut">—</b></div>'+
+  '<div class="box"><span>Estimasi/tahun</span><b id="adYearlyOut">—</b></div>'+
+  '<div class="box"><span>Cair ±Rp1,3 jt</span><b id="adPayoutOut">—</b></div></div>'+
+  '<details><summary>'+icon("store")+'AdSense (web)</summary><ol class="steps">'+
+  '<li>Siapkan <b>domain sendiri</b>. github.io susah lolos.</li>'+
+  '<li>Buat halaman fitur, tutorial, <b>privasi</b>, kontak.</li>'+
+  '<li>Daftar <b>adsense.google.com</b>, negara Indonesia.</li>'+
+  '<li>Verifikasi situs + <b>ads.txt</b>, tunggu tinjauan.</li>'+
+  '<li>Pasang unit Display di slot Beranda (Free saja).</li>'+
+  '<li>Isi pembayaran + PIN. Cair di ±<b>Rp1.300.000</b>.</li>'+
   "</ol></details>"+
-
-  '<details><summary>'+icon("phone")+'Cara daftar AdMob (versi Android/APK)</summary><ol class="steps">'+
-  '<li>Daftar di <b>admob.google.com</b> dengan akun Google yang sama, lengkapi profil pembayaran.</li>'+
-  '<li>Tambahkan aplikasi Android-nya (nama + package name), lalu buat <b>unit iklan Banner</b>.</li>'+
-  '<li>Pasang <b>Google Mobile Ads SDK</b> di APK dan tampilkan banner hanya di Beranda paket Free. Selama pengembangan pakai <b>unit iklan tes</b> dari Google, jangan unit asli.</li>'+
-  '<li>Setelah APK terbit di Play Store, hubungkan aplikasi AdMob ke listing Play Store dan pasang file <b>app-ads.txt</b> di domainmu supaya iklannya terverifikasi.</li>'+
-  '<li>Pembayaran AdMob menyatu dengan akun pembayaran Google yang sama, cair setelah mencapai ambang yang sama.</li>'+
+  '<details><summary>'+icon("phone")+'AdMob (Android)</summary><ol class="steps">'+
+  '<li>Daftar <b>admob.google.com</b>.</li>'+
+  '<li>Tambah aplikasi, buat unit <b>Banner</b>.</li>'+
+  '<li>Pasang SDK, banner di Beranda Free. Tes pakai unit tes.</li>'+
+  '<li>Hubungkan Play Store + <b>app-ads.txt</b>.</li>'+
   "</ol></details>"+
-
-  '<details><summary>'+icon("shield")+'Aturan aman supaya akun tidak dibanned</summary><ul class="steps">'+
-  '<li><b>Jangan pernah mengklik iklan sendiri</b>, dan jangan menyuruh UMKM/teman mengklik. Ini pelanggaran paling fatal.</li>'+
-  '<li>Jangan taruh iklan dekat tombol kasir, pembayaran, atau struk — klik tidak sengaja juga bermasalah. Makanya banner kita hanya di bawah Beranda.</li>'+
-  '<li>Jangan pakai iklan pop-up/interstitial saat transaksi berjalan.</li>'+
-  '<li>Satu orang satu akun AdSense — jangan daftar berkali-kali dengan email berbeda.</li>'+
-  '<li>Selama belum disetujui Google, slot Beranda diisi promo produk sendiri seperti sekarang. Sponsor langsung (usaha lokal bayar ke kamu) juga boleh jalan kapan pun tanpa menunggu Google.</li>'+
-  "</ul></details></div>";
+  '<details><summary>'+icon("shield")+'Aturan aman</summary><ul class="steps">'+
+  '<li><b>Jangan klik iklan sendiri.</b></li>'+
+  '<li>Jauhkan dari tombol kasir/struk.</li>'+
+  '<li>Tanpa pop-up saat transaksi.</li>'+
+  '<li>Satu orang, satu akun.</li>'+
+  "</ul></details>";
 }
 
 /* ================= navigasi ================= */
@@ -1712,14 +1681,14 @@ function renderNav(){
   if(appleIcon&&appleIcon.getAttribute("href")!==headerLogoSrc())appleIcon.href=headerLogoSrc();
   $("brandName").textContent=S.profile.store||"POS UMKM";
   $("topName").textContent=S.profile.store||"POS UMKM";
-  $("brandSub").textContent=S.plan==="pro"?"Paket Pro aktif":"Paket Free";
-  $("topSub").textContent=S.plan==="pro"?"Paket Pro aktif":"Paket Free";
+  $("brandSub").textContent=S.plan==="pro"?"Paket Pro":"Paket Free";
+  $("topSub").textContent=S.plan==="pro"?"Paket Pro":"Paket Free";
   $("topPlan").innerHTML=S.plan==="pro"?'<span class="badge pro">'+icon("crown")+"PRO</span>":'<span class="badge grey">FREE</span>';
   $("planBox").innerHTML=S.plan==="pro"
-    ?"<b>"+icon("crown")+"Paket Pro</b><p>Produk tanpa batas, laporan lanjutan, dan ekspor CSV aktif.</p>"+
-     '<button type="button" class="btn amber block sm" data-action="nav" data-view="profil">Kelola paket</button>'
-    :"<b>"+icon("crown")+"Upgrade ke Pro</b><p>Rp29.000/bulan. Produk tanpa batas + laporan lanjutan tahunan & laba.</p>"+
-     '<button type="button" class="btn amber block sm" data-action="upgrade">Lihat paket Pro</button>';
+    ?"<b>"+icon("crown")+"Paket Pro</b>"+
+     '<button type="button" class="btn amber block sm" data-action="nav" data-view="profil">Paket</button>'
+    :"<b>"+icon("crown")+"Pro · Rp29.000/bln</b>"+
+     '<button type="button" class="btn amber block sm" data-action="upgrade">Upgrade</button>';
 }
 function switchView(v){
   ui.view=v;
@@ -1756,64 +1725,54 @@ function renderHome(){
   var recent=S.transactions.slice(0,5);
   $("view-home").innerHTML=
   '<div class="pagehead"><div><h1>Halo, '+esc(S.profile.store||"Toko Saya")+'</h1>'+
-  '<p class="sub">'+esc(dateStr)+' · Ringkasan usaha hari ini</p></div>'+
-  '<button type="button" class="btn primary" data-action="nav" data-view="kasir">'+icon("cart")+'Mulai Transaksi</button></div>'+
-  (S.sample?'<div class="banner">'+icon("alert")+'<div class="grow"><b>Ini data uji coba.</b>'+
-    '<p class="small">Profil toko, produk, pelanggan, dan transaksi di sini hanya contoh buat mencoba semua fitur. '+
-    'Hapus contohnya kalau mau mulai pakai data tokomu sendiri — bisa diisi lagi kapan pun lewat Setting → Data Uji Coba. '+
-    'Semua perubahan tersimpan otomatis di HP ini.</p></div>'+
-    '<button type="button" class="btn sm" data-action="clear-sample">Hapus contoh</button></div>'
+  '<p class="sub">'+esc(dateStr)+'</p></div>'+
+  '<button type="button" class="btn primary" data-action="nav" data-view="kasir">'+icon("cart")+'Transaksi</button></div>'+
+  (S.sample?'<div class="banner">'+icon("alert")+'<div class="grow"><b>Data contoh.</b></div>'+
+    '<button type="button" class="btn sm" data-action="clear-sample">Hapus</button></div>'
    :(!S.products.length&&!S.transactions.length
-    ?'<div class="banner">'+icon("alert")+'<div class="grow"><b>Data masih kosong.</b>'+
-     '<p class="small">Mau mencoba-coba dulu? Isi data uji coba (produk, pelanggan, dan transaksi contoh) dengan satu ketukan.</p></div>'+
-     '<button type="button" class="btn sm" data-action="load-sample">Isi Data Uji Coba</button></div>'
+    ?'<div class="banner">'+icon("alert")+'<div class="grow"><b>Data kosong.</b></div>'+
+     '<button type="button" class="btn sm" data-action="load-sample">Isi Contoh</button></div>'
     :""))+
-  (backupDue?'<div class="banner">'+icon("shield")+'<div class="grow"><b>Sudah lama belum backup.</b>'+
-    '<p class="small">Data tersimpan otomatis di HP ini, tapi kalau HP hilang/rusak atau data browser dibersihkan, '+
-    'file backup adalah penyelamatnya. Unduh sekarang, simpan di Google Drive / WA ke diri sendiri.</p></div>'+
-    '<button type="button" class="btn sm" data-action="backup-export">Unduh Backup</button>'+
+  (backupDue?'<div class="banner">'+icon("shield")+'<div class="grow"><b>Belum backup.</b></div>'+
+    '<button type="button" class="btn sm" data-action="backup-export">Backup</button>'+
     '<button type="button" class="btn sm" data-action="backup-nag-dismiss">Nanti</button></div>':"")+
   '<div class="grid kpis mb">'+
     kpi("wallet","Omzet hari ini",rp(omzet),tx.length+" transaksi"+(refundToday?" · retur −"+rp(refundToday):""),false)+
-    kpi("receipt","Transaksi hari ini",num(tx.length),"Rata-rata "+(tx.length?rp(omzet/tx.length):"Rp0")+" / transaksi",false)+
+    kpi("receipt","Transaksi",num(tx.length),"Rata-rata "+(tx.length?rp(omzet/tx.length):"Rp0"),false)+
     kpi("box","Total produk",num(S.products.length),"Nilai stok "+rp(stockValue),false)+
-    kpi("alert","Stok menipis",num(low.length),low.length?"Segera belanja / opname":"Stok aman",low.length>0)+
+    kpi("alert","Stok menipis",num(low.length),low.length?"Perlu opname":"Aman",low.length>0)+
   "</div>"+
   '<div class="card report-entry mb"><span class="qic">'+icon("chart")+'</span>'+
-  '<div class="grow"><b>Laporan Penjualan</b>'+
-  '<p class="muted small">'+(S.plan==="pro"
-    ?"Filter Harian, Bulanan, Tahunan & Rentang Tanggal — analisis 12 bulan, laba, ekspor CSV."
-    :"Filter Harian, Bulanan & Rentang Tanggal (maks. 31 hari) gratis, omzet bersih setelah retur.")+
-  '</p></div><button type="button" class="btn primary" data-action="goto-laporan">'+
-  icon("chart")+"Buka Laporan</button></div>"+
+  '<div class="grow"><b>Laporan</b></div><button type="button" class="btn primary" data-action="goto-laporan">'+
+  icon("chart")+"Buka</button></div>"+
   installCardHtml(true)+
   '<div class="quick mb">'+
-    quickBtn("kasir","cart","Kasir / Transaksi","Jual & cetak struk")+
-    quickBtn("master","plus","Tambah Produk","Master data produk")+
-    quickBtn("opname","clip","Stok Opname","Cek stok fisik")+
-    quickBtn("profil","download","Backup Data","Unduh file cadangan")+
-    quickBtn("profil","printer","Printer Bluetooth","Hubungkan printer struk")+
-    quickBtn("profil","crown","Free vs Pro","Lihat paket langganan")+
+    quickBtn("kasir","cart","Kasir","")+
+    quickBtn("master","plus","Produk","")+
+    quickBtn("opname","clip","Opname","")+
+    quickBtn("profil","download","Backup","")+
+    quickBtn("profil","printer","Printer","")+
+    quickBtn("profil","crown","Paket","")+
   "</div>"+
-  '<div class="cols2"><div class="card"><div class="sec-title"><h2>Penjualan 7 hari terakhir</h2>'+
+  '<div class="cols2"><div class="card"><div class="sec-title"><h2>7 Hari Terakhir</h2>'+
     '<span class="badge">'+rp(days.reduce(function(a,d){return a+d.sum;},0))+'</span></div>'+
     '<div class="chart">'+days.map(function(d){
       return '<div class="bar'+(d.today?" today":"")+'"><b>'+(d.sum?Math.round(d.sum/1000)+"rb":"")+
       '</b><i style="height:'+Math.max(3,Math.round(d.sum/max*100))+'%"></i><span>'+esc(d.label)+"</span></div>";
     }).join("")+"</div>"+
-    (S.transactions.length?"":'<p class="muted small">Belum ada penjualan. Coba buat transaksi pertama di menu Kasir — grafik akan terisi otomatis.</p>')+
+    (S.transactions.length?"":'<p class="muted small">Belum ada penjualan.</p>')+
   '</div><div class="card"><div class="sec-title"><h2>Stok menipis</h2>'+
     '<button type="button" class="btn sm" data-action="nav" data-view="opname">Opname</button></div>'+
     (low.length?'<div class="list">'+low.slice(0,6).map(function(p){
       return '<div class="row"><div class="avatar">'+esc(p.name.charAt(0))+'</div><div class="grow"><b>'+esc(p.name)+
       '</b><span class="muted small">'+esc(p.category)+'</span></div>'+
       (p.stock<=0?'<span class="badge red">Habis</span>':'<span class="badge amber">Sisa '+num(p.stock)+" "+esc(p.unit)+"</span>")+"</div>";
-    }).join("")+"</div>":'<div class="empty">'+icon("check")+"<b>Stok aman</b>Tidak ada produk di bawah stok minimum.</div>")+
+    }).join("")+"</div>":'<div class="empty">'+icon("check")+"<b>Stok aman</b></div>")+
   "</div></div>"+
-  '<div class="card mt"><div class="sec-title"><h2>Transaksi terakhir</h2>'+
-    '<button type="button" class="btn sm" data-action="goto-riwayat">Lihat semua</button></div>'+
+  '<div class="card mt"><div class="sec-title"><h2>Transaksi Terakhir</h2>'+
+    '<button type="button" class="btn sm" data-action="goto-riwayat">Semua</button></div>'+
     (recent.length?'<div class="list">'+recent.map(txRow).join("")+"</div>"
-      :'<div class="empty">'+icon("receipt")+"<b>Belum ada transaksi</b>Transaksi dari kasir akan muncul di sini.</div>")+
+      :'<div class="empty">'+icon("receipt")+"<b>Belum ada transaksi</b></div>")+
   "</div>"+
   /* Banner sponsor HANYA di bagian bawah Beranda paket Free. */
   sponsorSlotHtml();
@@ -1847,11 +1806,10 @@ function returnRow(r){
 /* ================= MASTER DATA ================= */
 function renderMaster(){
   var tabs=[["produk","Produk"],["kategori","Kategori"],["pelanggan","Pelanggan"]];
-  var html='<div class="pagehead"><div><h1>Master Data</h1>'+
-    '<p class="sub">Produk, kategori, dan pelanggan toko kamu.</p></div>'+
-    (ui.masterTab==="produk"?'<button type="button" class="btn primary" data-action="product-new">'+icon("plus")+"Tambah Produk</button>":
-     ui.masterTab==="kategori"?'<button type="button" class="btn primary" data-action="category-new">'+icon("plus")+"Tambah Kategori</button>":
-     '<button type="button" class="btn primary" data-action="customer-new">'+icon("plus")+"Tambah Pelanggan</button>")+"</div>"+
+  var html='<div class="pagehead"><div><h1>Master Data</h1></div>'+
+    (ui.masterTab==="produk"?'<button type="button" class="btn primary" data-action="product-new">'+icon("plus")+"Produk</button>":
+     ui.masterTab==="kategori"?'<button type="button" class="btn primary" data-action="category-new">'+icon("plus")+"Kategori</button>":
+     '<button type="button" class="btn primary" data-action="customer-new">'+icon("plus")+"Pelanggan</button>")+"</div>"+
     '<div class="tabs" role="tablist">'+tabs.map(function(t){
       return '<button type="button" class="tab'+(ui.masterTab===t[0]?" active":"")+'" data-action="master-tab" data-tab="'+t[0]+'">'+t[1]+"</button>";
     }).join("")+"</div>";
@@ -1867,10 +1825,9 @@ function masterProduk(){
       (p.name.toLowerCase().indexOf(q)>=0||(p.code||"").toLowerCase().indexOf(q)>=0||
        (p.barcode||"").toLowerCase().indexOf(q)>=0);});
   var limitNote=S.plan==="free"
-    ?'<p class="muted small mb">Paket Free: <b>'+S.products.length+' dari '+FREE_PRODUCT_LIMIT+' produk</b>'+
-      (S.products.length>=FREE_PRODUCT_LIMIT?' — batas tercapai.':'')+
-      ' <button type="button" class="btn sm" data-action="upgrade">Upgrade Pro: produk tanpa batas + tanpa banner sponsor</button></p>'
-    :'<p class="muted small mb">Paket Pro: produk tanpa batas ('+S.products.length+' produk).</p>';
+    ?'<p class="muted small mb">Free: <b>'+S.products.length+'/'+FREE_PRODUCT_LIMIT+' produk</b>'+
+      ' <button type="button" class="btn sm" data-action="upgrade">Upgrade Pro</button></p>'
+    :'<p class="muted small mb">Pro: '+S.products.length+' produk.</p>';
   return '<div class="toolbar"><div class="searchbar">'+icon("search")+
     '<input class="input" id="masterQ" type="search" placeholder="Cari nama, kode, atau barcode…" value="'+esc(ui.masterQ)+'" aria-label="Cari produk"></div></div>'+
     '<div class="chips mb">'+["Semua"].concat(S.categories).map(function(c){
@@ -1886,7 +1843,7 @@ function masterProduk(){
       '<button type="button" class="iconbtn" aria-label="Edit '+esc(p.name)+'" data-action="product-edit" data-id="'+esc(p.id)+'">'+icon("edit")+"</button>"+
       '<button type="button" class="iconbtn" aria-label="Hapus '+esc(p.name)+'" data-action="product-del" data-id="'+esc(p.id)+'">'+icon("trash")+"</button></div>";
     }).join("")+"</div>"
-    :'<div class="empty">'+icon("box")+"<b>Produk tidak ditemukan</b>Coba kata kunci lain, atau tambah produk baru.</div>")+"</div>";
+    :'<div class="empty">'+icon("box")+"<b>Tidak ditemukan</b></div>")+"</div>";
 }
 function masterKategori(){
   return '<div class="card">'+(S.categories.length?'<div class="list">'+S.categories.map(function(c){
@@ -1894,29 +1851,27 @@ function masterKategori(){
     return '<div class="row"><div class="avatar">'+icon("tag")+'</div><div class="grow"><b>'+esc(c)+
     '</b><span class="muted small">'+n+' produk</span></div>'+
     '<button type="button" class="iconbtn" aria-label="Hapus kategori '+esc(c)+'" data-action="category-del" data-cat="'+esc(c)+'">'+icon("trash")+"</button></div>";
-  }).join("")+"</div>":'<div class="empty">'+icon("tag")+"<b>Belum ada kategori</b>Tambah kategori untuk mengelompokkan produk.</div>")+"</div>";
+  }).join("")+"</div>":'<div class="empty">'+icon("tag")+"<b>Belum ada kategori</b></div>")+"</div>";
 }
 function masterCustomerListHtml(){
   var q=ui.masterCustomerQ.trim();
   var list=q?searchCustomers(q,50):S.customers.slice(0,50);
   if(!S.customers.length)
-    return '<div class="empty">'+icon("users")+"<b>Belum ada pelanggan</b>Tambah pelanggan langganan tokomu di sini.</div>";
+    return '<div class="empty">'+icon("users")+"<b>Belum ada pelanggan</b></div>";
   if(!list.length)
-    return '<div class="empty">'+icon("search")+"<b>Tidak ketemu</b>Tidak ada pelanggan dengan nama/nomor “"+esc(q)+"”.</div>";
+    return '<div class="empty">'+icon("search")+"<b>Tidak ketemu</b></div>";
   return '<div class="list">'+list.map(function(c){
     return '<div class="row"><div class="avatar">'+esc(c.name.charAt(0))+'</div><div class="grow"><b>'+esc(c.name)+'</b>'+
     '<span class="muted small num">'+esc(c.phone||"-")+(c.note?" · "+esc(c.note):"")+'</span></div>'+
     '<button type="button" class="iconbtn" aria-label="Edit pelanggan" data-action="customer-edit" data-id="'+esc(c.id)+'">'+icon("edit")+"</button>"+
     '<button type="button" class="iconbtn" aria-label="Hapus pelanggan" data-action="customer-del" data-id="'+esc(c.id)+'">'+icon("trash")+"</button></div>";
   }).join("")+"</div>"+
-  (S.customers.length>list.length?'<p class="muted small mt">Menampilkan '+list.length+' dari '+num(S.customers.length)+
-    ' pelanggan — ketik nama atau nomor WA untuk mempersempit.</p>':"");
+  (S.customers.length>list.length?'<p class="muted small mt">'+list.length+' dari '+num(S.customers.length)+'</p>':"");
 }
 function masterPelanggan(){
-  return '<p class="muted small mb">Pelanggan <b>tanpa batas</b> di semua paket. Di kasir, pelanggan dicari dengan mengetik '+
-  '<b>nama atau nomor WA</b> (cukup 4 digit terakhir), jadi tetap cepat walau pelanggan ribuan.</p>'+
+  return ''+
   '<div class="toolbar"><div class="searchbar">'+icon("search")+
-  '<input class="input" id="masterCustomerQ" type="search" placeholder="Cari nama atau nomor WA pelanggan…" value="'+
+  '<input class="input" id="masterCustomerQ" type="search" placeholder="Cari nama / no. WA…" value="'+
   esc(ui.masterCustomerQ)+'" aria-label="Cari pelanggan berdasarkan nama atau nomor telepon"></div>'+
   '<span class="badge">'+num(S.customers.length)+' pelanggan</span></div>'+
   '<div class="card" id="masterCustomerList">'+masterCustomerListHtml()+"</div>";
@@ -1924,30 +1879,29 @@ function masterPelanggan(){
 function productForm(p,prefillBarcode){
   var isNew=!p;p=p||{name:"",code:"",barcode:prefillBarcode||"",category:S.categories[0]||"",buy:"",sell:"",stock:"",unit:"pcs",minStock:5};
   var units=["pcs","porsi","gelas","botol","pack","kg","gram","liter","ml","dus","lembar","pasang"];
-  openSheet("<h2>"+(isNew?"Tambah Produk":"Edit Produk")+'</h2><p class="sub">Harga jual dan stok dipakai langsung di kasir. '+
-  'Barcode opsional — kalau diisi harus unik, supaya scan kamera di kasir langsung menemukan produk ini.</p>'+
+  openSheet("<h2>"+(isNew?"Tambah Produk":"Edit Produk")+"</h2>"+
   '<form id="productForm"><input type="hidden" name="id" value="'+esc(p.id||"")+'"><div class="formgrid">'+
   '<label class="f full">Nama produk<input class="input" name="name" aria-label="Nama" required value="'+esc(p.name)+'" placeholder="Contoh: Kopi Susu"></label>'+
   '<label class="f">Kode / SKU<input class="input" name="code" aria-label="Kode SKU" value="'+esc(p.code)+'" placeholder="SKU-001"></label>'+
-  '<label class="f">Kode / Barcode (opsional)<input class="input" id="productBarcodeInp" name="barcode" aria-label="Barcode" value="'+esc(p.barcode||"")+'" placeholder="Scan / ketik barcode kemasan"></label>'+
+  '<label class="f">Barcode<input class="input" id="productBarcodeInp" name="barcode" aria-label="Barcode" value="'+esc(p.barcode||"")+'" placeholder="Barcode kemasan"></label>'+
   '<label class="f">Kategori<select class="input" name="category" aria-label="Kategori">'+
     S.categories.map(function(c){return '<option'+(c===p.category?" selected":"")+">"+esc(c)+"</option>";}).join("")+"</select></label>"+
-  '<label class="f">Harga beli / modal (Rp)<input class="input" name="buy" aria-label="Harga beli" type="number" min="0" inputmode="numeric" value="'+esc(p.buy)+'"></label>'+
+  '<label class="f">Modal (Rp)<input class="input" name="buy" aria-label="Harga beli" type="number" min="0" inputmode="numeric" value="'+esc(p.buy)+'"></label>'+
   '<label class="f">Harga jual (Rp)<input class="input" name="sell" aria-label="Harga jual" type="number" min="0" required inputmode="numeric" value="'+esc(p.sell)+'"></label>'+
   '<label class="f">Stok awal<input class="input" name="stock" aria-label="Stok" type="number" min="0" inputmode="numeric" value="'+esc(p.stock)+'"></label>'+
   '<label class="f">Satuan<select class="input" name="unit" aria-label="Satuan">'+
     units.map(function(u){return '<option'+(u===p.unit?" selected":"")+">"+u+"</option>";}).join("")+"</select></label>"+
-  '<label class="f">Stok minimum (peringatan)<input class="input" name="minStock" aria-label="Stok minimum" type="number" min="0" inputmode="numeric" value="'+esc(p.minStock)+'"></label>'+
+  '<label class="f">Stok min.<input class="input" name="minStock" aria-label="Stok minimum" type="number" min="0" inputmode="numeric" value="'+esc(p.minStock)+'"></label>'+
   '</div><div class="actions"><button type="button" class="btn" data-action="close-sheet">Batal</button>'+
-  '<button type="button" class="btn primary" data-action="form-submit" data-form="productForm">'+icon("save")+"Simpan Produk</button></div></form>");
+  '<button type="button" class="btn primary" data-action="form-submit" data-form="productForm">'+icon("save")+"Simpan</button></div></form>");
 }
 function customerForm(c){
   var isNew=!c;c=c||{name:"",phone:"",note:""};
-  openSheet("<h2>"+(isNew?"Tambah Pelanggan":"Edit Pelanggan")+'</h2><p class="sub">Untuk pelanggan langganan toko.</p>'+
+  openSheet("<h2>"+(isNew?"Tambah Pelanggan":"Edit Pelanggan")+"</h2>"+
   '<form id="customerForm"><input type="hidden" name="id" value="'+esc(c.id||"")+'">'+
   '<label class="f">Nama pelanggan<input class="input" name="name" aria-label="Nama" required value="'+esc(c.name)+'"></label>'+
-  '<label class="f">No. WhatsApp / telepon<input class="input" name="phone" aria-label="Nomor telepon" inputmode="tel" value="'+esc(c.phone)+'" placeholder="08xxxxxxxxxx"></label>'+
-  '<label class="f">Catatan<input class="input" name="note" aria-label="Catatan" value="'+esc(c.note)+'" placeholder="Contoh: langganan tiap pagi"></label>'+
+  '<label class="f">No. WA<input class="input" name="phone" aria-label="Nomor telepon" inputmode="tel" value="'+esc(c.phone)+'" placeholder="08xxxxxxxxxx"></label>'+
+  '<label class="f">Catatan<input class="input" name="note" aria-label="Catatan" value="'+esc(c.note)+'" placeholder="Opsional"></label>'+
   '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Batal</button>'+
   '<button type="button" class="btn primary" data-action="form-submit" data-form="customerForm">'+icon("save")+"Simpan</button></div></form>");
 }
@@ -1961,11 +1915,7 @@ function setCartOpen(open){
 function renderKasir(){
   var cartWasOpen=document.body.classList.contains("cart-open");
   var tabs=[["kasir","Kasir"],["riwayat","Riwayat"],["retur","Retur"],["laporan","Laporan"]];
-  var html='<div class="pagehead"><div><h1>Transaksi</h1><p class="sub">'+
-  (ui.kasirTab==="laporan"
-    ?"Laporan penjualan — pilih filter Harian, Bulanan, Tahunan, atau Rentang Tanggal di bawah ini."
-    :"Ketuk produk atau scan barcode untuk masuk keranjang, tahan keranjang bila pelanggan berikutnya sudah antre, lalu bayar dan cetak struk. Laporan penjualan ada di tab Laporan.")+
-  "</p></div></div>"+
+  var html='<div class="pagehead"><div><h1>Transaksi</h1></div></div>'+
   '<div class="tabs" role="tablist">'+tabs.map(function(t){
     return '<button type="button" class="tab'+(ui.kasirTab===t[0]?" active":"")+'" data-action="kasir-tab" data-tab="'+t[0]+'">'+t[1]+
     (t[0]==="laporan"&&S.plan==="pro"?' <span class="badge pro">PRO</span>':"")+"</button>";
@@ -1989,14 +1939,14 @@ function kasirMain(){
   '<input class="input" id="kasirQ" type="search" placeholder="Cari nama / kode / barcode…" value="'+esc(ui.kasirQ)+'" aria-label="Cari produk di kasir"></div></div>'+
   '<div class="kasir-actions mb">'+
   '<button type="button" class="btn primary" data-action="scan-open">'+icon("scan")+"Scan Barcode</button>"+
-  '<button type="button" class="btn" data-action="held-list">'+icon("pause")+"Keranjang Tertahan"+
+  '<button type="button" class="btn" data-action="held-list">'+icon("pause")+"Tertahan"+
     (heldCarts().length?' <span class="count-badge">'+heldCarts().length+"</span>":"")+"</button></div>"+
   '<div class="chips mb">'+["Semua"].concat(S.categories).map(function(c){
     return '<button type="button" class="chip'+(ui.kasirCat===c?" active":"")+'" data-action="kasir-cat" data-cat="'+esc(c)+'">'+esc(c)+"</button>";
   }).join("")+"</div>"+
   (S.products.length===0
-    ?'<div class="card empty">'+icon("box")+"<b>Belum ada produk</b>Tambah produk dulu di Master Data, baru bisa jualan di kasir."+
-     '<div class="mt"><button type="button" class="btn primary" data-action="nav" data-view="master">Ke Master Data</button></div></div>'
+    ?'<div class="card empty">'+icon("box")+"<b>Belum ada produk</b>"+
+     '<div class="mt"><button type="button" class="btn primary" data-action="nav" data-view="master">Master Data</button></div></div>'
     : list.length?'<div class="prodgrid">'+list.map(function(p){
         var inCart=(ui.cart.find(function(c){return c.id===p.id;})||{}).qty||0;
         return '<button type="button" class="prod" data-action="cart-add" data-id="'+esc(p.id)+'" '+(p.stock<=0?"disabled":"")+
@@ -2005,7 +1955,7 @@ function kasirMain(){
         '<span class="stock">'+(p.stock<=0?"Stok habis":"Stok "+num(p.stock)+" "+esc(p.unit))+
         (inCart?" · di keranjang "+inCart:"")+'</span><span class="price num">'+rp(p.sell)+"</span></button>";
       }).join("")+"</div>"
-    :'<div class="card empty">'+icon("search")+"<b>Produk tidak ditemukan</b>Coba kata kunci atau kategori lain.</div>")+
+    :'<div class="card empty">'+icon("search")+"<b>Tidak ditemukan</b></div>")+
   "</div>"+cartPanel(t)+"</div>"+
   (cartCount()?'<button type="button" class="cartfab" data-action="cart-open">'+icon("cart")+
     cartCount()+' item<span class="total num">'+rp(t.total)+"</span></button>":"");
@@ -2016,13 +1966,13 @@ function customerPickerHtml(){
     return '<div class="f mt" style="margin-bottom:14px"><span style="font-size:13px;font-weight:700">Pelanggan</span>'+
      '<div class="cust-selected"><span class="avatar" style="width:36px;height:36px;border-radius:10px;font-size:14px">'+
      esc(sel.name.charAt(0).toUpperCase())+'</span><span class="grow"><b>'+esc(sel.name)+'</b>'+
-     '<span class="muted small num">'+esc(sel.phone||"tanpa nomor")+'</span></span>'+
-     '<button type="button" class="btn sm" data-action="customer-clear">Ganti / Umum</button></div></div>';
+     '<span class="muted small num">'+esc(sel.phone||"-")+'</span></span>'+
+     '<button type="button" class="btn sm" data-action="customer-clear">Ganti</button></div></div>';
   }
-  return '<label class="f mt">Pelanggan — cari nama / no. WA'+
+  return '<label class="f mt">Pelanggan'+
    '<span class="searchbar" style="display:block;margin-top:6px">'+icon("search")+
    '<input class="input" id="customerSearchInp" type="search" autocomplete="off" value="'+esc(ui.customerQ)+
-   '" placeholder="Ketik nama atau nomor, mis. Budi / 0001" aria-label="Cari pelanggan berdasarkan nama atau nomor telepon"></span></label>'+
+   '" placeholder="Nama / no. WA" aria-label="Cari pelanggan berdasarkan nama atau nomor telepon"></span></label>'+
    '<div class="cust-results" id="customerResults" style="margin:-6px 0 14px">'+customerResultsHtml()+"</div>";
 }
 function cartPanel(t){
@@ -2039,12 +1989,12 @@ function cartPanel(t){
   '<div class="sec-title"><h2>'+icon("cart")+'Keranjang</h2><span style="display:flex;gap:8px">'+
   (ui.cart.length?'<button type="button" class="btn sm danger" data-action="cart-clear">Kosongkan</button>':"")+
   '<button type="button" class="iconbtn cart-close-x" aria-label="Tutup keranjang" data-action="cart-close">'+icon("x")+"</button></span></div>"+
-  (ui.cart.length?items:'<div class="empty" style="padding:26px 10px">'+icon("cart")+"<b>Keranjang kosong</b>Ketuk produk untuk mulai transaksi.</div>")+
+  (ui.cart.length?items:'<div class="empty" style="padding:26px 10px">'+icon("cart")+"<b>Keranjang kosong</b></div>")+
   customerPickerHtml()+
-  '<label class="f">Atau isi manual — nama pelanggan (opsional)<input class="input" id="custNameInp" value="'+esc(ui.customerName)+'" placeholder="Kosong = Umum" aria-label="Nama pelanggan"></label>'+
-  '<label class="f">No. WhatsApp pelanggan (opsional)<input class="input" id="custPhoneInp" inputmode="tel" value="'+esc(ui.customerPhone)+'" placeholder="08xxxxxxxxxx — struk WA langsung ke nomor ini" aria-label="Nomor WhatsApp pelanggan"></label>'+
-  '<label class="f">Nama kasir<input class="input" id="cashierInp" value="'+esc(ui.cashierName||S.profile.cashier||S.profile.owner||"")+'" placeholder="Nama kasir yang melayani" aria-label="Nama kasir"></label>'+
-  '<label class="f">Catatan keranjang (opsional)<input class="input" id="cartNoteInp" value="'+esc(ui.cartNote||"")+'" placeholder="Contoh: tanpa pedas, ambil nanti" aria-label="Catatan keranjang"></label>'+
+  '<label class="f">Nama manual (opsional)<input class="input" id="custNameInp" value="'+esc(ui.customerName)+'" placeholder="Kosong = Umum" aria-label="Nama pelanggan"></label>'+
+  '<label class="f">No. WA (opsional)<input class="input" id="custPhoneInp" inputmode="tel" value="'+esc(ui.customerPhone)+'" placeholder="08xxxxxxxxxx" aria-label="Nomor WhatsApp pelanggan"></label>'+
+  '<label class="f">Nama kasir<input class="input" id="cashierInp" value="'+esc(ui.cashierName||S.profile.cashier||S.profile.owner||"")+'" placeholder="Nama kasir" aria-label="Nama kasir"></label>'+
+  '<label class="f">Catatan<input class="input" id="cartNoteInp" value="'+esc(ui.cartNote||"")+'" placeholder="Opsional" aria-label="Catatan keranjang"></label>'+
   '<div class="totline"><span class="muted">Subtotal</span><span class="num">'+rp(t.sub)+"</span></div>"+
   '<div class="totline" style="align-items:center"><span class="muted">Diskon (Rp)</span>'+
     '<input class="input num" id="discountInp" type="number" min="0" inputmode="numeric" style="width:130px;text-align:right" value="'+esc(ui.discount||"")+'" placeholder="0" aria-label="Diskon rupiah"></div>'+
@@ -2060,14 +2010,14 @@ function cartPanel(t){
      [20000,50000,100000].map(function(a){
        return '<button type="button" data-action="cash-quick" data-amt="'+a+'">'+rp(a)+"</button>";}).join("")+"</div>"+
      (ui.cash!==""?'<div class="totline mt"><span class="muted">'+(change>=0?"Kembalian":"Kurang")+'</span><b class="num" style="color:'+(change>=0?"var(--green)":"var(--red)")+'">'+rp(Math.abs(change))+"</b></div>":"")
-    :'<p class="muted small mb">Pembayaran '+esc(ui.payMethod)+' dianggap lunas sebesar total belanja.</p>')+
+    :"")+
   (ui.cart.length?'<div class="kasir-actions mt">'+
-    '<button type="button" class="btn amber" data-action="cart-hold">'+icon("pause")+"Tahan Keranjang</button>"+
+    '<button type="button" class="btn amber" data-action="cart-hold">'+icon("pause")+"Tahan</button>"+
     '<button type="button" class="btn" data-action="held-list">'+icon("pause")+"Tertahan"+
       (heldCarts().length?' <span class="count-badge">'+heldCarts().length+"</span>":"")+"</button></div>"+
-    '<p class="muted small mt">Ditahan = disimpan untuk dilanjutkan nanti, keranjang aktif kosong buat pelanggan berikutnya. Stok belum berkurang.</p>'
+    ""
    :(heldCarts().length?'<button type="button" class="btn block mt" data-action="held-list">'+icon("pause")+
-      'Lihat Keranjang Tertahan <span class="count-badge">'+heldCarts().length+"</span></button>":""))+
+      'Tertahan <span class="count-badge">'+heldCarts().length+"</span></button>":""))+
   '<button type="button" class="btn primary block mt checkout-sticky" data-action="checkout" '+(ui.cart.length?"":"disabled")+'>'+
     icon("wallet")+"Bayar "+(ui.cart.length?rp(t.total):"")+"</button>"+
   "</aside>";
@@ -2080,13 +2030,12 @@ function riwayatMain(){
       (t.customer||"").toLowerCase().indexOf(q)>=0||
       (qd.length>=3&&normPhone(t.customerPhone).indexOf(qd)>=0);});
   var total=list.reduce(function(a,t){return a+t.total-txRefunded(t);},0);
-  return '<p class="muted small mb">Salah produk / pelanggan mau kembalikan sebagian barang? Buka detail transaksi, '+
-  'lalu ketuk <b>Retur Sebagian</b> — pilih item dan jumlahnya saja, sisanya tetap tercatat sebagai penjualan.</p>'+
+  return ''+
   '<div class="toolbar"><div class="searchbar">'+icon("search")+
-  '<input class="input" id="riwayatQ" type="search" placeholder="Cari nomor struk, nama / no. WA pelanggan…" value="'+esc(ui.riwayatQ)+'" aria-label="Cari riwayat transaksi"></div>'+
+  '<input class="input" id="riwayatQ" type="search" placeholder="Cari struk / pelanggan…" value="'+esc(ui.riwayatQ)+'" aria-label="Cari riwayat transaksi"></div>'+
   '<span class="badge">'+list.length+" transaksi · netto "+rp(total)+"</span></div>"+
   '<div class="card">'+(list.length?'<div class="list">'+list.map(txRow).join("")+"</div>"
-   :'<div class="empty">'+icon("receipt")+"<b>Belum ada riwayat</b>Transaksi yang sudah dibayar akan tercatat di sini.</div>")+"</div>";
+   :'<div class="empty">'+icon("receipt")+"<b>Belum ada riwayat</b></div>")+"</div>";
 }
 function returMain(){
   var q=ui.returQ.toLowerCase();
@@ -2096,14 +2045,13 @@ function returMain(){
       (r.customer||"").toLowerCase().indexOf(q)>=0||(r.reason||"").toLowerCase().indexOf(q)>=0||
       (qd.length>=3&&normPhone(r.customerPhone).indexOf(qd)>=0);});
   var total=list.reduce(function(a,r){return a+(r.refund||0);},0);
-  return '<p class="muted small mb">Semua retur tercatat di sini lengkap dengan alasan, kondisi barang, dan refund-nya. '+
-  'Buat retur baru dari <b>Riwayat → detail transaksi → Retur Sebagian</b>.</p>'+
+  return ''+
   '<div class="toolbar"><div class="searchbar">'+icon("search")+
   '<input class="input" id="returQ" type="search" placeholder="Cari retur / struk / pelanggan…" value="'+esc(ui.returQ)+'" aria-label="Cari riwayat retur"></div>'+
   '<span class="badge amber">'+list.length+" retur · "+rp(total)+"</span></div>"+
   '<div class="card">'+(list.length?'<div class="list">'+list.map(returnRow).join("")+"</div>"
-   :'<div class="empty">'+icon("retur")+"<b>Belum ada retur</b>Kalau ada barang dikembalikan, catat lewat detail transaksinya supaya stok dan omzet tetap benar."+
-    '<div class="mt"><button type="button" class="btn primary" data-action="goto-riwayat">Buka Riwayat Transaksi</button></div></div>')+"</div>";
+   :'<div class="empty">'+icon("retur")+"<b>Belum ada retur</b>"+
+    '<div class="mt"><button type="button" class="btn primary" data-action="goto-riwayat">Riwayat</button></div></div>')+"</div>";
 }
 /* ================= LAPORAN PENJUALAN =================
    Basis perhitungan (sama dengan omzet Beranda, dilabeli di layar):
@@ -2211,29 +2159,19 @@ function currentReportRange(){
   var r=reportPresetRange(ui.reportPreset);
   if(!r){
     if(ui.reportPreset==="custom")
-      return{error:"Isi tanggal Dari dan Sampai dulu ya — keduanya wajib diisi, "+
-        "baru ketuk Terapkan Rentang."};
-    return{error:"Periode belum valid. Pilih lagi filternya ya."};
+      return{error:"Isi tanggal dulu."};
+    return{error:"Periode tidak valid."};
   }
   r.preset=ui.reportPreset;r.mode=ui.reportMode;
   r.days=Math.round((startOfDay(r.end)-startOfDay(r.start))/86400000)+1;
   if(r.days<1)
-    return{error:"Tanggal Sampai ("+fmtDate(r.end.getTime())+") tidak boleh sebelum "+
-      "tanggal Dari ("+fmtDate(r.start.getTime())+"). Tukar atau perbaiki tanggalnya ya.",
-      range:r};
+    return{error:"Tanggal terbalik.",range:r};
   if(S.plan!=="pro"&&(r.preset==="tahun-ini"||r.preset==="tahun-tertentu"))
     return{locked:true,range:r,
-      error:"Analisis tahunan "+r.label+" adalah fitur Pro: ringkasan setahun, "+
-      "rincian 12 bulan (omzet, transaksi, retur, laba), bulan terbaik/terendah, dan "+
-      "perbandingan tahun sebelumnya. Di paket Free kamu tetap bisa memakai filter "+
-      "Harian, Bulanan (pilih bulan apa pun + banding bulan sebelumnya), dan Rentang "+
-      "Tanggal maksimal "+FREE_REPORT_MAX_DAYS+" hari."};
+      error:"Tahunan: fitur Pro. Free: bulanan & rentang maks. "+FREE_REPORT_MAX_DAYS+" hari."};
   if(S.plan!=="pro"&&r.days>FREE_REPORT_MAX_DAYS)
     return{locked:true,range:r,
-      error:"Rentang yang kamu pilih "+r.days+" hari — melebihi batas laporan dasar Free "+
-      "maksimal "+FREE_REPORT_MAX_DAYS+" hari sekali lihat, jadi angkanya sengaja tidak ditampilkan "+
-      "supaya tidak menyesatkan. Persempit rentangnya, pakai filter Bulanan, atau upgrade "+
-      "ke Pro untuk rentang bebas termasuk analisis tahunan."};
+      error:"Free maks. "+FREE_REPORT_MAX_DAYS+" hari. Rentang bebas: Pro."};
   return r;
 }
 function prevReportRange(range){
@@ -2424,7 +2362,7 @@ function reportChartHtml(range,data){
     if(Math.abs(b.net)>max)max=Math.abs(b.net);
     if(!best||b.net>best.net)best=b;});
   var showValues=buckets.length<=7;
-  return '<div class="card mb"><div class="sec-title"><h2>Grafik omzet bersih '+
+  return '<div class="card mb"><div class="sec-title"><h2>Grafik '+
     grouped.kind+"</h2><span class=\"badge\">"+rp(data.net)+"</span></div>"+
     '<div class="rchart" role="img" aria-label="Grafik omzet bersih '+grouped.kind+
     " periode "+esc(range.label)+", total "+rp(data.net)+'">'+
@@ -2434,10 +2372,7 @@ function reportChartHtml(range,data){
         '<i style="height:'+Math.max(3,Math.round(Math.abs(b.net)/max*100))+'%"></i>'+
         "<span>"+esc(b.label)+"</span></div>";
     }).join("")+"</div>"+
-    '<p class="muted small mt">Tiap batang = omzet bersih (penjualan − refund retur) '+
-    (grouped.kind==="harian"?"per hari":grouped.kind==="mingguan"?"per 7 hari":"per bulan")+
-    (best&&best.net>0?". Tertinggi: <b>"+esc(best.title)+"</b> ("+rp(best.net)+").":".")+
-    " Batang merah berarti refund hari itu lebih besar dari penjualannya.</p></div>";
+    (best&&best.net>0?'<p class="muted small mt">Tertinggi: <b>'+esc(best.title)+"</b> · "+rp(best.net)+"</p>":"")+"</div>";
 }
 function reportControlsHtml(arg){
   ensureReportDefaults();
@@ -2448,10 +2383,10 @@ function reportControlsHtml(arg){
   var modes=[["harian","Harian"],["bulanan","Bulanan"],
     ["tahunan","Tahunan"],["rentang","Rentang Tanggal"]];
   var html='<div class="card mb"><div class="sec-title"><h2>'+icon("chart")+
-    ' Laporan Penjualan</h2>'+
+    ' Laporan</h2>'+
     (isPro?'<span class="badge pro">'+icon("crown")+"PRO</span>"
           :'<span class="badge">FREE · Dasar</span>')+"</div>"+
-    '<p class="muted small mb">Pilih filter laporan:</p>'+
+    ''+
     '<div class="report-modes" role="tablist" aria-label="Filter laporan">'+
     modes.map(function(m){
       return '<button type="button" role="tab" aria-selected="'+(mode===m[0])+
@@ -2467,7 +2402,7 @@ function reportControlsHtml(arg){
         (ui.reportPreset===pr[0]?" active":"")+
         '" data-action="report-preset" data-preset="'+pr[0]+'">'+pr[1]+"</button>";
     }).join("")+"</div>"+
-    '<p class="muted small mt">Grafik omzet bersih per hari untuk periode ini.</p>';
+    '';
   }else if(mode==="bulanan"){
     var parts=reportMonthParts(),today=new Date();
     var curKey=today.getFullYear()*12+today.getMonth();
@@ -2490,9 +2425,7 @@ function reportControlsHtml(arg){
       '" data-action="report-preset" data-preset="bulan-ini">Bulan Ini</button>'+
       '<button type="button" class="chip'+(selKey===curKey-1?" active":"")+
       '" data-action="report-preset" data-preset="bulan-lalu">Bulan Lalu</button></div>'+
-      '<p class="muted small mt">Ringkasan <b>'+esc(monthLabel(parts.y,parts.m))+
-      "</b> dengan grafik per hari dan perbandingan bulan sebelumnya"+
-      (isPro?".":" — termasuk di paket Free.")+"</p>";
+      '';
   }else if(mode==="tahunan"){
     var yy=Number(ui.reportYear),ty=new Date().getFullYear();
     html+='<div class="report-stepper">'+
@@ -2507,12 +2440,8 @@ function reportControlsHtml(arg){
       '<div class="chips mt"><button type="button" class="chip'+
       (yy===ty?" active":"")+'" data-action="report-preset" data-preset="tahun-ini">'+
       "Tahun Ini ("+ty+")</button></div>"+
-      (isPro
-        ?'<p class="muted small mt">Analisis <b>Tahun '+yy+"</b>: ringkasan setahun, "+
-         "rincian 12 bulan, bulan terbaik/terendah, dan perbandingan tahun sebelumnya.</p>"
-        :'<p class="muted small mt">'+icon("lock")+
-         ' <b>Analisis tahunan adalah fitur Pro.</b> Filter Bulanan dan Rentang Tanggal '+
-         "maks. "+FREE_REPORT_MAX_DAYS+" hari tetap bisa dipakai gratis.</p>");
+      (isPro?""
+        :'<p class="muted small mt">'+icon("lock")+' <b>Tahunan: Pro.</b></p>');
   }else{ /* rentang */
     html+='<div class="dategrid">'+
       '<label class="f" style="margin-bottom:0">Dari tanggal'+
@@ -2522,30 +2451,25 @@ function reportControlsHtml(arg){
       '<input class="input" type="date" id="reportToInp" value="'+
       esc(ui.reportTo||"")+'" aria-label="Tanggal selesai laporan"></label></div>'+
       '<button type="button" class="btn primary block mt" data-action="report-custom-apply">'+
-      icon("calendar")+"Terapkan Rentang</button>"+
-      '<p class="muted small mt">'+(isPro
-        ?"Paket Pro: rentang tanggal bebas tanpa batas hari."
-        :"Paket Free: rentang maksimal <b>"+FREE_REPORT_MAX_DAYS+
-         " hari</b> sekali lihat. Rentang lebih panjang dan analisis tahunan ada di Pro.")+"</p>";
+      icon("calendar")+"Terapkan</button>"+
+      (isPro?"":'<p class="muted small mt">Free: maks. <b>'+FREE_REPORT_MAX_DAYS+" hari</b>.</p>");
   }
   if(err&&!err.locked)
     html+='<div class="report-error" role="alert">'+esc(err.error)+"</div>";
   if(range&&range.start){
     var days=range.days||(Math.round((startOfDay(range.end)-startOfDay(range.start))/86400000)+1);
-    html+='<div class="report-period"><span class="rp-kicker">Periode aktif · '+
-      esc(reportModeLabel(mode))+(err&&err.locked?" · terkunci di Free":"")+"</span>"+
+    html+='<div class="report-period"><span class="rp-kicker">'+
+      esc(reportModeLabel(mode))+(err&&err.locked?" · Pro":"")+"</span>"+
       '<span class="rp-label">'+esc(range.label)+"</span>"+
       '<span class="rp-dates">'+fmtDate(range.start.getTime())+" – "+
       fmtDate(range.end.getTime())+" · "+(days>0?days+" hari":"tanggal belum valid")+"</span></div>";
   }else{
-    html+='<div class="report-period"><span class="rp-kicker">Periode aktif · '+
+    html+='<div class="report-period"><span class="rp-kicker">'+
       esc(reportModeLabel(mode))+'</span><span class="rp-label">'+
       esc(reportModeLabel(mode))+'</span><span class="rp-dates">'+
-      "Lengkapi tanggalnya lalu ketuk Terapkan Rentang.</span></div>";
+      "Pilih tanggal.</span></div>";
   }
-  html+='<p class="muted small mt">Basis hitung: penjualan dihitung pada tanggal transaksi; '+
-    '<b>retur/refund mengurangi pada tanggal retur</b> (sama seperti omzet Beranda). '+
-    'Transaksi yang dibatalkan tidak dihitung. Batas tanggal inklusif, waktu lokal HP ini.</p></div>';
+  html+='<p class="muted small mt">Retur mengurangi omzet di tanggal retur.</p></div>';
   return html;
 }
 function reportLockedHtml(range){
@@ -2554,14 +2478,14 @@ function reportLockedHtml(range){
   return reportControlsHtml(range)+
     '<div class="card empty" style="padding:34px 22px">'+icon("crown")+
     "<b>"+(range.locked
-      ?(yearly?"Analisis Tahunan — Fitur Pro":"Rentang Panjang — Fitur Pro")
-      :"Periode belum bisa ditampilkan")+"</b>"+
+      ?(yearly?"Tahunan — Pro":"Rentang Panjang — Pro")
+      :"Periode tidak valid")+"</b>"+
     esc(range.error)+
     '<div class="kasir-actions mt" style="justify-content:center">'+
     '<button type="button" class="btn" data-action="report-mode" data-mode="bulanan">'+
-    icon("calendar")+"Lihat Laporan Bulanan (Free)</button>"+
+    icon("calendar")+"Bulanan (Free)</button>"+
     (range.locked?'<button type="button" class="btn amber" data-action="upgrade">'+icon("crown")+
-      "Upgrade ke Pro — Rp29.000/bulan</button>":"")+
+      "Upgrade Pro</button>":"")+
     "</div></div>";
 }
 function compareRowsHtml(data,prev){
@@ -2579,12 +2503,9 @@ function reportMonthlyCompareHtml(range,data){
   var prev=reportData(prevRange.start,prevRange.end);
   var partial=range.end.getTime()<new Date(range.start.getFullYear(),
     range.start.getMonth()+1,0).getTime();
-  return '<div class="card mb"><div class="sec-title"><h2>Perbandingan bulan sebelumnya</h2>'+
+  return '<div class="card mb"><div class="sec-title"><h2>Bulan Sebelumnya</h2>'+
     '<span class="badge">'+esc(prevRange.label)+"</span></div>"+
-    '<p class="muted small">'+esc(range.label)+" dibandingkan dengan "+
-    esc(prevRange.label)+" ("+fmtDate(prevRange.start.getTime())+" – "+
-    fmtDate(prevRange.end.getTime())+")"+
-    (partial?", tanggal yang sama supaya adil karena bulan ini belum selesai.":".")+"</p>"+
+    ''+
     compareRowsHtml(data,prev)+"</div>";
 }
 function reportYearlyHtml(range,data){
@@ -2602,16 +2523,14 @@ function reportYearlyHtml(range,data){
   var prevRange=prevReportRange(range);
   var prev=reportData(prevRange.start,prevRange.end);
   return '<div class="card mb"><div class="sec-title"><h2>'+icon("chart")+
-    " Analisis Tahunan "+year+'</h2><span class="badge pro">PRO</span></div>'+
-    '<p class="muted small">Rincian 12 bulan tahun '+year+
-    " — omzet bersih setelah retur pada tanggal retur.</p>"+
+    " Tahunan "+year+'</h2><span class="badge pro">PRO</span></div>'+
+    ''+
     (hasSales&&best
       ?'<div class="kv"><span>Bulan terbaik</span><b>'+esc(best.name)+" "+year+
        ' · <span class="num">'+rp(best.data.net)+"</span></b></div>"+
        '<div class="kv"><span>Bulan terendah</span><b>'+esc(worst.name)+" "+year+
        ' · <span class="num">'+rp(worst.data.net)+"</span></b></div>"
-      :'<p class="muted small mt">Belum ada penjualan di tahun '+year+
-       ", jadi bulan terbaik/terendah belum bisa ditentukan.</p>")+
+      :'<p class="muted small mt">Belum ada penjualan.</p>')+
     '<div class="mt">'+months.map(function(m){
       if(m.future)
         return '<div class="year-row future"><span class="ym">'+esc(m.name)+
@@ -2631,13 +2550,10 @@ function reportYearlyHtml(range,data){
         (modalComplete?" · laba "+rp(d.profit):"")+"</span></span>"+
         '<span class="ynet num">'+rp(d.net)+"</span></div>";
     }).join("")+"</div>"+
-    (modalComplete
-      ?'<p class="muted small mt">Laba per bulan dari harga modal yang tercatat saat transaksi.</p>'
-      :'<p class="muted small mt">Laba per bulan tidak ditampilkan karena ada item tahun ini '+
-       "yang belum punya harga beli/modal. Isi di Master Data supaya laba tahunan muncul.</p>")+
-    "<h3 style=\"font-size:16px;margin:16px 0 4px\">Perbandingan tahun sebelumnya</h3>"+
-    '<p class="muted small">Tahun '+year+" dibandingkan dengan "+esc(prevRange.label)+
-    " ("+fmtDate(prevRange.start.getTime())+" – "+fmtDate(prevRange.end.getTime())+").</p>"+
+    (modalComplete?""
+      :'<p class="muted small mt">Modal belum lengkap, laba disembunyikan.</p>')+
+    "<h3 style=\"font-size:16px;margin:16px 0 4px\">Tahun Sebelumnya</h3>"+
+    ''+
     compareRowsHtml(data,prev)+"</div>";
 }
 function fmtPctChange(cur,prev){
@@ -2656,16 +2572,9 @@ function deltaHtml(cur,prev,isMoney){
 function reportProHtml(range,data){
   if(S.plan!=="pro"){
     return '<div class="card mb locked-card"><div class="sec-title"><h2>'+icon("crown")+
-    ' Laporan Lanjutan Pro</h2><span class="badge pro">PRO</span></div>'+
-    '<p class="muted small mb">Filter Harian, Bulanan (termasuk banding bulan sebelumnya), '+
-    'dan Rentang Tanggal maks. '+FREE_REPORT_MAX_DAYS+' hari gratis selamanya. Yang terkunci di Pro:</p>'+
+    ' Laporan Pro</h2><span class="badge pro">PRO</span></div>'+
     '<div class="list">'+
-    ["Analisis Tahunan: rincian 12 bulan, bulan terbaik/terendah, banding tahun sebelumnya",
-     "Rentang Tanggal bebas tanpa batas hari + perbandingan periode sebelumnya",
-     "Laba kotor & margin dari harga modal produk",
-     "Laporan per kategori, per kasir, dan pelanggan teratas",
-     "Ekspor CSV laporan/transaksi periode terpilih",
-     "Kirim rekap periode ke WhatsApp"].map(function(f){
+    ["Tahunan 12 bulan","Rentang bebas","Laba & margin","Per kategori / kasir / pelanggan","CSV + rekap WA"].map(function(f){
       return '<div class="row"><div class="avatar">'+icon("lock")+
         '</div><div class="grow"><b style="white-space:normal">'+esc(f)+"</b></div></div>";
     }).join("")+"</div>"+
@@ -2685,33 +2594,24 @@ function reportProHtml(range,data){
     .sort(function(a,b){return b.net-a.net;}).slice(0,8);
   var umum=data.byCustomer["umum"];
   return '<div class="card mb"><div class="sec-title"><h2>'+icon("crown")+
-    ' Laporan Lanjutan Pro</h2><span class="badge pro">PRO</span></div>'+
+    ' Laporan Pro</h2><span class="badge pro">PRO</span></div>'+
     '<div class="kasir-actions mb">'+
     '<button type="button" class="btn primary" data-action="export-report-csv">'+icon("download")+
-    "CSV Transaksi Periode</button>"+
+    "CSV Transaksi</button>"+
     '<button type="button" class="btn" data-action="export-report-summary-csv">'+icon("download")+
-    "CSV Ringkasan Laporan</button>"+
+    "CSV Ringkasan</button>"+
     '<button type="button" class="btn" data-action="report-wa">'+icon("copy")+
     "Rekap WhatsApp</button></div>"+
     (ui.reportMode==="bulanan"||ui.reportMode==="tahunan"
-      ?'<p class="muted small">Perbandingan '+
-       (ui.reportMode==="bulanan"?"bulan":"tahun")+
-       " sebelumnya ada di kartu analisis di atas. Di bawah ini laba, kategori, kasir, "+
-       "dan pelanggan untuk periode aktif yang sama.</p></div>"
-      :"<h3 style=\"font-size:16px;margin:6px 0 4px\">Perbandingan periode sebelumnya</h3>"+
-       '<p class="muted small">Dibandingkan dengan '+esc(prevRange.label)+" ("+
-       fmtDate(prevRange.start.getTime())+" – "+fmtDate(prevRange.end.getTime())+").</p>"+
+      ?"</div>"
+      :"<h3 style=\"font-size:16px;margin:6px 0 4px\">Periode Sebelumnya</h3>"+
        compareRowsHtml(data,prev)+"</div>")+
 
-    '<div class="card mb"><div class="sec-title"><h2>Laba kotor &amp; margin</h2></div>'+
+    '<div class="card mb"><div class="sec-title"><h2>Laba &amp; Margin</h2></div>'+
     (modalNames.length
       ?'<div class="banner" style="margin-bottom:0">'+icon("alert")+'<div class="grow">'+
-       "<b>Data modal belum lengkap.</b><p class=\"small\">"+num(data.modalMissingQty)+
-       " item di periode ini belum punya harga beli/modal ("+
-       esc(modalNames.slice(0,5).join(", "))+(modalNames.length>5?", dll.":"")+
-       "), jadi laba & margin sengaja tidak ditampilkan daripada mengarang angka. "+
-       "Isi harga beli produknya di Master Data, lalu buka laporan ini lagi.</p></div>"+
-       '<button type="button" class="btn sm" data-action="nav" data-view="master">Isi Harga Beli</button></div>'
+       "<b>Modal belum lengkap:</b> "+esc(modalNames.slice(0,3).join(", "))+"</div>"+
+       '<button type="button" class="btn sm" data-action="nav" data-view="master">Master Data</button></div>'
       :'<div class="kv"><span>Penjualan bersih sebelum pajak</span><b class="num">'+
        rp(data.netRevenueExTax)+"</b></div>"+
        '<div class="kv"><span>Modal barang terjual bersih (HPP)</span><b class="num">'+
@@ -2721,8 +2621,7 @@ function reportProHtml(range,data){
        '<div class="kv"><span>Margin laba kotor</span><b class="num">'+
        (margin===null?"—":margin.toLocaleString("id-ID",{maximumFractionDigits:1})+"%")+
        "</b></div>"+
-       '<p class="muted small mt">Dari harga modal yang tercatat saat transaksi. Barang retur bagus '+
-       "modalnya kembali; barang rusak modalnya tetap jadi beban. Pajak tidak dihitung sebagai laba.</p>")+
+       "")+
     "</div>"+
 
     '<div class="cols2"><div class="card"><div class="sec-title"><h2>Per kategori</h2></div>'+
@@ -2731,8 +2630,8 @@ function reportProHtml(range,data){
         esc(c.name)+'</b><span class="muted small">'+num(c.qtyNet)+" item bersih</span></div>"+
         '<b class="num">'+rp(c.valueNet)+"</b></div>";
     }).join("")+"</div>"
-    :'<div class="empty">'+icon("tag")+"<b>Belum ada penjualan</b>Di periode ini.</div>")+
-    '<p class="muted small mt">Nilai barang bersih per kategori (sebelum diskon/pajak transaksi).</p></div>'+
+    :'<div class="empty">'+icon("tag")+"<b>Belum ada penjualan</b></div>")+
+    '</div>'+
 
     '<div class="card"><div class="sec-title"><h2>Per kasir</h2></div>'+
     (cashiers.length?'<div class="list">'+cashiers.map(function(c){
@@ -2741,7 +2640,7 @@ function reportProHtml(range,data){
         (c.refund?" · refund "+rp(c.refund):"")+'</span></div>'+
         '<b class="num">'+rp(c.net)+"</b></div>";
     }).join("")+"</div>"
-    :'<div class="empty">'+icon("user")+"<b>Belum ada penjualan</b>Di periode ini.</div>")+
+    :'<div class="empty">'+icon("user")+"<b>Belum ada penjualan</b></div>")+
     "</div></div>"+
 
     '<div class="card mt"><div class="sec-title"><h2>Pelanggan teratas</h2></div>'+
@@ -2751,10 +2650,9 @@ function reportProHtml(range,data){
         (c.refund?" · refund "+rp(c.refund):"")+'</span></div>'+
         '<b class="num">'+rp(c.net)+"</b></div>";
     }).join("")+"</div>"
-    :'<div class="empty">'+icon("users")+"<b>Belum ada pelanggan bernama</b>"+
-     "Transaksi periode ini masih atas nama Umum semua.</div>")+
-    (umum?'<p class="muted small mt">Di luar daftar: transaksi <b>Umum</b> (tanpa nama pelanggan) '+
-      rp(umum.net)+" dari "+num(umum.txCount)+" transaksi.</p>":"")+
+    :'<div class="empty">'+icon("users")+"<b>Belum ada</b>"+
+     "</div>")+
+    (umum?'<p class="muted small mt">Umum: '+rp(umum.net)+"</p>":"")+
     "</div>";
 }
 function laporanMain(){
@@ -2772,19 +2670,17 @@ function laporanMain(){
     .slice(0,isPro?8:5);
   return reportControlsHtml(range)+
   '<div class="grid kpis mb">'+
-    kpi("wallet","Omzet bersih",rp(data.net),"Setelah retur · "+range.label,false)+
-    kpi("receipt","Penjualan kotor",rp(data.gross),"Sebelum retur/refund",false)+
-    kpi("retur","Retur / refund",rp(data.refund),num(data.retCount)+" retur di periode ini",data.refund>0)+
-    kpi("cart","Jumlah transaksi",num(data.txCount),"Struk penjualan di periode ini",false)+
-    kpi("box","Item terjual bersih",num(data.itemNet),
-      num(data.itemSold)+" terjual − "+num(data.itemReturned)+" retur",false)+
-    kpi("chart","Rata-rata belanja",data.txCount?rp(data.avg):"Rp0",
-      "Omzet bersih per transaksi",false)+
+    kpi("wallet","Omzet bersih",rp(data.net),range.label,false)+
+    kpi("receipt","Penjualan kotor",rp(data.gross),"",false)+
+    kpi("retur","Retur",rp(data.refund),num(data.retCount)+" retur",data.refund>0)+
+    kpi("cart","Transaksi",num(data.txCount),"",false)+
+    kpi("box","Item bersih",num(data.itemNet),"",false)+
+    kpi("chart","Rata-rata",data.txCount?rp(data.avg):"Rp0","",false)+
   "</div>"+
   reportChartHtml(range,data)+
   (ui.reportMode==="bulanan"?reportMonthlyCompareHtml(range,data):"")+
   (ui.reportMode==="tahunan"&&isPro?reportYearlyHtml(range,data):"")+
-  '<div class="cols2"><div class="card"><div class="sec-title"><h2>Per metode pembayaran</h2></div>'+
+  '<div class="cols2"><div class="card"><div class="sec-title"><h2>Metode Bayar</h2></div>'+
   methods.map(function(m){
     var share=data.net>0?Math.max(0,Math.min(100,m.net/data.net*100)):0;
     return '<div style="padding:9px 0;border-bottom:1px solid var(--line)">'+
@@ -2794,8 +2690,7 @@ function laporanMain(){
       '<b class="num">'+rp(m.net)+"</b></div>"+
       '<div class="method-bar" aria-hidden="true"><i style="width:'+share+'%"></i></div></div>';
   }).join("")+
-  '<p class="muted small mt">Bersih setelah refund: penjualan menurut metode bayar asal, '+
-  "dikurangi refund menurut metode refund-nya.</p></div>"+
+  '</div>'+
 
   '<div class="card"><div class="sec-title"><h2>'+(isPro?"8":"5")+' produk terlaris</h2></div>'+
   (top.length?'<div class="list">'+top.map(function(p,i){
@@ -2804,10 +2699,9 @@ function laporanMain(){
     (p.qtyReturned?" ("+num(p.qtySold)+" terjual − "+num(p.qtyReturned)+" retur)":"")+
     '</span></div><b class="num">'+rp(p.valueNet)+"</b></div>";
   }).join("")+"</div>"
-  :'<div class="empty">'+icon("chart")+"<b>Belum ada penjualan bersih</b>"+
-   "Produk terlaris muncul setelah ada transaksi di periode ini.</div>")+
-  '<p class="muted small mt">Qty dan nilai barang bersih setelah retur pada tanggal retur '+
-  "(nilai sebelum diskon/pajak transaksi).</p></div></div>"+
+  :'<div class="empty">'+icon("chart")+"<b>Belum ada penjualan</b>"+
+   "</div>")+
+  '</div></div>'+
   '<div class="mt">'+reportProHtml(range,data)+"</div>";
 }
 function reportWaText(range,data){
@@ -2867,23 +2761,21 @@ function reportWaText(range,data){
 function showReportWa(){
   if(S.plan!=="pro"){upgradeSheet();return;}
   var range=currentReportRange();
-  if(range.error||range.locked){toast("Pilih periode laporan yang valid dulu.");return;}
+  if(range.error||range.locked){toast("Periode tidak valid.");return;}
   var text=reportWaText(range,reportData(range.start,range.end));
   var preview=esc(text).replace(/\*([^*]+)\*/g,"<strong>$1</strong>");
-  openSheet("<h2>Rekap Laporan WhatsApp</h2>"+
-  '<p class="sub">Rekap periode '+esc(range.label)+" ("+fmtDate(range.start.getTime())+" – "+
-  fmtDate(range.end.getTime())+"). Kirim ke WA pemilik/grup, atau salin teksnya.</p>"+
-  '<p class="wa-label">Pratinjau rekap WhatsApp</p>'+
+  openSheet("<h2>Rekap WA</h2>"+
+  '<p class="sub">'+esc(range.label)+"</p>"+
   '<div class="wa-preview">'+preview+"</div>"+
   '<div class="actions" style="flex-wrap:wrap">'+
-  '<a class="btn primary" target="_blank" rel="noopener" href="'+waLinkText("",text)+'">Kirim WhatsApp</a>'+
-  '<button type="button" class="btn" data-action="copy-report-wa">'+icon("copy")+"Salin Rekap</button>"+
+  '<a class="btn primary" target="_blank" rel="noopener" href="'+waLinkText("",text)+'">Kirim WA</a>'+
+  '<button type="button" class="btn" data-action="copy-report-wa">'+icon("copy")+"Salin</button>"+
   '<button type="button" class="btn" data-action="close-sheet">Tutup</button></div>');
 }
 function exportReportCsv(){
   if(S.plan!=="pro"){upgradeSheet();return;}
   var range=currentReportRange();
-  if(range.error||range.locked){toast("Pilih periode laporan yang valid dulu.");return;}
+  if(range.error||range.locked){toast("Periode tidak valid.");return;}
   var data=reportData(range.start,range.end);
   var rows=[["Jenis","Nomor","Tanggal","Metode","Kasir","Pelanggan",
     "Subtotal/Nilai Barang","Diskon","Pajak","Total/Refund","Netto Periode","Keterangan"]];
@@ -2899,12 +2791,12 @@ function exportReportCsv(){
   download("transaksi-"+dateInputValue(range.start)+"_"+dateInputValue(range.end)+".csv",
     rows.map(function(r){return r.map(csvCell).join(";");}).join("\n"),
     "text/csv;charset=utf-8");
-  toast("CSV transaksi periode terunduh ("+num(docs.length)+" baris).");
+  toast("CSV terunduh.");
 }
 function exportReportSummaryCsv(){
   if(S.plan!=="pro"){upgradeSheet();return;}
   var range=currentReportRange();
-  if(range.error||range.locked){toast("Pilih periode laporan yang valid dulu.");return;}
+  if(range.error||range.locked){toast("Periode tidak valid.");return;}
   var data=reportData(range.start,range.end);
   var prevRange=prevReportRange(range);
   var prev=reportData(prevRange.start,prevRange.end);
@@ -2967,17 +2859,16 @@ function exportReportSummaryCsv(){
   download("laporan-"+dateInputValue(range.start)+"_"+dateInputValue(range.end)+".csv",
     rows.map(function(r){return r.map(csvCell).join(";");}).join("\n"),
     "text/csv;charset=utf-8");
-  toast("CSV ringkasan laporan terunduh.");
+  toast("CSV terunduh.");
 }
 function checkout(){
   if(!ui.cart.length)return;
   var t=cartTotals();
   var cash=ui.payMethod==="Tunai"?(Number(ui.cash)||0):t.total;
-  if(ui.payMethod==="Tunai"&&cash<t.total){toast("Uang diterima kurang "+rp(t.total-cash));return;}
+  if(ui.payMethod==="Tunai"&&cash<t.total){toast("Kurang "+rp(t.total-cash));return;}
   for(var i=0;i<ui.cart.length;i++){var p=prod(ui.cart[i].id);
-    if(!p){toast("Ada produk di keranjang yang sudah dihapus dari Master Data. Keluarkan dulu itemnya.");return;}
-    if(p.stock<ui.cart[i].qty){toast("Stok "+p.name+" tinggal "+p.stock+" "+p.unit+
-      ", di keranjang "+ui.cart[i].qty+". Kurangi qty-nya dulu.");return;}}
+    if(!p){toast("Ada produk yang sudah dihapus.");return;}
+    if(p.stock<ui.cart[i].qty){toast("Stok kurang: "+p.name);return;}}
   var inv=nextDocNumber("INV","invoice",S.transactions);
   var cust=S.customers.find(function(c){return c.id===ui.customerId;});
   var tx={id:uid("tx"),invoice:inv,ts:Date.now(),method:ui.payMethod,
@@ -3166,38 +3057,35 @@ function showReceipt(tx,isNew){
   openSheet("<h2>"+(isNew?"Pembayaran Berhasil":"Detail Transaksi")+'</h2><p class="sub">'+
     esc(tx.invoice)+" · "+fmtDate(tx.ts)+" "+fmtTime(tx.ts)+" · "+esc(tx.method)+
     " · Kasir: "+esc(tx.cashier||"-")+" · Pelanggan: "+esc(tx.customer||"Umum")+"</p>"+
-    (missing.length?'<div class="banner">'+icon("alert")+'<div class="grow"><b>Detail usaha belum lengkap:</b> '+
-      esc(missing.join(", "))+' belum diisi, jadi belum tampil di struk WA/cetak.</div>'+
-      '<button type="button" class="btn sm" data-action="goto-profil">Lengkapi di Setting</button></div>':"")+
-    '<p class="wa-label">Pratinjau struk — foto struk di atas nama usaha</p>'+
+    (missing.length?'<div class="banner">'+icon("alert")+'<div class="grow"><b>Belum lengkap:</b> '+
+      esc(missing.join(", "))+"</div>"+
+      '<button type="button" class="btn sm" data-action="goto-profil">Setting</button></div>':"")+
     receiptPaperHtml(receiptText(tx),tx.store||S.profile.store)+
-    '<p class="muted small mt">Foto struk tampil di pratinjau ini, struk cetak Bluetooth, dan struk bergambar. '+
-    'Pesan teks WhatsApp tidak bisa menyematkan gambar, jadi foto tidak ikut di teks WA — '+
-    'pakai <b>Bagikan Struk Bergambar</b> untuk mengirim foto struk ke pelanggan.</p>'+
+    '<p class="muted small mt">Logo hanya di struk gambar/cetak.</p>'+
     '<div class="actions" style="flex-wrap:wrap">'+
-    '<a class="btn primary" target="_blank" rel="noopener" href="'+waLink(tx)+'">Kirim WhatsApp'+
+    '<a class="btn primary" target="_blank" rel="noopener" href="'+waLink(tx)+'">Kirim WA'+
       (tx.customerPhone?" ke "+esc(tx.customerPhone):"")+"</a>"+
-    '<button type="button" class="btn" data-action="share-receipt-image" data-id="'+esc(tx.id)+'">'+icon("image")+"Bagikan Struk Bergambar</button>"+
-    '<button type="button" class="btn" data-action="copy-receipt" data-id="'+esc(tx.id)+'">'+icon("copy")+"Salin Struk WA</button>"+
-    '<button type="button" class="btn" data-action="print-bt" data-id="'+esc(tx.id)+'">'+icon("bluetooth")+"Cetak Bluetooth</button></div>"+
-    '<details class="wa-details"><summary>Lihat teks WhatsApp</summary>'+
+    '<button type="button" class="btn" data-action="share-receipt-image" data-id="'+esc(tx.id)+'">'+icon("image")+"Struk Gambar</button>"+
+    '<button type="button" class="btn" data-action="copy-receipt" data-id="'+esc(tx.id)+'">'+icon("copy")+"Salin</button>"+
+    '<button type="button" class="btn" data-action="print-bt" data-id="'+esc(tx.id)+'">'+icon("bluetooth")+"Cetak</button></div>"+
+    '<details class="wa-details"><summary>Teks WA</summary>'+
     '<div class="wa-preview mt">'+preview+"</div></details>"+
     (rets.length?'<div class="return-sum mt">'+
-      '<div class="kv"><span>Sudah diretur ('+rets.length+'×)</span><b class="num" style="color:var(--amber)">−'+rp(refunded)+"</b></div>"+
-      '<div class="kv"><span>Netto transaksi ini</span><b class="num">'+rp(tx.total-refunded)+"</b></div>"+
+      '<div class="kv"><span>Retur ('+rets.length+'×)</span><b class="num" style="color:var(--amber)">−'+rp(refunded)+"</b></div>"+
+      '<div class="kv"><span>Netto</span><b class="num">'+rp(tx.total-refunded)+"</b></div>"+
       rets.map(function(r){
         return '<div class="kv"><span>'+esc(r.code)+" · "+fmtDate(r.ts)+
         (r.reason?" · "+esc(r.reason):"")+'</span><span style="display:flex;gap:8px;align-items:center">'+
         '<b class="num">−'+rp(r.refund)+'</b>'+
-        '<button type="button" class="btn sm" data-action="return-detail" data-id="'+esc(r.id)+'">Struk Retur</button></span></div>';
+        '<button type="button" class="btn sm" data-action="return-detail" data-id="'+esc(r.id)+'">Retur</button></span></div>';
       }).join("")+"</div>":"")+
     '<div class="actions" style="flex-wrap:wrap">'+
     (remaining>0
-      ?'<button type="button" class="btn amber" data-action="return-open" data-id="'+esc(tx.id)+'">'+icon("retur")+"Retur Sebagian</button>"
-      :'<span class="badge amber" style="align-self:center">Semua item sudah diretur</span>')+
+      ?'<button type="button" class="btn amber" data-action="return-open" data-id="'+esc(tx.id)+'">'+icon("retur")+"Retur</button>"
+      :'<span class="badge amber" style="align-self:center">Sudah retur semua</span>')+
     (rets.length
-      ?'<span class="muted small" style="align-self:center;flex:1;min-width:170px">Transaksi yang sudah ada returnya tidak bisa dibatalkan penuh — retur sisa itemnya saja.</span>'
-      :'<button type="button" class="btn danger" data-action="tx-cancel" data-id="'+esc(tx.id)+'">Batalkan Transaksi</button>')+
+      ?""
+      :'<button type="button" class="btn danger" data-action="tx-cancel" data-id="'+esc(tx.id)+'">Batalkan</button>')+
     '<button type="button" class="btn primary" data-action="close-sheet">'+(isNew?"Transaksi Baru":"Tutup")+"</button></div>");
 }
 
@@ -3220,39 +3108,38 @@ function returnCalc(tx){
 function updateReturnSummary(tx){
   var c=returnCalc(tx),sum=$("returnSummary"),btn=$("returnProcessBtn");
   if(sum)sum.innerHTML=
-    '<div class="kv"><span>Nilai barang diretur</span><b class="num">'+rp(c.gross)+"</b></div>"+
-    (c.refund!==c.gross?'<div class="kv"><span>Penyesuaian diskon/pajak</span><b class="num">'+
+    '<div class="kv"><span>Nilai barang</span><b class="num">'+rp(c.gross)+"</b></div>"+
+    (c.refund!==c.gross?'<div class="kv"><span>Diskon/pajak</span><b class="num">'+
       (c.refund>c.gross?"+":"−")+rp(Math.abs(c.refund-c.gross))+"</b></div>":"")+
-    '<div class="kv"><span>Total refund ke pelanggan</span><b class="num" style="font-size:17px">'+rp(c.refund)+"</b></div>";
+    '<div class="kv"><span>Refund</span><b class="num" style="font-size:17px">'+rp(c.refund)+"</b></div>";
   if(btn){btn.disabled=c.count===0;
-    btn.innerHTML=icon("retur")+"Proses Retur"+(c.count?" · Refund "+rp(c.refund):"");}
+    btn.innerHTML=icon("retur")+"Proses"+(c.count?" · "+rp(c.refund):"");}
 }
 function openReturnSheet(tx){
   ui.returnDraft={txId:tx.id,qty:{},cond:{}};
   var rows=returnDraftItems(tx);
-  openSheet("<h2>Retur Sebagian</h2>"+
+  openSheet("<h2>Retur</h2>"+
   '<p class="sub">'+esc(tx.invoice)+" · "+fmtDate(tx.ts)+" · Pelanggan: "+esc(tx.customer||"Umum")+
-  '<br>Pilih item dan jumlah yang dikembalikan saja. Barang yang kondisinya bagus masuk stok lagi; '+
-  'yang rusak tidak masuk stok. Refund mengikuti diskon/pajak transaksi asal.</p>'+
+  "</p>"+
   rows.map(function(r,idx){
     var already=returnedQty(tx,r.item.id);
     return '<div class="return-item"><div class="rhead"><div class="grow"><b>'+esc(r.item.name)+"</b>"+
     '<span class="muted small num">'+rp(r.item.price)+" · dibeli "+r.item.qty+
-    (already?" · sudah retur "+already:"")+" · sisa bisa retur "+r.remaining+"</span></div>"+
-    (r.remaining===0?'<span class="badge amber">Sudah habis diretur</span>':"")+"</div>"+
-    (r.remaining>0?'<div class="return-controls"><span class="small" style="font-weight:700">Qty retur</span>'+
+    (already?" · retur "+already:"")+" · sisa "+r.remaining+"</span></div>"+
+    (r.remaining===0?'<span class="badge amber">Habis</span>':"")+"</div>"+
+    (r.remaining>0?'<div class="return-controls"><span class="small" style="font-weight:700">Qty</span>'+
     '<span class="stepper"><button type="button" aria-label="Kurangi qty retur '+esc(r.item.name)+
     '" data-action="return-dec" data-idx="'+idx+'">−</button>'+
     '<span id="returnQty-'+idx+'">0</span>'+
     '<button type="button" aria-label="Tambah qty retur '+esc(r.item.name)+
     '" data-action="return-inc" data-idx="'+idx+'">+</button></span>'+
     '<select class="input" id="returnCond-'+idx+'" aria-label="Kondisi barang '+esc(r.item.name)+'">'+
-    '<option value="stok">Bagus — kembali ke stok</option>'+
-    '<option value="rusak">Rusak — tidak masuk stok</option></select></div>':"")+
+    '<option value="stok">Bagus — ke stok</option>'+
+    '<option value="rusak">Rusak</option></select></div>':"")+
     "</div>";
   }).join("")+
   '<div class="formgrid">'+
-  '<label class="f">Alasan retur<select class="input" id="returnReason" aria-label="Alasan retur">'+
+  '<label class="f">Alasan<select class="input" id="returnReason" aria-label="Alasan retur">'+
   ["Salah produk / salah ambil","Barang rusak / cacat","Pelanggan berubah pikiran",
    "Kelebihan jumlah","Tidak sesuai pesanan","Lainnya"].map(function(x){
     return "<option>"+x+"</option>";}).join("")+"</select></label>"+
@@ -3260,18 +3147,18 @@ function openReturnSheet(tx){
   ["Tunai","QRIS","Transfer","Debit"].map(function(m){
     return '<option'+(m===tx.method?" selected":"")+">"+m+"</option>";}).join("")+"</select></label>"+
   '<label class="f full">Catatan (opsional)<input class="input" id="returnNote" aria-label="Catatan retur" '+
-  'placeholder="Contoh: kemasan penyok, tukar besok"></label></div>'+
+  'placeholder="Opsional"></label></div>'+
   '<div class="return-sum" id="returnSummary"></div>'+
   '<div class="actions"><button type="button" class="btn" data-action="return-back" data-id="'+esc(tx.id)+'">Kembali</button>'+
   '<button type="button" class="btn amber" id="returnProcessBtn" data-action="return-process" data-id="'+esc(tx.id)+'" disabled>'+
-  icon("retur")+"Proses Retur</button></div>");
+  icon("retur")+"Proses</button></div>");
   updateReturnSummary(tx);
 }
 function processReturn(tx){
   var rows=returnDraftItems(tx).filter(function(r){return r.qty>0;});
-  if(!rows.length){toast("Pilih minimal satu item untuk diretur.");return;}
+  if(!rows.length){toast("Pilih item dulu.");return;}
   for(var k=0;k<rows.length;k++){
-    if(rows[k].qty>rows[k].remaining){toast("Qty retur melebihi sisa yang bisa diretur.");return;}
+    if(rows[k].qty>rows[k].remaining){toast("Qty melebihi sisa.");return;}
   }
   var calc=returnCalc(tx);
   var reasonEl=$("returnReason"),methodEl=$("returnMethod"),noteEl=$("returnNote");
@@ -3300,7 +3187,7 @@ function processReturn(tx){
   markDirtySave();
   renderAll();
   showReturnReceipt(ret,true);
-  toast("Retur "+ret.code+" tercatat. Refund "+rp(ret.refund)+" via "+ret.method+".");
+  toast("Retur tersimpan.");
 }
 function showReturnReceipt(r,isNew){
   var text=waReturnText(r);
@@ -3309,27 +3196,24 @@ function showReturnReceipt(r,isNew){
     esc(r.code)+" · dari "+esc(r.invoice)+" · "+fmtDate(r.ts)+" "+fmtTime(r.ts)+
     " · Pelanggan: "+esc(r.customer||"Umum")+"</p>"+
     '<div class="return-sum mb">'+
-    '<div class="kv"><span>Total refund</span><b class="num" style="font-size:17px">'+rp(r.refund)+"</b></div>"+
+    '<div class="kv"><span>Refund</span><b class="num" style="font-size:17px">'+rp(r.refund)+"</b></div>"+
     '<div class="kv"><span>Refund via</span><b>'+esc(r.method)+"</b></div>"+
     (r.reason?'<div class="kv"><span>Alasan</span><b>'+esc(r.reason)+(r.note?" — "+esc(r.note):"")+"</b></div>":"")+
     r.items.map(function(i){
       return '<div class="kv"><span>'+esc(i.name)+" × "+i.qty+"</span><b>"+
-      (i.condition==="rusak"?"Rusak, tidak masuk stok":i.restocked?"Kembali ke stok":"Produk sudah dihapus, stok tidak berubah")+
+      (i.condition==="rusak"?"Rusak":i.restocked?"Ke stok":"Stok tetap")+
       "</b></div>";}).join("")+"</div>"+
-    '<p class="wa-label">Pratinjau struk retur — foto struk di atas nama usaha</p>'+
     receiptPaperHtml(receiptReturnText(r),r.store||S.profile.store)+
-    '<p class="muted small mt">Foto struk tampil di pratinjau ini, struk retur cetak Bluetooth, dan struk bergambar. '+
-    'Pesan teks WhatsApp tidak bisa menyematkan gambar, jadi foto tidak ikut di teks WA — '+
-    'pakai <b>Bagikan Struk Bergambar</b> untuk mengirim foto struk ke pelanggan.</p>'+
+    '<p class="muted small mt">Logo hanya di struk gambar/cetak.</p>'+
     '<div class="actions" style="flex-wrap:wrap">'+
-    '<a class="btn primary" target="_blank" rel="noopener" href="'+waLinkText(r.customerPhone,text)+'">Kirim WhatsApp'+
+    '<a class="btn primary" target="_blank" rel="noopener" href="'+waLinkText(r.customerPhone,text)+'">Kirim WA'+
       (r.customerPhone?" ke "+esc(r.customerPhone):"")+"</a>"+
-    '<button type="button" class="btn" data-action="share-return-image" data-id="'+esc(r.id)+'">'+icon("image")+"Bagikan Struk Bergambar</button>"+
-    '<button type="button" class="btn" data-action="copy-return" data-id="'+esc(r.id)+'">'+icon("copy")+"Salin Struk Retur</button>"+
-    '<button type="button" class="btn" data-action="print-return" data-id="'+esc(r.id)+'">'+icon("bluetooth")+"Cetak Bluetooth</button></div>"+
-    '<details class="wa-details"><summary>Lihat teks WhatsApp</summary>'+
+    '<button type="button" class="btn" data-action="share-return-image" data-id="'+esc(r.id)+'">'+icon("image")+"Struk Gambar</button>"+
+    '<button type="button" class="btn" data-action="copy-return" data-id="'+esc(r.id)+'">'+icon("copy")+"Salin</button>"+
+    '<button type="button" class="btn" data-action="print-return" data-id="'+esc(r.id)+'">'+icon("bluetooth")+"Cetak</button></div>"+
+    '<details class="wa-details"><summary>Teks WA</summary>'+
     '<div class="wa-preview mt">'+preview+"</div></details>"+
-    '<div class="actions"><button type="button" class="btn" data-action="tx-detail" data-id="'+esc(r.txId)+'">Lihat Transaksi Asal</button>'+
+    '<div class="actions"><button type="button" class="btn" data-action="tx-detail" data-id="'+esc(r.txId)+'">Transaksi Asal</button>'+
     '<button type="button" class="btn primary" data-action="close-sheet">Tutup</button></div>');
 }
 
@@ -3350,13 +3234,13 @@ function renderOpname(){
   var sum=opnameSummary();
   $("view-opname").innerHTML=
   '<div class="pagehead"><div><h1>Stok Opname</h1>'+
-  '<p class="sub">Hitung stok fisik di rak/gudang, isi kolomnya, lalu simpan. Stok sistem akan disesuaikan.</p></div>'+
-  '<button type="button" class="btn" data-action="opname-fill">'+icon("refresh")+"Isi = Stok Sistem</button></div>"+
+  '<p class="sub">Isi stok fisik, lalu Simpan.</p></div>'+
+  '<button type="button" class="btn" data-action="opname-fill">'+icon("refresh")+"= Sistem</button></div>"+
   '<div class="grid kpis mb">'+
-    kpi("clip","Produk dicek",num(sum.checked)+" / "+num(S.products.length),"Sudah diisi stok fisiknya",false)+
-    kpi("plus","Selisih lebih","+"+num(sum.plus),"Fisik lebih banyak dari sistem",false)+
-    kpi("alert","Selisih kurang",num(sum.minus),"Fisik lebih sedikit dari sistem",sum.minus<0)+
-    kpi("wallet","Nilai selisih",rp(sum.value),"Berdasarkan harga modal",sum.value<0)+
+    kpi("clip","Dicek",num(sum.checked)+" / "+num(S.products.length),"",false)+
+    kpi("plus","Lebih","+"+num(sum.plus),"",false)+
+    kpi("alert","Kurang",num(sum.minus),"",sum.minus<0)+
+    kpi("wallet","Nilai selisih",rp(sum.value),"",sum.value<0)+
   "</div>"+
   '<div class="toolbar"><div class="searchbar">'+icon("search")+
   '<input class="input" id="opnameQ" type="search" placeholder="Cari produk…" value="'+esc(ui.opnameQ)+'" aria-label="Cari produk opname"></div></div>'+
@@ -3372,21 +3256,21 @@ function renderOpname(){
     '<div class="diff '+(d===null||d===0?"zero":d>0?"plus":"minus")+'" id="diff-'+esc(p.id)+'">'+
     (d===null?"—":(d>0?"+"+d:String(d)))+"</div></div>";
   }).join("")
-  :'<div class="empty">'+icon("clip")+"<b>Tidak ada produk</b>Tambah produk di Master Data dulu.</div>")+
+  :'<div class="empty">'+icon("clip")+"<b>Tidak ada produk</b></div>")+
   '<div class="actions" style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">'+
-  '<button type="button" class="btn" data-action="opname-reset">Reset Isian</button>'+
-  '<button type="button" class="btn primary" style="flex:1" data-action="opname-save">'+icon("check")+"Simpan Hasil Opname</button></div></div>"+
+  '<button type="button" class="btn" data-action="opname-reset">Reset</button>'+
+  '<button type="button" class="btn primary" style="flex:1" data-action="opname-save">'+icon("check")+"Simpan</button></div></div>"+
   '<div class="card"><div class="sec-title"><h2>Riwayat Opname</h2></div>'+
   (S.opnames.length?'<div class="list">'+S.opnames.map(function(o){
     return '<div class="row"><div class="avatar">'+icon("clip")+'</div><div class="grow"><b>'+fmtDate(o.ts)+" · "+fmtTime(o.ts)+
     '</b><span class="muted small">'+o.checked+" produk dicek · "+o.changed+" berubah stok</span></div>"+
     '<span class="badge '+(o.value<0?"red":"")+'">'+rp(o.value)+"</span></div>";
   }).join("")+"</div>"
-  :'<div class="empty">'+icon("clip")+"<b>Belum pernah opname</b>Riwayat penyesuaian stok akan tercatat di sini.</div>")+"</div>";
+  :'<div class="empty">'+icon("clip")+"<b>Belum pernah opname</b></div>")+"</div>";
 }
 function saveOpname(){
   var sum=opnameSummary();
-  if(!sum.checked){toast("Isi stok fisik minimal satu produk dulu");return;}
+  if(!sum.checked){toast("Isi stok fisik dulu.");return;}
   var changed=0;
   S.products.forEach(function(p){
     var v=ui.opnameDraft[p.id];
@@ -3398,128 +3282,96 @@ function saveOpname(){
   S.opnames.unshift({id:uid("op"),ts:Date.now(),checked:sum.checked,changed:changed,value:sum.value});
   ui.opnameDraft={};S.sample=false;
   markDirtySave();
-  renderOpname();toast("Opname tersimpan. "+changed+" produk berubah stoknya.");
+  renderOpname();toast("Opname tersimpan.");
 }
 
 /* ================= PROFIL, PAKET, BACKUP ================= */
+function setGroup(key,ic,title,body,badge){
+  return '<details class="set-group"'+(ui.setOpen[key]?" open":"")+'>'+
+  '<summary data-set="'+key+'">'+icon(ic)+esc(title)+
+  '<span class="spacer"></span>'+(badge||"")+"</summary>"+
+  '<div class="set-body guide">'+body+"</div></details>";
+}
 function renderProfil(){
   var p=S.profile;
-  $("view-profil").innerHTML=
-  '<div class="pagehead"><div><h1>Setting</h1>'+
-  '<p class="sub">Foto &amp; logo usaha, profil toko, paket Free/Pro, penyimpanan di HP, printer, dan backup data.</p></div>'+
-  (S.plan==="pro"?'<span class="badge pro">'+icon("crown")+"PAKET PRO</span>":'<span class="badge grey">PAKET FREE</span>')+"</div>"+
-
-  photoLogoCardHtml(p)+
-
-  '<div class="card mb"><div class="sec-title"><h2>'+icon("store")+' Profil Toko</h2></div>'+
-  '<p class="muted small mb">Nama toko, alamat, no. WA, nama kasir, dan footer tampil di struk cetak <b>dan</b> teks WhatsApp. Foto/logo diatur di kartu <b>Foto &amp; Logo Usaha</b> paling atas halaman ini. Isi lengkap supaya struk ke pelanggan terlihat resmi.</p>'+
+  var profilBody=
   '<form id="profileForm"><div class="formgrid">'+
   '<label class="f">Nama toko<input class="input" name="store" aria-label="Nama toko" required value="'+esc(p.store)+'"></label>'+
-  '<label class="f">Nama pemilik<input class="input" name="owner" aria-label="Nama pemilik" value="'+esc(p.owner)+'" placeholder="Nama kamu"></label>'+
-  '<label class="f">Nama kasir (tampil di struk)<input class="input" name="cashier" aria-label="Nama kasir" value="'+esc(p.cashier||"")+'" placeholder="Contoh: Nur"></label>'+
-  '<label class="f full">Alamat toko<input class="input" name="address" aria-label="Alamat toko" value="'+esc(p.address)+'" placeholder="Contoh: Jl. Merdeka No. 10, Jakarta"></label>'+
-  '<label class="f">No. telepon / WhatsApp<input class="input" name="phone" aria-label="Nomor telepon" inputmode="tel" value="'+esc(p.phone)+'" placeholder="08xxxxxxxxxx"></label>'+
-  '<label class="f">Email<input class="input" name="email" aria-label="Email" type="email" value="'+esc(p.email)+'" placeholder="toko@email.com"></label>'+
+  '<label class="f">Pemilik<input class="input" name="owner" aria-label="Pemilik" value="'+esc(p.owner)+'"></label>'+
+  '<label class="f">Kasir<input class="input" name="cashier" aria-label="Kasir" value="'+esc(p.cashier||"")+'"></label>'+
+  '<label class="f full">Alamat<input class="input" name="address" aria-label="Alamat" value="'+esc(p.address)+'"></label>'+
+  '<label class="f">No. WA<input class="input" name="phone" aria-label="No. WA" inputmode="tel" value="'+esc(p.phone)+'" placeholder="08xxxxxxxxxx"></label>'+
+  '<label class="f">Email<input class="input" name="email" aria-label="Email" type="email" value="'+esc(p.email)+'"></label>'+
   '<label class="f">Footer struk<input class="input" name="footer" aria-label="Footer struk" value="'+esc(p.footer)+'"></label>'+
-  '<label class="f">Pajak penjualan (%)<input class="input" name="tax" aria-label="Pajak persen" type="number" min="0" max="100" value="'+esc(p.tax)+'"></label>'+
-  '<label class="f">Ukuran kertas struk<select class="input" name="paper" aria-label="Ukuran kertas struk">'+
-    '<option value="58"'+(p.paper==="58"?" selected":"")+'>58 mm (kecil)</option>'+
-    '<option value="80"'+(p.paper==="80"?" selected":"")+'>80 mm (lebar)</option></select></label>'+
-  '</div><button type="button" class="btn primary" data-action="form-submit" data-form="profileForm">'+icon("save")+"Simpan Profil</button></form></div>"+
-
-  '<h2 style="font-size:19px;margin:26px 0 6px">Paket Free &amp; Pro</h2>'+
-  '<p class="muted mb">Free gratis selamanya: '+FREE_PRODUCT_LIMIT+' produk, pelanggan tanpa batas, <b>laporan dasar</b> (filter Harian, Bulanan, Rentang Tanggal maks. 31 hari), banner sponsor kecil hanya di Beranda. Pro untuk produk tanpa batas, tanpa banner sponsor, dan <b>laporan lanjutan</b> (analisis Tahunan 12 bulan, rentang bebas, laba, ekspor) — dari situlah pemilik aplikasi dapat penghasilan, tanpa mengganggu transaksi kasir.</p>'+
-  '<div class="plans mb">'+planCards()+'</div>'+
-
-  adGuideHtml()+
-
-  '<div class="card mb"><div class="sec-title"><h2>'+icon("save")+' Penyimpanan di HP</h2>'+
-  (storageInfo.error?'<span class="badge red">Perlu perhatian</span>':'<span class="badge">Tersimpan otomatis</span>')+"</div>"+
-  '<p class="muted small mb">Produk, pelanggan, transaksi, retur, keranjang tertahan, stok, profil, foto header, dan foto struk <b>tersimpan otomatis di HP ini</b> '+
-  'setiap ada perubahan — tetap ada walau halaman ditutup atau HP dimatikan, dan bisa dipakai tanpa internet setelah halaman termuat. '+
-  'Data terikat pada browser dan alamat halaman ini, jadi kalau data browser dibersihkan, ganti HP, atau ganti alamat, '+
-  'data tidak ikut pindah. File backup di bawah tetap jadi penyelamatnya.</p>'+
-  '<div class="kv"><span>Status simpan otomatis</span><b class="'+(storageInfo.error?"storage-warn":"storage-ok")+'">'+
-    (storageInfo.error?esc(storageInfo.error):"Aktif di HP ini")+"</b></div>"+
-  '<div class="kv"><span>Terakhir tersimpan</span><b>'+
+  '<label class="f">Pajak (%)<input class="input" name="tax" aria-label="Pajak persen" type="number" min="0" max="100" value="'+esc(p.tax)+'"></label>'+
+  '<label class="f">Kertas<select class="input" name="paper" aria-label="Kertas">'+
+    '<option value="58"'+(p.paper==="58"?" selected":"")+'>58 mm</option>'+
+    '<option value="80"'+(p.paper==="80"?" selected":"")+'>80 mm</option></select></label>'+
+  '</div><button type="button" class="btn primary" data-action="form-submit" data-form="profileForm">'+icon("save")+"Simpan</button></form>";
+  var backupBody=
+  '<div class="kv"><span>Tersimpan di HP</span><b class="'+(storageInfo.error?"storage-warn":"storage-ok")+'">'+
+    (storageInfo.error?esc(storageInfo.error):"Otomatis")+"</b></div>"+
+  '<div class="kv"><span>Terakhir</span><b>'+
     (storageInfo.lastSavedAt?fmtDate(storageInfo.lastSavedAt)+" · "+fmtTime(storageInfo.lastSavedAt):"Baru saja")+"</b></div>"+
-  '<div class="kv"><span>Ukuran data toko</span><b class="num">'+
-    (storageInfo.bytes?num(Math.max(1,Math.round(storageInfo.bytes/1024)))+" KB":"—")+"</b></div>"+
-  '<div class="kv"><span>Kunci penyimpanan permanen browser</span><b>'+
-    (storageInfo.persisted===true?"Aktif":storageInfo.persisted===false?"Belum aktif":"Tidak diketahui")+"</b></div>"+
-  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
-  '<button type="button" class="btn primary" data-action="storage-persist">'+icon("shield")+"Aktifkan Penyimpanan Permanen</button>"+
-  '<button type="button" class="btn" data-action="backup-export">'+icon("download")+"Unduh Backup Sekarang</button></div></div>"+
-
-  '<div class="cols2"><div class="card"><div class="sec-title"><h2>'+icon("bluetooth")+' Printer Bluetooth</h2></div>'+
-  '<p class="muted small mb">Cetak struk ke printer thermal Bluetooth (58/80 mm) langsung dari kasir. Foto struk ikut dicetak hitam-putih di bagian atas struk transaksi dan retur. '+
-  'Di HP Android, buka halaman ini dengan Chrome lalu hubungkan printer yang sudah di-pairing.</p>'+
-  '<div class="kv"><span>Status</span><b>'+(printerChar?("Terhubung: "+esc(ui.printerName||"printer")):"Belum terhubung")+"</b></div>"+
-  '<div class="kv"><span>Ukuran kertas</span><b>'+esc(p.paper)+' mm</b></div>'+
-  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
-  '<button type="button" class="btn primary" data-action="printer-connect">'+icon("bluetooth")+"Hubungkan Printer</button>"+
-  '<button type="button" class="btn" data-action="printer-test">'+icon("printer")+"Tes Cetak</button></div></div>"+
-
-  '<div class="card"><div class="sec-title"><h2>'+icon("shield")+' Backup Data</h2></div>'+
-  '<p class="muted small mb">Unduh file backup berisi produk (termasuk barcode), pelanggan, transaksi, retur, keranjang tertahan, dan profil termasuk foto header &amp; foto struk. '+
-  'Simpan file-nya di Google Drive / kirim ke WA sendiri, lalu impor lagi kapan pun untuk memulihkan data '+
-  '(mis. setelah ganti HP).</p>'+
-  '<div class="kv"><span>Produk</span><b>'+num(S.products.length)+"</b></div>"+
-  '<div class="kv"><span>Transaksi</span><b>'+num(S.transactions.length)+"</b></div>"+
-  '<div class="kv"><span>Retur</span><b>'+num((S.returns||[]).length)+"</b></div>"+
-  '<div class="kv"><span>Pelanggan</span><b>'+num(S.customers.length)+"</b></div>"+
-  '<div class="kv"><span>Keranjang tertahan</span><b>'+num(heldCarts().length)+"</b></div>"+
   '<div class="kv"><span>Backup terakhir</span><b>'+
-    (S.lastBackupAt?fmtDate(S.lastBackupAt)+" · "+fmtTime(S.lastBackupAt):"Belum pernah")+"</b></div>"+
-  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
-  '<button type="button" class="btn primary" data-action="backup-export">'+icon("download")+"Unduh Backup</button>"+
-  '<button type="button" class="btn" data-action="backup-import">'+icon("upload")+"Impor Backup</button>"+
+    (S.lastBackupAt?fmtDate(S.lastBackupAt)+" · "+fmtTime(S.lastBackupAt):"Belum")+"</b></div>"+
+  '<p class="muted small mt">Backup berkala, simpan filenya.</p>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+
+  '<button type="button" class="btn primary" data-action="backup-export">'+icon("download")+"Backup</button>"+
+  '<button type="button" class="btn" data-action="backup-import">'+icon("upload")+"Pulihkan</button>"+
   '<button type="button" class="btn" data-action="export-csv-products">'+icon("download")+"CSV Produk</button>"+
-  (S.plan==="pro"?'<button type="button" class="btn" data-action="export-csv-tx">'+icon("download")+"CSV Semua Transaksi</button>":"")+
-  "</div></div></div>"+
-
-  installCardHtml(false)+
-
-  '<div class="card mt"><div class="sec-title"><h2>'+icon("refresh")+' Data Uji Coba</h2></div>'+
-  '<p class="muted small mb">Isi lagi data contoh buat mencoba: profil toko, 13 produk, 4 pelanggan, '+
-  'transaksi hari ini dan 6 hari sebelumnya, plus riwayat stok opname. Data contoh ini menggantikan data saat ini, '+
-  'jadi unduh backup dulu kalau ada data penting.</p>'+
-  '<button type="button" class="btn" data-action="load-sample">'+icon("refresh")+"Isi Data Uji Coba</button></div>"+
-
-  '<div class="card mt"><div class="sec-title"><h2>Zona Berbahaya</h2></div>'+
-  '<p class="muted small mb">Menghapus semua data dari HP ini dan mulai dari kosong. Unduh backup dulu sebelum reset.</p>'+
-  '<button type="button" class="btn danger" data-action="reset-all">'+icon("trash")+"Reset Semua Data</button></div>";
+  (S.plan==="pro"?'<button type="button" class="btn" data-action="export-csv-tx">'+icon("download")+"CSV Transaksi</button>":"")+
+  '<button type="button" class="btn" data-action="storage-persist">'+icon("shield")+"Kunci Penyimpanan</button></div>";
+  var printerBody=
+  '<div class="kv"><span>Status</span><b>'+(printerChar?("Terhubung: "+esc(ui.printerName||"printer")):"Belum terhubung")+"</b></div>"+
+  '<div class="kv"><span>Kertas</span><b>'+esc(p.paper)+' mm</b></div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+
+  '<button type="button" class="btn primary" data-action="printer-connect">'+icon("bluetooth")+"Hubungkan</button>"+
+  '<button type="button" class="btn" data-action="printer-test">'+icon("printer")+"Tes Cetak</button></div>";
+  var contohBody=
+  '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+  '<button type="button" class="btn" data-action="load-sample">'+icon("refresh")+"Isi Contoh</button>"+
+  '<button type="button" class="btn danger" data-action="reset-all">'+icon("trash")+"Reset Data</button></div>";
+  $("view-profil").innerHTML=
+  '<div class="pagehead"><div><h1>Setting</h1></div>'+
+  (S.plan==="pro"?'<span class="badge pro">'+icon("crown")+"PRO</span>":'<span class="badge grey">FREE</span>')+"</div>"+
+  setGroup("foto","image","Foto & Logo",photoLogoCardHtml(p))+
+  setGroup("profil","store","Profil Toko",profilBody)+
+  setGroup("paket","crown","Paket",'<div class="plans">'+planCards()+"</div>")+
+  setGroup("printer","bluetooth","Printer",printerBody,
+    printerChar?'<span class="badge">Terhubung</span>':"")+
+  setGroup("backup","shield","Backup",backupBody)+
+  setGroup("pasang","phone","Pasang Aplikasi",installCardHtml(false))+
+  setGroup("contoh","refresh","Data Contoh",contohBody)+
+  setGroup("iklan","chart","Iklan",adGuideHtml())+
+  '<p class="ver-foot">POS UMKM v1.0</p>';
   updateAdCalc();
 }
 function planCards(){
-  var freeFeats=["Kasir & transaksi tanpa batas","Tahan keranjang & scan barcode kamera","Maksimal "+FREE_PRODUCT_LIMIT+" produk","Pelanggan tanpa batas — cari nama / no. WA","Retur sebagian + refund & struk retur","Laporan dasar: filter Harian, Bulanan (pilih bulan + banding bulan sebelumnya), Rentang Tanggal maks. 31 hari","Omzet bersih setelah retur, metode bayar, grafik, 5 produk terlaris","Upload foto header & foto struk terpisah di Setting","Data tersimpan otomatis di HP","Stok opname & cetak struk Bluetooth","Backup & impor data","Banner sponsor kecil di Beranda saja (tidak di kasir/struk)"];
-  var proFeats=["Semua fitur Free","Produk tanpa batas","Tanpa banner sponsor sama sekali","Analisis Tahunan: rincian 12 bulan, bulan terbaik/terendah, banding tahun sebelumnya","Rentang Tanggal bebas + perbandingan periode (naik/turun Rp & %)","Laba kotor & margin dari harga modal","Laporan per kategori, per kasir & pelanggan teratas","Ekspor CSV laporan/transaksi + rekap WhatsApp","Prioritas bantuan"];
+  var freeFeats=["Kasir tanpa batas",FREE_PRODUCT_LIMIT+" produk","Retur + tahan keranjang","Scan barcode","Laporan harian & bulanan","Banner sponsor"];
+  var proFeats=["Produk tanpa batas","Tanpa banner","Laporan tahunan","Rentang bebas","Laba & margin","CSV + rekap WA"];
   function card(name,price,per,feats,featured,btn){
     return '<div class="plan'+(featured?" featured":"")+'"><span class="badge '+(featured?"pro":"grey")+'">'+name+"</span>"+
     '<div class="price num">'+price+'</div><p class="muted small">'+per+"</p><ul>"+
     feats.map(function(f){return "<li>"+icon("check")+"<span>"+esc(f)+"</span></li>";}).join("")+"</ul>"+btn+"</div>";
   }
-  return card("FREE","Rp0","Gratis selamanya, langsung pakai",freeFeats,false,
-      S.plan==="free"?'<button type="button" class="btn block" disabled>Paket kamu saat ini</button>'
-        :'<button type="button" class="btn block" data-action="plan-free">Kembali ke Free</button>')+
-    card("PRO","Rp29.000","per bulan · atau Rp290.000/tahun (hemat 2 bulan)",proFeats,true,
-      S.plan==="pro"?'<button type="button" class="btn amber block" disabled>'+icon("crown")+"Pro aktif</button>"
-        :'<button type="button" class="btn amber block" data-action="upgrade">'+icon("crown")+"Upgrade ke Pro</button>");
+  return card("FREE","Rp0","Selamanya",freeFeats,false,
+      S.plan==="free"?'<button type="button" class="btn block" disabled>Aktif</button>'
+        :'<button type="button" class="btn block" data-action="plan-free">Ke Free</button>')+
+    card("PRO","Rp29.000","/bulan · Rp290.000/tahun",proFeats,true,
+      S.plan==="pro"?'<button type="button" class="btn amber block" disabled>'+icon("crown")+"Aktif</button>"
+        :'<button type="button" class="btn amber block" data-action="upgrade">'+icon("crown")+"Upgrade</button>");
 }
 function upgradeSheet(){
-  openSheet("<h2>Upgrade ke Pro</h2>"+
-  '<p class="sub">Rp29.000/bulan atau Rp290.000/tahun. Produk tanpa batas (Free: '+FREE_PRODUCT_LIMIT+'), tanpa banner sponsor, laporan lanjutan, ekspor CSV. Laporan dasar tetap gratis di Free.</p>'+
+  openSheet("<h2>Pro</h2>"+
+  '<p class="sub">Rp29.000/bulan · Rp290.000/tahun</p>'+
   '<div class="kv"><span>Produk</span><b>Tanpa batas</b></div>'+
-  '<div class="kv"><span>Banner sponsor di Beranda</span><b>Hilang</b></div>'+
-  '<div class="kv"><span>Laporan dasar (Free)</span><b>Harian · Bulanan · Rentang maks. 31 hari</b></div>'+
-  '<div class="kv"><span>Laporan lanjutan (Pro)</span><b>Tahunan 12 bulan + rentang bebas + laba</b></div>'+
-  '<div class="kv"><span>Per kategori/kasir/pelanggan</span><b>Aktif</b></div>'+
-  '<div class="kv"><span>Ekspor CSV & rekap WA</span><b>Aktif</b></div>'+
-  '<div class="kv"><span>Pembayaran</span><b>QRIS · E-wallet · Transfer</b></div>'+
-  '<p class="muted small mt">Mode demo: tombol di bawah mengaktifkan Pro di perangkat ini untuk mencoba semua fiturnya. '+
-  'Untuk jualan sungguhan, hubungkan tombol ini ke pembayaran (QRIS/e-wallet) pilihanmu.</p>'+
-  '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Nanti saja</button>'+
-  '<button type="button" class="btn amber" data-action="plan-pro-demo">'+icon("crown")+"Aktifkan Pro (Demo)</button></div>");
+  '<div class="kv"><span>Banner</span><b>Tidak ada</b></div>'+
+  '<div class="kv"><span>Laporan</span><b>Tahunan · rentang bebas · laba</b></div>'+
+  '<div class="kv"><span>Ekspor</span><b>CSV · rekap WA</b></div>'+
+  '<p class="muted small mt">Demo: aktif di HP ini.</p>'+
+  '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Nanti</button>'+
+  '<button type="button" class="btn amber" data-action="plan-pro-demo">'+icon("crown")+"Aktifkan Pro</button></div>");
 }
 
 /* ================= backup & ekspor ================= */
@@ -3532,7 +3384,7 @@ function exportBackup(){
   markDirtySave();
   if(ui.view==="profil")renderProfil();
   if(ui.view==="home")renderHome();
-  toast("File backup terunduh. Simpan baik-baik ya.");
+  toast("Backup terunduh.");
 }
 function importBackup(file){
   var reader=new FileReader();
@@ -3547,8 +3399,8 @@ function importBackup(file){
       ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";
       ui.cashierName=S.profile.cashier||"";ui.logoUpload={header:null,receipt:null};
       markDirtySave();
-      renderAll();toast("Backup berhasil dipulihkan dan tersimpan di HP ini.");
-    }catch(e){toast("File backup tidak valid.");}
+      renderAll();toast("Backup dipulihkan.");
+    }catch(e){toast("File tidak valid.");}
   };
   reader.readAsText(file);
 }
@@ -3580,7 +3432,7 @@ var PRINTER_SERVICES=[
 ];
 function connectPrinter(){
   if(!navigator.bluetooth){
-    toast("Browser ini belum mendukung Bluetooth. Gunakan Chrome di Android.");
+    toast("Pakai Chrome Android.");
     return Promise.resolve(false);
   }
   return navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:PRINTER_SERVICES})
@@ -3602,7 +3454,7 @@ function connectPrinter(){
     return true;
   }).catch(function(err){
     if(err&&err.name==="NotFoundError")toast("Tidak ada printer dipilih.");
-    else toast("Gagal menghubungkan printer. Pastikan printer menyala & sudah di-pairing.");
+    else toast("Printer gagal terhubung.");
     return false;
   });
 }
@@ -3633,8 +3485,8 @@ function printBluetooth(text,withLogo){
           });
         })(bytes.slice(i,i+100));
       }
-      return chain.then(function(){toast("Struk terkirim ke printer.");return true;})
-        .catch(function(){printerChar=null;toast("Cetak gagal. Hubungkan ulang printernya.");return false;});
+      return chain.then(function(){toast("Tercetak.");return true;})
+        .catch(function(){printerChar=null;toast("Cetak gagal.");return false;});
     });
   };
   if(printerChar)return send();
@@ -3649,72 +3501,44 @@ function receiptPaperHtml(text,store){
 function logoUploadStatusHtml(target,custom){
   var st=ui.logoUpload[target];
   if(st)return '<p class="photo-status '+st.cls+'" role="status">'+esc(st.msg)+"</p>";
-  return '<p class="photo-status default" role="status">'+
-    (custom?"Foto usahamu terpasang dan tersimpan di HP ini."
-           :"Masih memakai logo bawaan W hijau-putih.")+"</p>";
+  return '<p class="photo-status default" role="status">'+(custom?"Terpasang.":"Logo bawaan.")+"</p>";
 }
 function uploadControlHtml(target,custom){
-  /* Label terhubung ke input file accept=image/* — ketukan di HP
-     membuka galeri/kamera. Input tidak display:none supaya tetap
-     bisa difokus keyboard dan diketuk lewat labelnya. */
   var isHeader=target==="header";
   var inputId=isHeader?"headerLogoFile":"receiptLogoFile";
-  var label=isHeader?"Upload Foto Header":"Upload Foto Struk";
+  var label=isHeader?"Upload Header":"Upload Struk";
   return '<span class="upload-wrap">'+
     '<input class="logo-file-input" type="file" id="'+inputId+'" accept="image/*" '+
     'aria-label="'+label+'">'+
     '<label class="btn primary" for="'+inputId+'" role="button" tabindex="0" '+
     'data-upload-label="'+inputId+'" aria-label="'+label+'">'+icon("upload")+label+"</label></span>"+
-    (custom?'<label class="btn" for="'+inputId+'" role="button" tabindex="0" '+
-    'data-upload-label="'+inputId+'" aria-label="Ganti '+(isHeader?"foto header":"foto struk")+'">'+
-    icon("refresh")+"Ganti</label>":"")+
     '<button type="button" class="btn danger" data-action="logo-remove-'+target+'"'+
     (custom?"":" disabled")+">"+icon("trash")+"Hapus</button>";
 }
 function photoLogoCardHtml(p){
   var headerCustom=validLogoDataUrl(p.headerLogo);
   var receiptCustom=validLogoDataUrl(p.receiptLogo);
-  return '<div class="card photo-card mb" id="photoLogoCard">'+
-  '<div class="sec-title"><h2>'+icon("image")+' Foto &amp; Logo Usaha</h2>'+
-  '<span class="badge">Upload di sini</span></div>'+
-  '<p class="muted small">Ada <b>dua foto terpisah</b>: satu untuk header aplikasi, satu untuk struk. '+
-  'Ketuk tombol upload, pilih foto dari galeri HP — langsung terpasang, tersimpan permanen di HP ini, '+
-  'dan ikut file backup. Foto otomatis dikecilkan maks. 512×512.</p>'+
-
-  '<div class="photo-panel"><h3>'+icon("phone")+' 1. Foto/Logo Header Aplikasi</h3>'+
-  '<p class="desc">Tampil di bagian atas (header) aplikasi dan Beranda, di samping nama tokomu.</p>'+
-  '<div class="header-preview"><div class="mark"><img data-header-logo-img src="'+
-    esc(headerLogoSrc())+'" alt="Foto header '+esc(p.store||"usaha")+'"></div>'+
+  return '<div id="photoLogoCard">'+
+  '<div class="photo-panel" style="margin-top:0"><h3>'+icon("phone")+' Header</h3>'+
+  '<div class="header-preview" style="margin-top:10px"><div class="mark"><img data-header-logo-img src="'+
+    esc(headerLogoSrc())+'" alt="Foto header"></div>'+
   '<div><b>'+esc(p.store||"POS UMKM")+"</b><span>"+
-    (S.plan==="pro"?"Paket Pro aktif":"Paket Free")+'</span></div><div class="spacer"></div>'+
-  '<span class="badge grey">Pratinjau header</span></div>'+
+    (S.plan==="pro"?"Paket Pro":"Paket Free")+"</span></div></div>"+
   logoUploadStatusHtml("header",headerCustom)+
   '<div class="logo-actions big">'+uploadControlHtml("header",headerCustom)+"</div></div>"+
-
-  '<div class="photo-panel"><h3>'+icon("receipt")+' 2. Foto/Logo Struk</h3>'+
-  '<p class="desc">Tampil di atas pratinjau struk transaksi &amp; retur, struk bergambar, '+
-  'dan dicetak hitam-putih di struk Bluetooth. Pesan teks WhatsApp tidak bisa menyematkan gambar, '+
-  'jadi foto tidak ikut di teks WA — pakai Bagikan Struk Bergambar untuk mengirimnya.</p>'+
-  '<div class="receipt-mini"><img src="'+esc(receiptLogoSrc())+
-    '" alt="Foto struk '+esc(p.store||"usaha")+'"><b>'+esc(p.store||"POS UMKM")+"</b>"+
-  '<div class="rline">Struk contoh · INV-000</div>'+
-  '<div class="rline">1× Produk contoh&nbsp;&nbsp;Rp15.000</div>'+
+  '<div class="photo-panel"><h3>'+icon("receipt")+' Struk</h3>'+
+  '<div class="receipt-mini" style="margin-top:10px"><img src="'+esc(receiptLogoSrc())+
+    '" alt="Foto struk"><b>'+esc(p.store||"POS UMKM")+"</b>"+
   '<div class="rtotal">TOTAL&nbsp;&nbsp;Rp15.000</div></div>'+
+  '<p class="muted small mb">Logo hanya di struk gambar/cetak.</p>'+
   logoUploadStatusHtml("receipt",receiptCustom)+
   '<div class="logo-actions big">'+uploadControlHtml("receipt",receiptCustom)+"</div></div>"+
-
   '<label class="logo-same" for="sameLogoCheck">'+
-  '<input type="checkbox" id="sameLogoCheck" aria-label="Pakai foto yang sama untuk header dan struk"'+(p.sameLogo?" checked":"")+">"+
-  "<span><b>Pakai foto yang sama untuk header dan struk</b>"+
-  "<span>Centang ini kalau cukup sekali upload untuk keduanya. "+
-  "Kalau tidak dicentang, foto header dan foto struk bisa berbeda.</span></span></label>"+
-
-  '<div class="version-row"><span class="vlabel">Versi logo &amp; install — 19 Des 2026</span>'+
+  '<input type="checkbox" id="sameLogoCheck" aria-label="Foto sama untuk header dan struk"'+(p.sameLogo?" checked":"")+">"+
+  "<span><b>Foto sama untuk keduanya</b></span></label>"+
+  '<div class="version-row">'+
   '<button type="button" class="btn sm" data-action="reload-latest">'+icon("refresh")+
-  "Muat Ulang Versi Terbaru</button></div>"+
-  '<p class="muted small" style="margin-top:8px">Kalau tampilan masih versi lama, ketuk '+
-  '<b>Muat Ulang Versi Terbaru</b> — cache aplikasi dibersihkan lalu halaman dimuat ulang. '+
-  'Data toko, foto, dan transaksi di HP ini <b>tidak</b> ikut terhapus.</p>'+
+  "Muat Ulang</button></div>"+
   "</div>";
 }
 function refreshPhotoCard(){
@@ -3744,10 +3568,10 @@ function handleLogoFile(file,target){
     toast(msg);
   }
   if(file.type&&file.type.indexOf("image/")!==0){
-    fail("file itu bukan gambar. Pilih foto PNG/JPG/WebP dari galeri ya.");return;}
+    fail("Bukan gambar.");return;}
   if(file.size>15*1024*1024){
-    fail("file terlalu besar (maks. 15 MB). Pilih gambar yang lebih kecil ya.");return;}
-  setLogoUploadStatus(target,"busy","Memproses "+fname+" …");
+    fail("Maks. 15 MB.");return;}
+  setLogoUploadStatus(target,"busy","Memproses…");
   var url=URL.createObjectURL(file);
   loadImageEl(url).then(function(img){
     try{
@@ -3784,44 +3608,33 @@ function handleLogoFile(file,target){
       else{S.profile.receiptLogo=data;}
       S.profile.logo=S.profile.headerLogo;
       markDirtySave();renderNav();
-      var okMsg="Berhasil: "+fname+" terpasang untuk "+
-        (S.profile.sameLogo?"header dan struk":where)+" dan tersimpan di HP ini.";
+      var okMsg="Foto tersimpan.";
       if(S.profile.sameLogo){
         ui.logoUpload.header={cls:"ok",msg:okMsg};
         ui.logoUpload.receipt={cls:"ok",msg:okMsg};
         refreshPhotoCard();
       }else setLogoUploadStatus(target,"ok",okMsg);
-      toast(S.profile.sameLogo
-        ?"Foto terpasang untuk header dan struk, tersimpan di HP."
-        :"Foto "+where+" terpasang dan tersimpan di HP.");
+      toast("Foto tersimpan.");
     }catch(e){
-      fail("foto gagal diproses. Coba file PNG/JPG/WebP lain yang lebih kecil.");
+      fail("Gagal. Coba foto lain.");
     }
     URL.revokeObjectURL(url);
   }).catch(function(){
     URL.revokeObjectURL(url);
-    fail("gambar tidak bisa dibaca HP ini. Coba foto PNG/JPG/WebP lain "+
-      "(foto HEIC kadang tidak terbaca — screenshot dulu lalu upload hasil screenshot-nya).");
+    fail("Foto tidak terbaca. Coba PNG/JPG.");
   });
 }
 function removeLogo(target){
   var isHeader=target==="header";
   var same=!!S.profile.sameLogo;
-  confirmDialog(
-    same?"Hapus foto header & struk?":(isHeader?"Hapus foto header?":"Hapus foto struk?"),
-    same?"Karena “pakai foto yang sama” aktif, foto header dan foto struk dihapus dan keduanya kembali memakai logo bawaan W hijau-putih."
-        :(isHeader?"Foto header dihapus dan header kembali memakai logo bawaan W hijau-putih. Foto struk tidak berubah."
-                  :"Foto struk dihapus dan struk kembali memakai logo bawaan W hijau-putih. Foto header tidak berubah."),
-    "Hapus Foto",function(){
+  confirmDialog("Hapus foto?","Kembali ke logo bawaan.","Hapus",function(){
       if(same||isHeader)S.profile.headerLogo="";
       if(same||!isHeader)S.profile.receiptLogo="";
       S.profile.logo=S.profile.headerLogo;
       if(same||isHeader)ui.logoUpload.header=null;
       if(same||!isHeader)ui.logoUpload.receipt=null;
       markDirtySave();renderNav();refreshPhotoCard();
-      toast(same?"Foto header & struk dihapus. Sekarang memakai logo bawaan W hijau-putih."
-                :(isHeader?"Foto header dihapus. Header memakai logo bawaan W."
-                          :"Foto struk dihapus. Struk memakai logo bawaan W."));
+      toast("Foto dihapus.");
     });
 }
 function setSameLogo(on){
@@ -3832,11 +3645,10 @@ function setSameLogo(on){
     S.profile.logo=shared;
   }
   markDirtySave();renderNav();refreshPhotoCard();
-  toast(on?"Foto yang sama dipakai untuk header dan struk. Sekali upload cukup untuk keduanya."
-          :"Foto header dan struk sekarang terpisah — upload masing-masing ya.");
+  toast(on?"Foto sama untuk keduanya.":"Foto terpisah.");
 }
 function reloadLatestVersion(){
-  toast("Membersihkan cache versi lama lalu memuat ulang… Data toko tidak dihapus.");
+  toast("Memuat ulang…");
   var jobs=[];
   /* Hanya cache & service worker aplikasi ini (scope folder halaman
      ini) yang dibersihkan. localStorage/IndexedDB — tempat data toko
@@ -3903,11 +3715,11 @@ function shareReceiptImage(kind,doc){
           .catch(function(err){
             if(err&&err.name==="AbortError")return;
             downloadBlob(fileName,blob);
-            toast("Gambar struk terunduh — kirim file PNG ini ke pelanggan, foto struknya ikut.");
+            toast("Struk gambar terunduh.");
           });
       }else{
         downloadBlob(fileName,blob);
-        toast("Gambar struk terunduh — kirim file PNG ini ke pelanggan, foto struknya ikut.");
+        toast("Struk gambar terunduh.");
       }
     },"image/png");
   });
@@ -3966,72 +3778,48 @@ function isStandaloneApp(){
     navigator.standalone===true);
 }
 function installStatusText(){
-  return deferredInstallPrompt
-    ?"Browser ini siap memasang aplikasi — ketuk tombol Pasang Aplikasi."
-    :"Kalau jendela pasang tidak muncul, pakai menu Chrome ⋮ → Install aplikasi / Tambahkan ke Layar utama.";
+  return deferredInstallPrompt?"Ketuk Pasang.":"Chrome ⋮ → Install aplikasi.";
 }
 function installCardHtml(compact){
   if(isStandaloneApp()){
     if(compact)return "";
-    return '<div class="card mt"><div class="sec-title"><h2>'+icon("phone")+
-    ' Aplikasi Terpasang di HP</h2><span class="badge">Terpasang</span></div>'+
-    '<p class="muted small">POS UMKM sudah dibuka sebagai aplikasi terpasang. '+
-    'Selalu buka dari ikon di layar utama supaya data kasir tetap nyambung, '+
-    'dan rajin Unduh Backup buat cadangan kalau HP hilang/rusak.</p></div>';
+    return '<p class="muted small"><b>Sudah terpasang.</b> Buka dari ikon di layar utama.</p>';
   }
   if(compact){
     if(ui.installDismissed)return "";
     return '<div class="card install-card mb"><img data-header-logo-img src="'+esc(headerLogoSrc())+'" alt="">'+
-    '<div class="grow"><b>Pasang POS UMKM di HP</b>'+
+    '<div class="grow"><b>Pasang di HP</b>'+
     '<p class="muted small" data-install-status>'+esc(installStatusText())+'</p></div>'+
     '<button type="button" class="btn primary" data-action="install-app">'+icon("phone")+
-    'Pasang Aplikasi</button>'+
+    'Pasang</button>'+
     '<button type="button" class="iconbtn" data-action="install-dismiss" '+
-    'aria-label="Tutup saran pasang aplikasi">'+icon("x")+"</button></div>";
+    'aria-label="Tutup">'+icon("x")+"</button></div>";
   }
-  return '<div class="card mt"><div class="sec-title"><h2>'+icon("phone")+
-  ' Pasang Aplikasi di HP</h2></div>'+
-  '<div class="install-card"><img data-header-logo-img src="'+esc(headerLogoSrc())+'" alt="">'+
-  '<div class="grow"><b>POS UMKM di layar utama HP</b>'+
+  return '<div class="install-card"><img data-header-logo-img src="'+esc(headerLogoSrc())+'" alt="">'+
+  '<div class="grow"><b>POS UMKM</b>'+
   '<p class="muted small" data-install-status>'+esc(installStatusText())+'</p></div>'+
   '<button type="button" class="btn primary" data-action="install-app">'+icon("phone")+
-  'Pasang Aplikasi</button></div>'+
-  '<ol class="steps mt"><li>Buka halaman POS ini di <b>Chrome Android</b> dari alamat webnya '+
-  '(mis. link GitHub Pages), bukan dari dalam aplikasi lain.</li>'+
-  '<li>Ketuk <b>Pasang Aplikasi</b> di atas bila jendela pasang muncul, atau ketuk menu titik tiga '+
-  '<b>⋮ → Install aplikasi / Tambahkan ke Layar utama</b>.</li>'+
-  '<li>iPhone: buka di <b>Safari → Bagikan → Tambahkan ke Layar Utama</b>.</li>'+
-  '<li>Ikon POS muncul di layar HP dan bisa dibuka seperti aplikasi. Data tersimpan di HP itu — '+
-  'selalu buka dari ikon/alamat yang sama supaya datanya nyambung.</li>'+
-  '<li>Rajin <b>Unduh Backup</b> (mis. seminggu sekali) supaya data toko selalu punya cadangan file '+
-  'kalau HP hilang/rusak.</li></ol></div>';
+  'Pasang</button></div>'+
+  '<ol class="steps mt"><li>Chrome Android: <b>⋮ → Install aplikasi</b>.</li>'+
+  '<li>iPhone: Safari → <b>Bagikan → Layar Utama</b>.</li></ol>';
 }
 function updateInstallStatus(installed){
   var els=document.querySelectorAll("[data-install-status]");
   for(var i=0;i<els.length;i++){
     els[i].textContent=installed
-      ?"Aplikasi sudah terpasang di HP ini — buka dari ikon di layar utama ya."
+      ?"Sudah terpasang."
       :installStatusText();
   }
 }
 function installGuideSheet(){
-  openSheet("<h2>Pasang Aplikasi di HP</h2>"+
-  '<p class="sub">Jendela pasang otomatis belum tersedia di browser ini. '+
-  'Pasang manual lewat menu browser — hasilnya sama, ikon POS muncul di layar utama.</p>'+
-  '<ol class="steps"><li>Buka halaman POS ini di <b>Chrome Android</b> dari alamat webnya '+
-  '(mis. link GitHub Pages), bukan dari dalam aplikasi lain atau pratinjau.</li>'+
-  '<li>Ketuk menu titik tiga <b>⋮</b> di kanan atas Chrome.</li>'+
-  '<li>Pilih <b>Install aplikasi</b> atau <b>Tambahkan ke Layar utama</b>, lalu konfirmasi.</li>'+
-  '<li>iPhone: buka di <b>Safari → Bagikan → Tambahkan ke Layar Utama</b>.</li></ol>'+
-  '<p class="muted small mt">Tombol pasang otomatis hanya muncul bila browser mendukungnya '+
-  'dan halaman dibuka langsung dari alamat webnya. Aplikasi terpasang membuka halaman yang sama, '+
-  'jadi data kasir yang tersimpan di HP ini tetap nyambung.</p>'+
-  '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Tutup</button>'+
-  '<button type="button" class="btn primary" data-action="goto-profil">Buka Setting</button></div>');
+  openSheet("<h2>Pasang Aplikasi</h2>"+
+  '<ol class="steps"><li>Chrome Android: <b>⋮ → Install aplikasi</b>.</li>'+
+  '<li>iPhone: Safari → <b>Bagikan → Layar Utama</b>.</li></ol>'+
+  '<div class="actions"><button type="button" class="btn primary" data-action="close-sheet">Tutup</button></div>');
 }
 function installApp(){
   if(isStandaloneApp()){
-    toast("POS UMKM sudah terpasang dan sedang dibuka sebagai aplikasi.");return;}
+    toast("Sudah terpasang.");return;}
   if(deferredInstallPrompt){
     var bipEvent=deferredInstallPrompt;
     deferredInstallPrompt=null;
@@ -4039,8 +3827,8 @@ function installApp(){
     if(bipEvent.userChoice){
       bipEvent.userChoice.then(function(choice){
         if(choice&&choice.outcome==="accepted")
-          toast("Memasang aplikasi… ikon POS akan muncul di layar utama.");
-        else toast("Pemasangan dibatalkan. Bisa dicoba lagi lewat menu Chrome ⋮.");
+          toast("Memasang…");
+        else toast("Dibatalkan.");
         updateInstallStatus();
       }).catch(function(){updateInstallStatus();});
     }
@@ -4051,6 +3839,8 @@ function installApp(){
 
 /* ================= aksi ================= */
 document.addEventListener("click",function(e){
+  var setSum=e.target.closest?e.target.closest("[data-set]"):null;
+  if(setSum&&setSum.parentElement)ui.setOpen[setSum.getAttribute("data-set")]=!setSum.parentElement.open;
   var el=e.target.closest("[data-action]");
   if(e.target===$("overlay")){closeSheet();return;}
   if(!el)return;
@@ -4115,8 +3905,7 @@ document.addEventListener("click",function(e){
     ui.reportTo=$("reportToInp")?$("reportToInp").value:"";
     ui.reportMode="rentang";ui.reportPreset="custom";renderKasir();
     var rr2=currentReportRange();
-    if(rr2.locked)toast("Rentang lebih dari "+FREE_REPORT_MAX_DAYS+
-      " hari adalah fitur Pro. Di Free pakai filter Bulanan ya.");
+    if(rr2.locked)toast("Free maks. "+FREE_REPORT_MAX_DAYS+" hari.");
   }
   else if(a==="report-month-apply"){
     ui.reportMonth=$("reportMonthInp")?$("reportMonthInp").value:ui.reportMonth;
@@ -4129,8 +3918,8 @@ document.addEventListener("click",function(e){
     var rr=currentReportRange();
     if(!rr.error&&!rr.locked&&navigator.clipboard)
       navigator.clipboard.writeText(reportWaText(rr,reportData(rr.start,rr.end)))
-        .then(function(){toast("Rekap laporan WhatsApp tersalin.");})
-        .catch(function(){toast("Gagal menyalin rekap laporan.");});
+        .then(function(){toast("Tersalin.");})
+        .catch(function(){toast("Gagal menyalin.");});
   }
   else if(a==="backup-nag-dismiss"){ui.backupNagDismissed=true;renderHome();}
   else if(a==="storage-persist")requestPersistentStorage();
@@ -4139,25 +3928,25 @@ document.addEventListener("click",function(e){
   else if(a==="form-submit")handleFormSubmit($(el.getAttribute("data-form")));
   else if(a==="confirm-yes"){closeSheet();if(confirmCb)confirmCb();confirmCb=null;}
   else if(a==="clear-sample"){
-    confirmDialog("Hapus data contoh?","Produk, pelanggan, transaksi, dan riwayat opname contoh akan dihapus, profil toko dikosongkan. Kamu bisa mengisinya lagi kapan pun lewat Setting → Data Uji Coba.","Hapus Contoh",function(){
+    confirmDialog("Hapus contoh?","","Hapus",function(){
       var plan=S.plan,store=S.profile.store,keepP=S.profile;
       S=freshState(false);S.plan=plan;S.profile.store=store;
       S.profile.headerLogo=keepP.headerLogo||"";S.profile.receiptLogo=keepP.receiptLogo||"";
       S.profile.sameLogo=!!keepP.sameLogo;S.profile.logo=S.profile.headerLogo;
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.cartNote="";ui.cartTaxRate=null;
       ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cashierName="";
-      renderAll();toast("Data contoh dihapus. Selamat mulai!");
+      renderAll();toast("Contoh dihapus.");
     });
   }
   else if(a==="load-sample"){
-    confirmDialog("Isi data uji coba?","Profil toko, produk, pelanggan, dan transaksi contoh akan diisi lagi dan menggantikan data saat ini. Kalau ada data penting, unduh backup dulu ya.","Isi Data Uji Coba",function(){
+    confirmDialog("Isi contoh?","Data saat ini diganti.","Isi",function(){
       var plan=S.plan,keepP2=S.profile;
       S=freshState(true);S.plan=plan;
       S.profile.headerLogo=keepP2.headerLogo||"";S.profile.receiptLogo=keepP2.receiptLogo||"";
       S.profile.sameLogo=!!keepP2.sameLogo;S.profile.logo=S.profile.headerLogo;
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.cartNote="";ui.cartTaxRate=null;
       ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cashierName=S.profile.cashier;
-      switchView("home");toast("Data uji coba terisi. Silakan dicoba lagi!");
+      switchView("home");toast("Contoh terisi.");
     });
   }
   else if(a==="master-tab"){ui.masterTab=el.getAttribute("data-tab");renderMaster();}
@@ -4165,30 +3954,30 @@ document.addEventListener("click",function(e){
   else if(a==="kasir-tab"){ui.kasirTab=el.getAttribute("data-tab");renderKasir();}
   else if(a==="kasir-cat"){ui.kasirCat=el.getAttribute("data-cat");renderKasir();}
   else if(a==="product-new"){
-    if(S.plan==="free"&&S.products.length>=FREE_PRODUCT_LIMIT){toast("Batas Free "+FREE_PRODUCT_LIMIT+" produk tercapai.");upgradeSheet();return;}
-    if(!S.categories.length){toast("Tambah kategori dulu ya.");ui.masterTab="kategori";renderMaster();return;}
+    if(S.plan==="free"&&S.products.length>=FREE_PRODUCT_LIMIT){toast("Free maks. "+FREE_PRODUCT_LIMIT+" produk.");upgradeSheet();return;}
+    if(!S.categories.length){toast("Tambah kategori dulu.");ui.masterTab="kategori";renderMaster();return;}
     productForm(null);
   }
   else if(a==="product-edit")productForm(prod(id));
   else if(a==="product-del"){
     var p=prod(id);
-    confirmDialog("Hapus produk?","“"+(p?p.name:"")+"” akan dihapus dari master data.","Hapus",function(){
+    confirmDialog("Hapus produk?","“"+(p?p.name:"")+"”","Hapus",function(){
       S.products=S.products.filter(function(x){return x.id!==id;});
       ui.cart=ui.cart.filter(function(c){return c.id!==id;});
       renderAll();toast("Produk dihapus.");
     });
   }
   else if(a==="category-new"){
-    openSheet("<h2>Tambah Kategori</h2><p class=\"sub\">Contoh: Makanan, Minuman, Sembako, Jasa.</p>"+
+    openSheet("<h2>Tambah Kategori</h2>"+
     '<form id="categoryForm"><label class="f">Nama kategori<input class="input" name="name" required></label>'+
     '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Batal</button>'+
-    '<button type="button" class="btn primary" data-action="form-submit" data-form="categoryForm">Simpan Kategori</button></div></form>');
+    '<button type="button" class="btn primary" data-action="form-submit" data-form="categoryForm">Simpan</button></div></form>');
   }
   else if(a==="category-del"){
     var cat=el.getAttribute("data-cat");
     var used=S.products.some(function(p){return p.category===cat;});
-    if(used){toast("Kategori masih dipakai produk, tidak bisa dihapus.");return;}
-    confirmDialog("Hapus kategori?","Kategori “"+cat+"” akan dihapus.","Hapus",function(){
+    if(used){toast("Kategori masih dipakai.");return;}
+    confirmDialog("Hapus kategori?","“"+cat+"”","Hapus",function(){
       S.categories=S.categories.filter(function(c){return c!==cat;});renderAll();toast("Kategori dihapus.");
     });
   }
@@ -4212,19 +4001,17 @@ document.addEventListener("click",function(e){
     S.customers.unshift(nc);S.sample=false;
     ui.customerId=nc.id;ui.customerName=nc.name;ui.customerPhone=nc.phone;ui.customerQ="";
     markDirtySave();
-    renderKasir();setCartOpen(true);toast("Pelanggan baru tersimpan: "+nc.name);
+    renderKasir();setCartOpen(true);toast("Pelanggan tersimpan.");
   }
   else if(a==="ad-dismiss"){ui.adDismissed=true;renderHome();
-    toast("Banner sponsor ditutup untuk sesi ini. Paket Pro menghilangkan banner selamanya.");}
+    toast("Banner ditutup.");}
   else if(a==="ad-info")adInfoSheet();
   else if(a==="ad-preview"){
-    openSheet("<h2>Pratinjau Banner Sponsor</h2>"+
-    '<p class="sub">Beginilah banner sponsornya tampil di bawah Beranda paket Free — promo produkmu sendiri, '+
-    'bukan iklan Google. Judul dan tombolnya membuka link tools edit foto di tab baru.</p>'+sponsorSlotHtml(true)+
+    openSheet("<h2>Banner</h2>"+sponsorSlotHtml(true)+
     '<div class="actions"><button type="button" class="btn primary" data-action="close-sheet">Tutup</button></div>');
   }
   else if(a==="goto-ad-slot"){
-    if(S.plan==="pro"){toast("Paket Pro aktif: banner sponsor disembunyikan. Lihat pratinjaunya lewat tombol banner sponsor.");return;}
+    if(S.plan==="pro"){toast("Pro: tanpa banner.");return;}
     ui.adDismissed=false;switchView("home");
     setTimeout(function(){var g=$("sponsorSlot");if(g)g.scrollIntoView({behavior:"smooth",block:"center"});},60);
   }
@@ -4234,7 +4021,7 @@ document.addEventListener("click",function(e){
   }
   else if(a==="customer-edit")customerForm(S.customers.find(function(c){return c.id===id;}));
   else if(a==="customer-del"){
-    confirmDialog("Hapus pelanggan?","Data pelanggan ini akan dihapus.","Hapus",function(){
+    confirmDialog("Hapus pelanggan?","","Hapus",function(){
       S.customers=S.customers.filter(function(c){return c.id!==id;});renderAll();toast("Pelanggan dihapus.");
     });
   }
@@ -4242,7 +4029,7 @@ document.addEventListener("click",function(e){
     var pp=prod(id);if(!pp)return;
     var item=ui.cart.find(function(c){return c.id===id;});
     var cur=item?item.qty:0;
-    if(cur+1>pp.stock){toast("Stok "+pp.name+" hanya "+pp.stock);return;}
+    if(cur+1>pp.stock){toast("Stok kurang.");return;}
     if(item)item.qty++;else ui.cart.push({id:id,qty:1});
     scheduleSave();renderKasir();renderNav();
   }
@@ -4277,7 +4064,7 @@ document.addEventListener("click",function(e){
   else if(a==="held-delete")deleteHeld(id);
   else if(a==="scan-open")openScanSheet();
   else if(a==="scan-start"){
-    if(scanState.active){stopScanner();setScanStatus("Kamera dimatikan. Ketuk Mulai Kamera untuk memindai lagi, atau ketik kode manual.");}
+    if(scanState.active){stopScanner();setScanStatus("Kamera mati.");}
     else{scanState.lastCode="";startScanner();}
   }
   else if(a==="scan-again"){
@@ -4292,15 +4079,15 @@ document.addEventListener("click",function(e){
   else if(a==="scan-add-product"){
     var bc=el.getAttribute("data-code")||"";
     if(S.plan==="free"&&S.products.length>=FREE_PRODUCT_LIMIT){
-      closeSheet();toast("Batas Free "+FREE_PRODUCT_LIMIT+" produk tercapai.");upgradeSheet();return;}
-    if(!S.categories.length){closeSheet();toast("Tambah kategori dulu ya.");ui.masterTab="kategori";switchView("master");return;}
+      closeSheet();toast("Free maks. "+FREE_PRODUCT_LIMIT+" produk.");upgradeSheet();return;}
+    if(!S.categories.length){closeSheet();toast("Tambah kategori dulu.");ui.masterTab="kategori";switchView("master");return;}
     closeSheet();productForm(null,bc);
   }
   else if(a==="scan-search-manual"){
     var sq=el.getAttribute("data-code")||"";
     closeSheet();ui.kasirTab="kasir";ui.kasirQ=sq;ui.kasirCat="Semua";
     renderKasir();
-    toast("Mencari “"+sq+"” di daftar produk kasir.");
+    toast("Mencari “"+sq+"”");
   }
   else if(a==="checkout")checkout();
   else if(a==="tx-detail"){
@@ -4309,15 +4096,15 @@ document.addEventListener("click",function(e){
   else if(a==="tx-cancel"){
     var txc=S.transactions.find(function(t){return t.id===id;});
     if(txc&&returnsForTx(txc.id).length){
-      toast("Transaksi ini sudah ada returnya — retur sisa itemnya saja, jangan dibatalkan penuh.");
+      toast("Sudah ada retur.");
       return;
     }
-    confirmDialog("Batalkan transaksi?","Stok barang akan dikembalikan dan transaksi dihapus dari riwayat.","Ya, Batalkan",function(){
+    confirmDialog("Batalkan?","Stok kembali, transaksi dihapus.","Batalkan",function(){
       var tx2=S.transactions.find(function(t){return t.id===id;});
       if(tx2)tx2.items.forEach(function(i){var p2=prod(i.id);if(p2)p2.stock+=i.qty;});
       S.transactions=S.transactions.filter(function(t){return t.id!==id;});
       markDirtySave();
-      renderAll();toast("Transaksi dibatalkan, stok dikembalikan.");
+      renderAll();toast("Dibatalkan.");
     });
   }
   else if(a==="return-open"){
@@ -4352,8 +4139,8 @@ document.addEventListener("click",function(e){
   else if(a==="copy-return"){
     var rc=(S.returns||[]).find(function(r){return r.id===id;});
     if(rc&&navigator.clipboard)navigator.clipboard.writeText(waReturnText(rc))
-      .then(function(){toast("Struk retur WhatsApp tersalin, tinggal tempel di chat.");})
-      .catch(function(){toast("Gagal menyalin struk retur.");});
+      .then(function(){toast("Tersalin.");})
+      .catch(function(){toast("Gagal menyalin.");});
   }
   else if(a==="print-return"){
     var rp2=(S.returns||[]).find(function(r){return r.id===id;});
@@ -4362,7 +4149,7 @@ document.addEventListener("click",function(e){
   else if(a==="copy-receipt"){
     var tx3=S.transactions.find(function(t){return t.id===id;});
     if(tx3&&navigator.clipboard)navigator.clipboard.writeText(waReceiptText(tx3))
-      .then(function(){toast("Struk WhatsApp tersalin, tinggal tempel di chat.");})
+      .then(function(){toast("Tersalin.");})
       .catch(function(){toast("Gagal menyalin struk.");});
   }
   else if(a==="print-bt"){
@@ -4393,10 +4180,10 @@ document.addEventListener("click",function(e){
   else if(a==="opname-save")saveOpname();
   else if(a==="upgrade")upgradeSheet();
   else if(a==="plan-pro-demo"){S.plan="pro";closeSheet();renderAll();
-    toast("Paket Pro aktif (demo). Filter Tahunan & Rentang Tanggal bebas sudah terbuka di Laporan!");}
+    toast("Pro aktif.");}
   else if(a==="plan-free"){
-    confirmDialog("Kembali ke Free?","Analisis Tahunan, rentang bebas, laba, dan ekspor CSV akan terkunci lagi. Filter Harian, Bulanan, dan Rentang Tanggal maks. 31 hari tetap bisa dipakai dan data kamu tetap aman.","Kembali ke Free",function(){
-      S.plan="free";renderAll();toast("Kembali ke paket Free.");
+    confirmDialog("Ke Free?","Fitur Pro terkunci lagi. Data tetap aman.","Ke Free",function(){
+      S.plan="free";renderAll();toast("Paket Free.");
     });
   }
   else if(a==="backup-export")exportBackup();
@@ -4404,10 +4191,10 @@ document.addEventListener("click",function(e){
   else if(a==="export-csv-products")exportCsvProducts();
   else if(a==="export-csv-tx")exportCsvTx();
   else if(a==="reset-all"){
-    confirmDialog("Reset semua data?","Produk, pelanggan, transaksi, dan profil akan dihapus permanen dari halaman ini.","Ya, Reset",function(){
+    confirmDialog("Reset semua?","Semua data dihapus.","Reset",function(){
       S=freshState(false);ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.customerId="";
       ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cartNote="";ui.cartTaxRate=null;
-      renderAll();toast("Semua data direset. Mulai dari kosong.");
+      renderAll();toast("Direset.");
     });
   }
 });
@@ -4506,13 +4293,13 @@ function handleFormSubmit(f){
         return x.id!==pid&&(((x.barcode||"").trim().toLowerCase()===data.barcode.toLowerCase())||
           ((x.code||"").trim().toLowerCase()===data.barcode.toLowerCase()));});
       if(dup){
-        toast("Barcode “"+data.barcode+"” sudah dipakai produk “"+dup.name+"”. Barcode harus unik.");
+        toast("Barcode sudah dipakai: "+dup.name);
         var bInp=$("productBarcodeInp");if(bInp){bInp.focus();bInp.select();}
         return;
       }
     }
-    if(pid){Object.assign(prod(pid),data);toast("Produk diperbarui.");}
-    else{data.id=uid("prd");S.products.unshift(data);S.sample=false;toast("Produk ditambahkan.");}
+    if(pid){Object.assign(prod(pid),data);toast("Produk tersimpan.");}
+    else{data.id=uid("prd");S.products.unshift(data);S.sample=false;toast("Produk tersimpan.");}
     closeSheet();renderAll();
   }
   else if(f.getAttribute("id")==="customerForm"){
@@ -4520,14 +4307,14 @@ function handleFormSubmit(f){
       note:String(fd.get("note")||"").trim()};
     if(!cdata.name)return;
     var cid=String(fd.get("id")||"");
-    if(cid){Object.assign(S.customers.find(function(c){return c.id===cid;}),cdata);toast("Pelanggan diperbarui.");}
-    else{cdata.id=uid("cst");S.customers.unshift(cdata);toast("Pelanggan ditambahkan.");}
+    if(cid){Object.assign(S.customers.find(function(c){return c.id===cid;}),cdata);toast("Pelanggan tersimpan.");}
+    else{cdata.id=uid("cst");S.customers.unshift(cdata);toast("Pelanggan tersimpan.");}
     closeSheet();renderAll();
   }
   else if(f.getAttribute("id")==="categoryForm"){
     var name=String(fd.get("name")||"").trim();if(!name)return;
     if(S.categories.indexOf(name)>=0){toast("Kategori sudah ada.");return;}
-    S.categories.push(name);closeSheet();renderAll();toast("Kategori ditambahkan.");
+    S.categories.push(name);closeSheet();renderAll();toast("Kategori tersimpan.");
   }
   else if(f.getAttribute("id")==="profileForm"){
     S.profile={store:String(fd.get("store")||"").trim()||"Toko Saya",
@@ -4539,7 +4326,7 @@ function handleFormSubmit(f){
       sameLogo:!!S.profile.sameLogo};
     if(S.profile.store!=="Warung Sejahtera")S.sample=false;
     ui.cashierName=S.profile.cashier;
-    renderAll();toast("Profil toko tersimpan. Detail ini akan tampil di struk WA & cetak.");
+    renderAll();toast("Profil tersimpan.");
   }
 }
 document.addEventListener("submit",function(e){
@@ -4563,7 +4350,7 @@ document.addEventListener("keydown",function(e){
     if(hits.length){ui.customerId=hits[0].id;ui.customerName=hits[0].name;
       ui.customerPhone=hits[0].phone||"";ui.customerQ="";renderKasir();setCartOpen(true);
       toast("Pelanggan: "+hits[0].name);}
-    else toast("Pelanggan tidak ketemu — isi manual atau simpan sebagai baru.");
+    else toast("Tidak ketemu.");
     return;
   }
   if(e.key==="Enter"&&e.target&&e.target.form&&
@@ -4578,7 +4365,7 @@ window.addEventListener("beforeinstallprompt",function(e){
 });
 window.addEventListener("appinstalled",function(){
   deferredInstallPrompt=null;
-  toast("POS UMKM terpasang di HP ini. Buka dari ikon di layar utama ya.");
+  toast("Terpasang.");
   updateInstallStatus(true);
   if(ui.view==="home")renderHome();
 });
