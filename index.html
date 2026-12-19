@@ -788,7 +788,7 @@ var S=freshState(true);
 var ui={view:"home",masterTab:"produk",kasirTab:"kasir",masterQ:"",masterCat:"Semua",
   kasirQ:"",kasirCat:"Semua",riwayatQ:"",returQ:"",opnameQ:"",cart:[],payMethod:"Tunai",
   customerId:"",customerName:"",customerPhone:"",customerQ:"",masterCustomerQ:"",adDismissed:false,
-  backupNagDismissed:false,returnDraft:null,cartNote:"",cartTaxRate:null,
+  returnDraft:null,cartNote:"",cartTaxRate:null,
   cashierName:"",discount:0,cash:"",opnameDraft:{},printerName:"",
   reportMode:"bulanan",reportPreset:"bulan-tertentu",reportFrom:"",reportTo:"",
   reportMonth:"",reportYear:0,installDismissed:false,logoUpload:{header:null,receipt:null},
@@ -1749,23 +1749,17 @@ function renderHome(){
       .reduce(function(a,r){return a+(r.refund||0);},0);
     days.push({label:new Intl.DateTimeFormat("id-ID",{weekday:"short"}).format(d),sum:sum,today:i===0});
     if(sum>max)max=sum;}
-  var backupDue=!S.sample&&!ui.backupNagDismissed&&S.transactions.length>=5&&
-    (!S.lastBackupAt||Date.now()-S.lastBackupAt>7*24*3600*1000);
   var dateStr=new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
   var recent=S.transactions.slice(0,5);
   $("view-home").innerHTML=
   '<div class="pagehead"><div><h1>Halo, '+esc(S.profile.store||"Toko Saya")+'</h1>'+
-  '<p class="sub">'+esc(dateStr)+'</p></div>'+
-  '<button type="button" class="btn primary" data-action="nav" data-view="kasir">'+icon("cart")+'Transaksi</button></div>'+
+  '<p class="sub">'+esc(dateStr)+'</p></div></div>'+
   (S.sample?'<div class="banner">'+icon("alert")+'<div class="grow"><b>Data contoh.</b></div>'+
     '<button type="button" class="btn sm" data-action="clear-sample">Hapus</button></div>'
    :(!S.products.length&&!S.transactions.length
     ?'<div class="banner">'+icon("alert")+'<div class="grow"><b>Data kosong.</b></div>'+
      '<button type="button" class="btn sm" data-action="load-sample">Isi Contoh</button></div>'
     :""))+
-  (backupDue?'<div class="banner">'+icon("shield")+'<div class="grow"><b>Belum backup.</b></div>'+
-    '<button type="button" class="btn sm" data-action="backup-export">Backup</button>'+
-    '<button type="button" class="btn sm" data-action="backup-nag-dismiss">Nanti</button></div>':"")+
   '<div class="grid kpis mb">'+
     kpi("wallet","Omzet hari ini",rp(omzet),tx.length+" transaksi"+(refundToday?" · retur −"+rp(refundToday):""),false)+
     kpi("receipt","Transaksi",num(tx.length),"Rata-rata "+(tx.length?rp(omzet/tx.length):"Rp0"),false)+
@@ -3967,7 +3961,6 @@ document.addEventListener("click",function(e){
         .then(function(){toast("Tersalin.");})
         .catch(function(){toast("Gagal menyalin.");});
   }
-  else if(a==="backup-nag-dismiss"){ui.backupNagDismissed=true;renderHome();}
   else if(a==="storage-persist")requestPersistentStorage();
   else if(a==="goto-profil"){closeSheet();switchView("profil");}
   else if(a==="close-sheet")closeSheet();
