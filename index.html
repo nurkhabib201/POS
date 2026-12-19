@@ -223,6 +223,49 @@ body.cart-open .cartfab{display:none!important}
   background:#fff;border:1px solid var(--line)}
 .logo-row .grow{flex:1;min-width:180px}
 .logo-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+/* kartu Foto & Logo Usaha — paling atas Setting, selalu terlihat */
+.photo-card{border:2px solid var(--brand);box-shadow:var(--shadow)}
+.photo-card .sec-title h2{display:flex;align-items:center;gap:9px}
+.photo-card .sec-title h2 svg{color:var(--brand)}
+.photo-panel{border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:14px;background:var(--surface)}
+.photo-panel h3{font-size:16px;display:flex;align-items:center;gap:8px}
+.photo-panel h3 svg{color:var(--brand);width:19px;height:19px}
+.photo-panel .desc{color:var(--muted);font-size:13.5px;margin:5px 0 12px}
+.header-preview{display:flex;align-items:center;gap:11px;background:var(--bg);
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.header-preview .mark{width:48px;height:48px;border-radius:14px;overflow:hidden;flex:none;background:var(--brand)}
+.header-preview .mark img{width:100%;height:100%;object-fit:cover;display:block}
+.header-preview b{display:block;line-height:1.2;overflow-wrap:anywhere}
+.header-preview span{font-size:12.5px;color:var(--muted)}
+.header-preview .spacer{flex:1}
+.receipt-mini{background:#fff;color:#14201c;border:1px solid var(--line);border-radius:14px;
+  padding:16px 14px 13px;margin-bottom:12px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.receipt-mini img{display:block;width:78px;height:78px;object-fit:contain;margin:0 auto 8px;border-radius:16px}
+.receipt-mini b{display:block;font-size:15px;overflow-wrap:anywhere}
+.receipt-mini .rline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;color:#44554d;margin-top:3px}
+.receipt-mini .rtotal{border-top:1px dashed #c9d6cf;margin-top:9px;padding-top:8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700}
+.photo-status{font-size:13.5px;font-weight:700;margin:0 0 12px;overflow-wrap:anywhere}
+.photo-status.default{color:var(--muted);font-weight:600}
+.photo-status.ok{color:var(--green)}
+.photo-status.err{color:var(--red)}
+.photo-status.busy{color:var(--amber)}
+.logo-actions.big{margin-top:0}
+.logo-actions.big .btn{min-height:50px;font-size:15px}
+.upload-wrap{position:relative;display:inline-flex;flex:1 1 190px}
+.upload-wrap .btn{flex:1;width:100%}
+.logo-file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.logo-file-input:focus-visible + label{outline:3px solid var(--amber);outline-offset:2px}
+label.btn{cursor:pointer}
+.logo-same{display:flex;gap:12px;align-items:flex-start;background:var(--brand-soft);
+  border:1px solid var(--brand);border-radius:14px;padding:14px;margin-top:14px;cursor:pointer}
+.logo-same input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--brand)}
+.logo-same b{display:block;font-size:15px}
+.logo-same span{font-size:13px;color:var(--muted)}
+.version-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--line)}
+.version-row .vlabel{flex:1;min-width:170px;font-size:13px;font-weight:800;color:var(--muted)}
 .receipt-paper{background:#fff;color:#14201c;border:1px solid var(--line);border-radius:14px;
   padding:18px 14px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .receipt-paper .receipt-logo{display:block;width:76px;height:76px;object-fit:contain;
@@ -576,7 +619,6 @@ input,select,textarea{font-size:16px}
 <div class="overlay" id="overlay"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
-<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
 <script>
 "use strict";
 /* ================= ikon (SVG garis) ================= */
@@ -701,9 +743,9 @@ function freshState(withSample){
   var profile=withSample
     ?{store:"Warung Sejahtera",owner:"Nur",cashier:"Nur",address:"Jl. Contoh No. 10, Jakarta",
       phone:"0812-0000-0000",email:"warung.contoh@email.com",
-      footer:"Terima kasih sudah belanja!",tax:0,paper:"58",logo:""}
+      footer:"Terima kasih sudah belanja!",tax:0,paper:"58",logo:"",headerLogo:"",receiptLogo:"",sameLogo:false}
     :{store:"Warung Sejahtera",owner:"",cashier:"",address:"",phone:"",email:"",
-      footer:"Terima kasih sudah belanja!",tax:0,paper:"58",logo:""};
+      footer:"Terima kasih sudah belanja!",tax:0,paper:"58",logo:"",headerLogo:"",receiptLogo:"",sameLogo:false};
   var products=withSample?sampleProducts():[];
   var customers=withSample?sampleCustomers():[];
   var yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);yesterday.setHours(20,30,0,0);
@@ -724,12 +766,15 @@ var ui={view:"home",masterTab:"produk",kasirTab:"kasir",masterQ:"",masterCat:"Se
   backupNagDismissed:false,returnDraft:null,cartNote:"",cartTaxRate:null,
   cashierName:"",discount:0,cash:"",opnameDraft:{},printerName:"",
   reportMode:"bulanan",reportPreset:"bulan-tertentu",reportFrom:"",reportTo:"",
-  reportMonth:"",reportYear:0,installDismissed:false};
+  reportMonth:"",reportYear:0,installDismissed:false,logoUpload:{header:null,receipt:null}};
 var printerChar=null;
-/* Logo bawaan: kotak hijau tua membulat dengan huruf W putih tebal,
-   dipakai selama pengguna belum mengunggah logo usahanya sendiri di
-   Setting. Logo unggahan disimpan sebagai data URL kecil di
-   S.profile.logo, jadi ikut tersimpan permanen di HP dan ikut backup. */
+/* Logo bawaan: kotak hijau tua membulat dengan huruf W putih tebal.
+   Ada DUA foto terpisah di Setting paling atas: headerLogo (header
+   aplikasi) dan receiptLogo (struk). Keduanya kosong = logo W ini.
+   profile.logo dipertahankan sebagai cermin headerLogo supaya backup
+   versi lama tetap membawa logo; backup lama yang hanya punya
+   profile.logo dimigrasikan ke header + struk sekaligus. Semua ikut
+   tersimpan permanen di HP dan ikut file backup. */
 var DEFAULT_LOGO="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(
  "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'>"+
  "<rect width='512' height='512' rx='112' fill='#0a5f4c'/>"+
@@ -739,9 +784,13 @@ function validLogoDataUrl(v){
   return typeof v==="string"&&v.length>0&&v.length<=900000&&
     /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 }
-function logoSrc(){
-  return (S&&S.profile&&validLogoDataUrl(S.profile.logo))?S.profile.logo:DEFAULT_LOGO;
+function headerLogoSrc(){
+  return (S&&S.profile&&validLogoDataUrl(S.profile.headerLogo))?S.profile.headerLogo:DEFAULT_LOGO;
 }
+function receiptLogoSrc(){
+  return (S&&S.profile&&validLogoDataUrl(S.profile.receiptLogo))?S.profile.receiptLogo:DEFAULT_LOGO;
+}
+function logoSrc(){return headerLogoSrc();}
 var deferredInstallPrompt=null;
 
 /* ================= penyimpanan permanen di HP =================
@@ -775,9 +824,24 @@ function normalizeState(st){
     out.profile[k]=strField(out.profile[k]);});
   out.profile.tax=Math.min(100,Math.max(0,numField(out.profile.tax)));
   out.profile.paper=out.profile.paper==="80"?"80":"58";
-  /* Backup lama belum punya logo: kosong = logo bawaan W. Data logo yang
-     tidak valid / kegedean dibuang supaya tidak membebani penyimpanan. */
-  out.profile.logo=validLogoDataUrl(out.profile.logo)?out.profile.logo:"";
+  /* Foto header & struk. Backup lama hanya punya profile.logo: foto itu
+     dipakai untuk header DAN struk (sameLogo=true) persis seperti dulu.
+     Backup baru selalu menulis headerLogo/receiptLogo (boleh kosong =
+     logo W), jadi kekosongan yang disengaja tidak hidup lagi dari
+     cermin profile.logo. Data tidak valid/kegedean dibuang. */
+  var rawProfile=(st&&st.profile)||{};
+  var legacyLogo=validLogoDataUrl(rawProfile.logo)?rawProfile.logo:"";
+  out.profile.headerLogo=("headerLogo" in rawProfile)
+    ?(validLogoDataUrl(rawProfile.headerLogo)?rawProfile.headerLogo:""):legacyLogo;
+  out.profile.receiptLogo=("receiptLogo" in rawProfile)
+    ?(validLogoDataUrl(rawProfile.receiptLogo)?rawProfile.receiptLogo:""):legacyLogo;
+  out.profile.sameLogo=(typeof rawProfile.sameLogo==="boolean")
+    ?rawProfile.sameLogo:!!legacyLogo;
+  if(out.profile.sameLogo){
+    var shared=out.profile.headerLogo||out.profile.receiptLogo;
+    out.profile.headerLogo=shared;out.profile.receiptLogo=shared;
+  }
+  out.profile.logo=out.profile.headerLogo;
   ["categories","products","customers","transactions","returns","opnames","heldCarts"].forEach(function(k){
     if(!Array.isArray(out[k]))out[k]=base[k];});
   out.categories=out.categories.map(strField).filter(Boolean);
@@ -1640,12 +1704,12 @@ function renderNav(){
       (n.view==="kasir"&&cartCount()?'<span class="navbadge">'+cartCount()+"</span>":"")+
       "<span>"+esc(n.short)+"</span></button>";
   }).join("");
-  var logoImg='<img src="'+esc(logoSrc())+'" alt="">';
+  var logoImg='<img src="'+esc(headerLogoSrc())+'" alt="">';
   $("brandMark").innerHTML=logoImg;$("topMark").innerHTML=logoImg;
   var fav=document.querySelector('link[rel="icon"]');
-  if(fav&&fav.getAttribute("href")!==logoSrc())fav.href=logoSrc();
+  if(fav&&fav.getAttribute("href")!==headerLogoSrc())fav.href=headerLogoSrc();
   var appleIcon=document.querySelector('link[rel="apple-touch-icon"]');
-  if(appleIcon&&appleIcon.getAttribute("href")!==logoSrc())appleIcon.href=logoSrc();
+  if(appleIcon&&appleIcon.getAttribute("href")!==headerLogoSrc())appleIcon.href=headerLogoSrc();
   $("brandName").textContent=S.profile.store||"POS UMKM";
   $("topName").textContent=S.profile.store||"POS UMKM";
   $("brandSub").textContent=S.plan==="pro"?"Paket Pro aktif":"Paket Free";
@@ -3105,11 +3169,11 @@ function showReceipt(tx,isNew){
     (missing.length?'<div class="banner">'+icon("alert")+'<div class="grow"><b>Detail usaha belum lengkap:</b> '+
       esc(missing.join(", "))+' belum diisi, jadi belum tampil di struk WA/cetak.</div>'+
       '<button type="button" class="btn sm" data-action="goto-profil">Lengkapi di Setting</button></div>':"")+
-    '<p class="wa-label">Pratinjau struk — logo di atas nama usaha</p>'+
+    '<p class="wa-label">Pratinjau struk — foto struk di atas nama usaha</p>'+
     receiptPaperHtml(receiptText(tx),tx.store||S.profile.store)+
-    '<p class="muted small mt">Logo tampil di pratinjau ini, struk cetak Bluetooth, dan struk bergambar. '+
-    'Pesan teks WhatsApp tidak bisa menyematkan gambar, jadi logo tidak ikut di teks WA — '+
-    'pakai <b>Bagikan Struk Bergambar</b> untuk mengirim logo ke pelanggan.</p>'+
+    '<p class="muted small mt">Foto struk tampil di pratinjau ini, struk cetak Bluetooth, dan struk bergambar. '+
+    'Pesan teks WhatsApp tidak bisa menyematkan gambar, jadi foto tidak ikut di teks WA — '+
+    'pakai <b>Bagikan Struk Bergambar</b> untuk mengirim foto struk ke pelanggan.</p>'+
     '<div class="actions" style="flex-wrap:wrap">'+
     '<a class="btn primary" target="_blank" rel="noopener" href="'+waLink(tx)+'">Kirim WhatsApp'+
       (tx.customerPhone?" ke "+esc(tx.customerPhone):"")+"</a>"+
@@ -3252,11 +3316,11 @@ function showReturnReceipt(r,isNew){
       return '<div class="kv"><span>'+esc(i.name)+" × "+i.qty+"</span><b>"+
       (i.condition==="rusak"?"Rusak, tidak masuk stok":i.restocked?"Kembali ke stok":"Produk sudah dihapus, stok tidak berubah")+
       "</b></div>";}).join("")+"</div>"+
-    '<p class="wa-label">Pratinjau struk retur — logo di atas nama usaha</p>'+
+    '<p class="wa-label">Pratinjau struk retur — foto struk di atas nama usaha</p>'+
     receiptPaperHtml(receiptReturnText(r),r.store||S.profile.store)+
-    '<p class="muted small mt">Logo tampil di pratinjau ini, struk retur cetak Bluetooth, dan struk bergambar. '+
-    'Pesan teks WhatsApp tidak bisa menyematkan gambar, jadi logo tidak ikut di teks WA — '+
-    'pakai <b>Bagikan Struk Bergambar</b> untuk mengirim logo ke pelanggan.</p>'+
+    '<p class="muted small mt">Foto struk tampil di pratinjau ini, struk retur cetak Bluetooth, dan struk bergambar. '+
+    'Pesan teks WhatsApp tidak bisa menyematkan gambar, jadi foto tidak ikut di teks WA — '+
+    'pakai <b>Bagikan Struk Bergambar</b> untuk mengirim foto struk ke pelanggan.</p>'+
     '<div class="actions" style="flex-wrap:wrap">'+
     '<a class="btn primary" target="_blank" rel="noopener" href="'+waLinkText(r.customerPhone,text)+'">Kirim WhatsApp'+
       (r.customerPhone?" ke "+esc(r.customerPhone):"")+"</a>"+
@@ -3342,12 +3406,13 @@ function renderProfil(){
   var p=S.profile;
   $("view-profil").innerHTML=
   '<div class="pagehead"><div><h1>Setting</h1>'+
-  '<p class="sub">Profil toko, paket Free/Pro, penyimpanan di HP, printer, dan backup data.</p></div>'+
+  '<p class="sub">Foto &amp; logo usaha, profil toko, paket Free/Pro, penyimpanan di HP, printer, dan backup data.</p></div>'+
   (S.plan==="pro"?'<span class="badge pro">'+icon("crown")+"PAKET PRO</span>":'<span class="badge grey">PAKET FREE</span>')+"</div>"+
 
+  photoLogoCardHtml(p)+
+
   '<div class="card mb"><div class="sec-title"><h2>'+icon("store")+' Profil Toko</h2></div>'+
-  '<p class="muted small mb">Nama toko, alamat, no. WA, nama kasir, dan footer tampil di struk cetak <b>dan</b> teks WhatsApp. Logo tampil di pratinjau struk, cetak Bluetooth, dan struk bergambar — logo tidak ikut dalam pesan teks WhatsApp. Isi lengkap supaya struk ke pelanggan terlihat resmi.</p>'+
-  logoSettingsHtml(p)+
+  '<p class="muted small mb">Nama toko, alamat, no. WA, nama kasir, dan footer tampil di struk cetak <b>dan</b> teks WhatsApp. Foto/logo diatur di kartu <b>Foto &amp; Logo Usaha</b> paling atas halaman ini. Isi lengkap supaya struk ke pelanggan terlihat resmi.</p>'+
   '<form id="profileForm"><div class="formgrid">'+
   '<label class="f">Nama toko<input class="input" name="store" aria-label="Nama toko" required value="'+esc(p.store)+'"></label>'+
   '<label class="f">Nama pemilik<input class="input" name="owner" aria-label="Nama pemilik" value="'+esc(p.owner)+'" placeholder="Nama kamu"></label>'+
@@ -3370,7 +3435,7 @@ function renderProfil(){
 
   '<div class="card mb"><div class="sec-title"><h2>'+icon("save")+' Penyimpanan di HP</h2>'+
   (storageInfo.error?'<span class="badge red">Perlu perhatian</span>':'<span class="badge">Tersimpan otomatis</span>')+"</div>"+
-  '<p class="muted small mb">Produk, pelanggan, transaksi, retur, keranjang tertahan, stok, profil, dan logo usaha <b>tersimpan otomatis di HP ini</b> '+
+  '<p class="muted small mb">Produk, pelanggan, transaksi, retur, keranjang tertahan, stok, profil, foto header, dan foto struk <b>tersimpan otomatis di HP ini</b> '+
   'setiap ada perubahan — tetap ada walau halaman ditutup atau HP dimatikan, dan bisa dipakai tanpa internet setelah halaman termuat. '+
   'Data terikat pada browser dan alamat halaman ini, jadi kalau data browser dibersihkan, ganti HP, atau ganti alamat, '+
   'data tidak ikut pindah. File backup di bawah tetap jadi penyelamatnya.</p>'+
@@ -3387,7 +3452,7 @@ function renderProfil(){
   '<button type="button" class="btn" data-action="backup-export">'+icon("download")+"Unduh Backup Sekarang</button></div></div>"+
 
   '<div class="cols2"><div class="card"><div class="sec-title"><h2>'+icon("bluetooth")+' Printer Bluetooth</h2></div>'+
-  '<p class="muted small mb">Cetak struk ke printer thermal Bluetooth (58/80 mm) langsung dari kasir. Logo usaha ikut dicetak hitam-putih di bagian atas struk transaksi dan retur. '+
+  '<p class="muted small mb">Cetak struk ke printer thermal Bluetooth (58/80 mm) langsung dari kasir. Foto struk ikut dicetak hitam-putih di bagian atas struk transaksi dan retur. '+
   'Di HP Android, buka halaman ini dengan Chrome lalu hubungkan printer yang sudah di-pairing.</p>'+
   '<div class="kv"><span>Status</span><b>'+(printerChar?("Terhubung: "+esc(ui.printerName||"printer")):"Belum terhubung")+"</b></div>"+
   '<div class="kv"><span>Ukuran kertas</span><b>'+esc(p.paper)+' mm</b></div>'+
@@ -3396,7 +3461,7 @@ function renderProfil(){
   '<button type="button" class="btn" data-action="printer-test">'+icon("printer")+"Tes Cetak</button></div></div>"+
 
   '<div class="card"><div class="sec-title"><h2>'+icon("shield")+' Backup Data</h2></div>'+
-  '<p class="muted small mb">Unduh file backup berisi produk (termasuk barcode), pelanggan, transaksi, retur, keranjang tertahan, dan profil termasuk logo usaha. '+
+  '<p class="muted small mb">Unduh file backup berisi produk (termasuk barcode), pelanggan, transaksi, retur, keranjang tertahan, dan profil termasuk foto header &amp; foto struk. '+
   'Simpan file-nya di Google Drive / kirim ke WA sendiri, lalu impor lagi kapan pun untuk memulihkan data '+
   '(mis. setelah ganti HP).</p>'+
   '<div class="kv"><span>Produk</span><b>'+num(S.products.length)+"</b></div>"+
@@ -3427,7 +3492,7 @@ function renderProfil(){
   updateAdCalc();
 }
 function planCards(){
-  var freeFeats=["Kasir & transaksi tanpa batas","Tahan keranjang & scan barcode kamera","Maksimal "+FREE_PRODUCT_LIMIT+" produk","Pelanggan tanpa batas — cari nama / no. WA","Retur sebagian + refund & struk retur","Laporan dasar: filter Harian, Bulanan (pilih bulan + banding bulan sebelumnya), Rentang Tanggal maks. 31 hari","Omzet bersih setelah retur, metode bayar, grafik, 5 produk terlaris","Logo usaha di header, struk cetak & struk bergambar","Data tersimpan otomatis di HP","Stok opname & cetak struk Bluetooth","Backup & impor data","Banner sponsor kecil di Beranda saja (tidak di kasir/struk)"];
+  var freeFeats=["Kasir & transaksi tanpa batas","Tahan keranjang & scan barcode kamera","Maksimal "+FREE_PRODUCT_LIMIT+" produk","Pelanggan tanpa batas — cari nama / no. WA","Retur sebagian + refund & struk retur","Laporan dasar: filter Harian, Bulanan (pilih bulan + banding bulan sebelumnya), Rentang Tanggal maks. 31 hari","Omzet bersih setelah retur, metode bayar, grafik, 5 produk terlaris","Upload foto header & foto struk terpisah di Setting","Data tersimpan otomatis di HP","Stok opname & cetak struk Bluetooth","Backup & impor data","Banner sponsor kecil di Beranda saja (tidak di kasir/struk)"];
   var proFeats=["Semua fitur Free","Produk tanpa batas","Tanpa banner sponsor sama sekali","Analisis Tahunan: rincian 12 bulan, bulan terbaik/terendah, banding tahun sebelumnya","Rentang Tanggal bebas + perbandingan periode (naik/turun Rp & %)","Laba kotor & margin dari harga modal","Laporan per kategori, per kasir & pelanggan teratas","Ekspor CSV laporan/transaksi + rekap WhatsApp","Prioritas bantuan"];
   function card(name,price,per,feats,featured,btn){
     return '<div class="plan'+(featured?" featured":"")+'"><span class="badge '+(featured?"pro":"grey")+'">'+name+"</span>"+
@@ -3460,7 +3525,7 @@ function upgradeSheet(){
 /* ================= backup & ekspor ================= */
 function exportBackup(){
   S.lastBackupAt=Date.now();
-  var data={app:"pos-umkm",version:2,exportedAt:new Date().toISOString(),state:S};
+  var data={app:"pos-umkm",version:3,exportedAt:new Date().toISOString(),state:S};
   var d=new Date();
   download("backup-pos-umkm-"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+
     String(d.getDate()).padStart(2,"0")+".json",JSON.stringify(data,null,2),"application/json");
@@ -3480,7 +3545,7 @@ function importBackup(file){
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.returnDraft=null;
       ui.cartNote="";ui.cartTaxRate=null;ui.payMethod="Tunai";
       ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";
-      ui.cashierName=S.profile.cashier||"";
+      ui.cashierName=S.profile.cashier||"";ui.logoUpload={header:null,receipt:null};
       markDirtySave();
       renderAll();toast("Backup berhasil dipulihkan dan tersimpan di HP ini.");
     }catch(e){toast("File backup tidak valid.");}
@@ -3578,24 +3643,89 @@ function printBluetooth(text,withLogo){
 
 /* ================= logo usaha, struk bergambar, pasang aplikasi ================= */
 function receiptPaperHtml(text,store){
-  return '<div class="receipt-paper"><img class="receipt-logo" src="'+esc(logoSrc())+
+  return '<div class="receipt-paper"><img class="receipt-logo" src="'+esc(receiptLogoSrc())+
     '" alt="Logo '+esc(store||"usaha")+'"><pre>'+esc(text)+"</pre></div>";
 }
-function logoSettingsHtml(p){
-  return '<div class="logo-row" id="logoSettingsRow">'+
-  '<img class="logo-preview" src="'+esc(logoSrc())+'" alt="Logo usaha '+esc(p.store||"")+'">'+
-  '<div class="grow"><b>Logo Usaha</b>'+
-  '<p class="muted small">'+(p.logo?"Logo usahamu terpasang."
-    :"Masih memakai logo bawaan W hijau-putih.")+
-  ' Logo tampil di header aplikasi, bagian atas pratinjau struk transaksi & retur, '+
-  'cetak Bluetooth (hitam-putih), dan struk bergambar. Unggah PNG/JPG/WebP maks. 8 MB — '+
-  'otomatis dikecilkan maks. 512×512 di HP ini, tersimpan permanen, dan ikut file backup.</p>'+
-  '<div class="logo-actions">'+
-  '<button type="button" class="btn primary sm" data-action="logo-upload">'+icon("upload")+
-  (p.logo?"Ganti Logo":"Unggah Logo")+"</button>"+
-  (p.logo?'<button type="button" class="btn danger sm" data-action="logo-remove">'+
-    icon("trash")+"Hapus Logo</button>":"")+
-  "</div></div></div>";
+function logoUploadStatusHtml(target,custom){
+  var st=ui.logoUpload[target];
+  if(st)return '<p class="photo-status '+st.cls+'" role="status">'+esc(st.msg)+"</p>";
+  return '<p class="photo-status default" role="status">'+
+    (custom?"Foto usahamu terpasang dan tersimpan di HP ini."
+           :"Masih memakai logo bawaan W hijau-putih.")+"</p>";
+}
+function uploadControlHtml(target,custom){
+  /* Label terhubung ke input file accept=image/* — ketukan di HP
+     membuka galeri/kamera. Input tidak display:none supaya tetap
+     bisa difokus keyboard dan diketuk lewat labelnya. */
+  var isHeader=target==="header";
+  var inputId=isHeader?"headerLogoFile":"receiptLogoFile";
+  var label=isHeader?"Upload Foto Header":"Upload Foto Struk";
+  return '<span class="upload-wrap">'+
+    '<input class="logo-file-input" type="file" id="'+inputId+'" accept="image/*" '+
+    'aria-label="'+label+'">'+
+    '<label class="btn primary" for="'+inputId+'" role="button" tabindex="0" '+
+    'data-upload-label="'+inputId+'" aria-label="'+label+'">'+icon("upload")+label+"</label></span>"+
+    (custom?'<label class="btn" for="'+inputId+'" role="button" tabindex="0" '+
+    'data-upload-label="'+inputId+'" aria-label="Ganti '+(isHeader?"foto header":"foto struk")+'">'+
+    icon("refresh")+"Ganti</label>":"")+
+    '<button type="button" class="btn danger" data-action="logo-remove-'+target+'"'+
+    (custom?"":" disabled")+">"+icon("trash")+"Hapus</button>";
+}
+function photoLogoCardHtml(p){
+  var headerCustom=validLogoDataUrl(p.headerLogo);
+  var receiptCustom=validLogoDataUrl(p.receiptLogo);
+  return '<div class="card photo-card mb" id="photoLogoCard">'+
+  '<div class="sec-title"><h2>'+icon("image")+' Foto &amp; Logo Usaha</h2>'+
+  '<span class="badge">Upload di sini</span></div>'+
+  '<p class="muted small">Ada <b>dua foto terpisah</b>: satu untuk header aplikasi, satu untuk struk. '+
+  'Ketuk tombol upload, pilih foto dari galeri HP — langsung terpasang, tersimpan permanen di HP ini, '+
+  'dan ikut file backup. Foto otomatis dikecilkan maks. 512×512.</p>'+
+
+  '<div class="photo-panel"><h3>'+icon("phone")+' 1. Foto/Logo Header Aplikasi</h3>'+
+  '<p class="desc">Tampil di bagian atas (header) aplikasi dan Beranda, di samping nama tokomu.</p>'+
+  '<div class="header-preview"><div class="mark"><img data-header-logo-img src="'+
+    esc(headerLogoSrc())+'" alt="Foto header '+esc(p.store||"usaha")+'"></div>'+
+  '<div><b>'+esc(p.store||"POS UMKM")+"</b><span>"+
+    (S.plan==="pro"?"Paket Pro aktif":"Paket Free")+'</span></div><div class="spacer"></div>'+
+  '<span class="badge grey">Pratinjau header</span></div>'+
+  logoUploadStatusHtml("header",headerCustom)+
+  '<div class="logo-actions big">'+uploadControlHtml("header",headerCustom)+"</div></div>"+
+
+  '<div class="photo-panel"><h3>'+icon("receipt")+' 2. Foto/Logo Struk</h3>'+
+  '<p class="desc">Tampil di atas pratinjau struk transaksi &amp; retur, struk bergambar, '+
+  'dan dicetak hitam-putih di struk Bluetooth. Pesan teks WhatsApp tidak bisa menyematkan gambar, '+
+  'jadi foto tidak ikut di teks WA — pakai Bagikan Struk Bergambar untuk mengirimnya.</p>'+
+  '<div class="receipt-mini"><img src="'+esc(receiptLogoSrc())+
+    '" alt="Foto struk '+esc(p.store||"usaha")+'"><b>'+esc(p.store||"POS UMKM")+"</b>"+
+  '<div class="rline">Struk contoh · INV-000</div>'+
+  '<div class="rline">1× Produk contoh&nbsp;&nbsp;Rp15.000</div>'+
+  '<div class="rtotal">TOTAL&nbsp;&nbsp;Rp15.000</div></div>'+
+  logoUploadStatusHtml("receipt",receiptCustom)+
+  '<div class="logo-actions big">'+uploadControlHtml("receipt",receiptCustom)+"</div></div>"+
+
+  '<label class="logo-same" for="sameLogoCheck">'+
+  '<input type="checkbox" id="sameLogoCheck" aria-label="Pakai foto yang sama untuk header dan struk"'+(p.sameLogo?" checked":"")+">"+
+  "<span><b>Pakai foto yang sama untuk header dan struk</b>"+
+  "<span>Centang ini kalau cukup sekali upload untuk keduanya. "+
+  "Kalau tidak dicentang, foto header dan foto struk bisa berbeda.</span></span></label>"+
+
+  '<div class="version-row"><span class="vlabel">Versi logo &amp; install — 19 Des 2026</span>'+
+  '<button type="button" class="btn sm" data-action="reload-latest">'+icon("refresh")+
+  "Muat Ulang Versi Terbaru</button></div>"+
+  '<p class="muted small" style="margin-top:8px">Kalau tampilan masih versi lama, ketuk '+
+  '<b>Muat Ulang Versi Terbaru</b> — cache aplikasi dibersihkan lalu halaman dimuat ulang. '+
+  'Data toko, foto, dan transaksi di HP ini <b>tidak</b> ikut terhapus.</p>'+
+  "</div>";
+}
+function refreshPhotoCard(){
+  var card=$("photoLogoCard");
+  if(card)card.outerHTML=photoLogoCardHtml(S.profile);
+  var imgs=document.querySelectorAll("[data-header-logo-img]");
+  for(var i=0;i<imgs.length;i++)imgs[i].src=headerLogoSrc();
+}
+function setLogoUploadStatus(target,cls,msg){
+  ui.logoUpload[target]={cls:cls,msg:msg};
+  refreshPhotoCard();
 }
 function loadImageEl(src){
   return new Promise(function(resolve,reject){
@@ -3605,14 +3735,19 @@ function loadImageEl(src){
     img.src=src;
   });
 }
-function handleLogoFile(file){
-  var types=["image/png","image/jpeg","image/webp"];
-  var name=String(file.name||"").toLowerCase();
-  var extOk=/\.(png|jpe?g|webp)$/.test(name);
-  if(types.indexOf(file.type)<0&&!extOk){
-    toast("Format logo harus PNG, JPG, atau WebP.");return;}
-  if(file.size>8*1024*1024){
-    toast("File logo terlalu besar (maks. 8 MB). Pilih gambar yang lebih kecil ya.");return;}
+function handleLogoFile(file,target){
+  var isHeader=target==="header";
+  var where=isHeader?"header aplikasi":"struk";
+  var fname=String(file.name||"foto");
+  function fail(msg){
+    setLogoUploadStatus(target,"err","Gagal: "+fname+" — "+msg);
+    toast(msg);
+  }
+  if(file.type&&file.type.indexOf("image/")!==0){
+    fail("file itu bukan gambar. Pilih foto PNG/JPG/WebP dari galeri ya.");return;}
+  if(file.size>15*1024*1024){
+    fail("file terlalu besar (maks. 15 MB). Pilih gambar yang lebih kecil ya.");return;}
+  setLogoUploadStatus(target,"busy","Memproses "+fname+" …");
   var url=URL.createObjectURL(file);
   loadImageEl(url).then(function(img){
     try{
@@ -3621,12 +3756,12 @@ function handleLogoFile(file){
       var h=Math.max(1,Math.round(img.naturalHeight*scale));
       var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
       var ctx=canvas.getContext("2d");
-      var isJpeg=file.type==="image/jpeg"||/\.jpe?g$/.test(name);
+      var isJpeg=file.type==="image/jpeg"||/\.jpe?g$/i.test(fname);
       if(isJpeg){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);}
       ctx.drawImage(img,0,0,w,h);
       var data=isJpeg?canvas.toDataURL("image/jpeg",0.86):canvas.toDataURL("image/png");
       if(data.length>420000){
-        /* Logo PNG besar: coba JPEG latar putih yang jauh lebih ringkas
+        /* Foto PNG besar: coba JPEG latar putih yang jauh lebih ringkas
            supaya penyimpanan HP tidak bengkak. */
         var c2=document.createElement("canvas");c2.width=w;c2.height=h;
         var x2=c2.getContext("2d");x2.fillStyle="#ffffff";x2.fillRect(0,0,w,h);
@@ -3642,19 +3777,87 @@ function handleLogoFile(file){
         x3.fillRect(0,0,c3.width,c3.height);x3.drawImage(canvas,0,0,c3.width,c3.height);
         data=c3.toDataURL("image/jpeg",0.85);
       }
-      if(!validLogoDataUrl(data))throw new Error("logo tidak valid");
-      S.profile.logo=data;
+      if(!validLogoDataUrl(data))throw new Error("foto tidak valid");
+      if(S.profile.sameLogo){
+        S.profile.headerLogo=data;S.profile.receiptLogo=data;
+      }else if(isHeader){S.profile.headerLogo=data;}
+      else{S.profile.receiptLogo=data;}
+      S.profile.logo=S.profile.headerLogo;
       markDirtySave();renderNav();
-      var row=$("logoSettingsRow");
-      if(row)row.outerHTML=logoSettingsHtml(S.profile);
-      toast("Logo usaha terpasang dan tersimpan di HP. Logo tampil di header dan struk.");
+      var okMsg="Berhasil: "+fname+" terpasang untuk "+
+        (S.profile.sameLogo?"header dan struk":where)+" dan tersimpan di HP ini.";
+      if(S.profile.sameLogo){
+        ui.logoUpload.header={cls:"ok",msg:okMsg};
+        ui.logoUpload.receipt={cls:"ok",msg:okMsg};
+        refreshPhotoCard();
+      }else setLogoUploadStatus(target,"ok",okMsg);
+      toast(S.profile.sameLogo
+        ?"Foto terpasang untuk header dan struk, tersimpan di HP."
+        :"Foto "+where+" terpasang dan tersimpan di HP.");
     }catch(e){
-      toast("Logo gagal diproses. Coba file PNG/JPG/WebP lain yang lebih kecil.");
+      fail("foto gagal diproses. Coba file PNG/JPG/WebP lain yang lebih kecil.");
     }
     URL.revokeObjectURL(url);
   }).catch(function(){
     URL.revokeObjectURL(url);
-    toast("Gambar logo tidak bisa dibaca. Coba file PNG/JPG/WebP lain.");
+    fail("gambar tidak bisa dibaca HP ini. Coba foto PNG/JPG/WebP lain "+
+      "(foto HEIC kadang tidak terbaca — screenshot dulu lalu upload hasil screenshot-nya).");
+  });
+}
+function removeLogo(target){
+  var isHeader=target==="header";
+  var same=!!S.profile.sameLogo;
+  confirmDialog(
+    same?"Hapus foto header & struk?":(isHeader?"Hapus foto header?":"Hapus foto struk?"),
+    same?"Karena “pakai foto yang sama” aktif, foto header dan foto struk dihapus dan keduanya kembali memakai logo bawaan W hijau-putih."
+        :(isHeader?"Foto header dihapus dan header kembali memakai logo bawaan W hijau-putih. Foto struk tidak berubah."
+                  :"Foto struk dihapus dan struk kembali memakai logo bawaan W hijau-putih. Foto header tidak berubah."),
+    "Hapus Foto",function(){
+      if(same||isHeader)S.profile.headerLogo="";
+      if(same||!isHeader)S.profile.receiptLogo="";
+      S.profile.logo=S.profile.headerLogo;
+      if(same||isHeader)ui.logoUpload.header=null;
+      if(same||!isHeader)ui.logoUpload.receipt=null;
+      markDirtySave();renderNav();refreshPhotoCard();
+      toast(same?"Foto header & struk dihapus. Sekarang memakai logo bawaan W hijau-putih."
+                :(isHeader?"Foto header dihapus. Header memakai logo bawaan W."
+                          :"Foto struk dihapus. Struk memakai logo bawaan W."));
+    });
+}
+function setSameLogo(on){
+  S.profile.sameLogo=!!on;
+  if(on){
+    var shared=S.profile.headerLogo||S.profile.receiptLogo;
+    S.profile.headerLogo=shared;S.profile.receiptLogo=shared;
+    S.profile.logo=shared;
+  }
+  markDirtySave();renderNav();refreshPhotoCard();
+  toast(on?"Foto yang sama dipakai untuk header dan struk. Sekali upload cukup untuk keduanya."
+          :"Foto header dan struk sekarang terpisah — upload masing-masing ya.");
+}
+function reloadLatestVersion(){
+  toast("Membersihkan cache versi lama lalu memuat ulang… Data toko tidak dihapus.");
+  var jobs=[];
+  /* Hanya cache & service worker aplikasi ini (scope folder halaman
+     ini) yang dibersihkan. localStorage/IndexedDB — tempat data toko
+     dan foto — tidak disentuh sama sekali. */
+  if(window.caches&&caches.keys){
+    jobs.push(caches.keys().then(function(names){
+      return Promise.all(names.filter(function(n){return /pos|umkm/i.test(n);})
+        .map(function(n){return caches.delete(n);}));
+    }).catch(function(){}));
+  }
+  if("serviceWorker" in navigator&&navigator.serviceWorker.getRegistrations){
+    var dirPath=location.pathname.replace(/[^/]*$/,"");
+    jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+      return Promise.all(regs.filter(function(r){
+        try{return r.scope&&new URL(r.scope).pathname===dirPath;}
+        catch(e){return false;}
+      }).map(function(r){return r.unregister();}));
+    }).catch(function(){}));
+  }
+  Promise.all(jobs).then(function(){
+    setTimeout(function(){location.reload();},350);
   });
 }
 function downloadBlob(name,blob){
@@ -3676,7 +3879,7 @@ function shareReceiptImage(kind,doc){
   var fontSize=Math.min(30,Math.floor((W-pad*2)/(chars*0.6)));
   var lineH=Math.round(fontSize*1.4);
   var H=pad+logoBoxH+26+lines.length*lineH+pad;
-  loadImageEl(logoSrc()).catch(function(){return null;}).then(function(img){
+  loadImageEl(receiptLogoSrc()).catch(function(){return null;}).then(function(img){
     var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
     var ctx=canvas.getContext("2d");
     ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
@@ -3700,11 +3903,11 @@ function shareReceiptImage(kind,doc){
           .catch(function(err){
             if(err&&err.name==="AbortError")return;
             downloadBlob(fileName,blob);
-            toast("Gambar struk terunduh — kirim file PNG ini ke pelanggan, logonya ikut.");
+            toast("Gambar struk terunduh — kirim file PNG ini ke pelanggan, foto struknya ikut.");
           });
       }else{
         downloadBlob(fileName,blob);
-        toast("Gambar struk terunduh — kirim file PNG ini ke pelanggan, logonya ikut.");
+        toast("Gambar struk terunduh — kirim file PNG ini ke pelanggan, foto struknya ikut.");
       }
     },"image/png");
   });
@@ -3715,7 +3918,7 @@ function shareReceiptImage(kind,doc){
    Mengembalikan null bila gagal — pemanggil tetap mencetak teks. */
 function escPosLogoBytes(){
   var targetW=S.profile.paper==="80"?256:192;
-  return loadImageEl(logoSrc()).then(function(img){
+  return loadImageEl(receiptLogoSrc()).then(function(img){
     var iw=img.naturalWidth||targetW,ih=img.naturalHeight||targetW;
     var scale=Math.min(targetW/iw,targetW/ih,4);
     var w=Math.max(8,Math.round(iw*scale)),h=Math.max(8,Math.round(ih*scale));
@@ -3778,7 +3981,7 @@ function installCardHtml(compact){
   }
   if(compact){
     if(ui.installDismissed)return "";
-    return '<div class="card install-card mb"><img src="'+esc(logoSrc())+'" alt="">'+
+    return '<div class="card install-card mb"><img data-header-logo-img src="'+esc(headerLogoSrc())+'" alt="">'+
     '<div class="grow"><b>Pasang POS UMKM di HP</b>'+
     '<p class="muted small" data-install-status>'+esc(installStatusText())+'</p></div>'+
     '<button type="button" class="btn primary" data-action="install-app">'+icon("phone")+
@@ -3788,7 +3991,7 @@ function installCardHtml(compact){
   }
   return '<div class="card mt"><div class="sec-title"><h2>'+icon("phone")+
   ' Pasang Aplikasi di HP</h2></div>'+
-  '<div class="install-card"><img src="'+esc(logoSrc())+'" alt="">'+
+  '<div class="install-card"><img data-header-logo-img src="'+esc(headerLogoSrc())+'" alt="">'+
   '<div class="grow"><b>POS UMKM di layar utama HP</b>'+
   '<p class="muted small" data-install-status>'+esc(installStatusText())+'</p></div>'+
   '<button type="button" class="btn primary" data-action="install-app">'+icon("phone")+
@@ -3937,8 +4140,10 @@ document.addEventListener("click",function(e){
   else if(a==="confirm-yes"){closeSheet();if(confirmCb)confirmCb();confirmCb=null;}
   else if(a==="clear-sample"){
     confirmDialog("Hapus data contoh?","Produk, pelanggan, transaksi, dan riwayat opname contoh akan dihapus, profil toko dikosongkan. Kamu bisa mengisinya lagi kapan pun lewat Setting → Data Uji Coba.","Hapus Contoh",function(){
-      var plan=S.plan,store=S.profile.store,logo=S.profile.logo||"";
-      S=freshState(false);S.plan=plan;S.profile.store=store;S.profile.logo=logo;
+      var plan=S.plan,store=S.profile.store,keepP=S.profile;
+      S=freshState(false);S.plan=plan;S.profile.store=store;
+      S.profile.headerLogo=keepP.headerLogo||"";S.profile.receiptLogo=keepP.receiptLogo||"";
+      S.profile.sameLogo=!!keepP.sameLogo;S.profile.logo=S.profile.headerLogo;
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.cartNote="";ui.cartTaxRate=null;
       ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cashierName="";
       renderAll();toast("Data contoh dihapus. Selamat mulai!");
@@ -3946,8 +4151,10 @@ document.addEventListener("click",function(e){
   }
   else if(a==="load-sample"){
     confirmDialog("Isi data uji coba?","Profil toko, produk, pelanggan, dan transaksi contoh akan diisi lagi dan menggantikan data saat ini. Kalau ada data penting, unduh backup dulu ya.","Isi Data Uji Coba",function(){
-      var plan=S.plan,logo2=S.profile.logo||"";
-      S=freshState(true);S.plan=plan;S.profile.logo=logo2;
+      var plan=S.plan,keepP2=S.profile;
+      S=freshState(true);S.plan=plan;
+      S.profile.headerLogo=keepP2.headerLogo||"";S.profile.receiptLogo=keepP2.receiptLogo||"";
+      S.profile.sameLogo=!!keepP2.sameLogo;S.profile.logo=S.profile.headerLogo;
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.cartNote="";ui.cartTaxRate=null;
       ui.customerId="";ui.customerName="";ui.customerPhone="";ui.customerQ="";ui.cashierName=S.profile.cashier;
       switchView("home");toast("Data uji coba terisi. Silakan dicoba lagi!");
@@ -4170,15 +4377,9 @@ document.addEventListener("click",function(e){
     var rti=(S.returns||[]).find(function(r){return r.id===id;});
     if(rti)shareReceiptImage("return",rti);
   }
-  else if(a==="logo-upload")$("logoFile").click();
-  else if(a==="logo-remove"){
-    confirmDialog("Hapus logo usaha?","Logo unggahan akan dihapus dan aplikasi kembali memakai logo bawaan W hijau-putih di header dan struk.","Hapus Logo",function(){
-      S.profile.logo="";markDirtySave();renderNav();
-      var row=$("logoSettingsRow");
-      if(row)row.outerHTML=logoSettingsHtml(S.profile);
-      toast("Logo dihapus. Sekarang memakai logo bawaan W hijau-putih.");
-    });
-  }
+  else if(a==="logo-remove-header")removeLogo("header");
+  else if(a==="logo-remove-receipt")removeLogo("receipt");
+  else if(a==="reload-latest")reloadLatestVersion();
   else if(a==="install-app")installApp();
   else if(a==="install-dismiss"){ui.installDismissed=true;renderHome();}
   else if(a==="printer-connect")connectPrinter();
@@ -4256,9 +4457,13 @@ document.addEventListener("input",function(e){
   }
 });
 document.addEventListener("change",function(e){
-  if(e.target.id==="logoFile"&&e.target.files&&e.target.files[0]){
-    handleLogoFile(e.target.files[0]);e.target.value="";
+  if((e.target.id==="headerLogoFile"||e.target.id==="receiptLogoFile")&&
+     e.target.files&&e.target.files[0]){
+    handleLogoFile(e.target.files[0],
+      e.target.id==="headerLogoFile"?"header":"receipt");
+    e.target.value="";
   }
+  else if(e.target.id==="sameLogoCheck")setSameLogo(e.target.checked);
   else if(e.target.id==="importFile"&&e.target.files&&e.target.files[0]){
     importBackup(e.target.files[0]);e.target.value="";
   }
@@ -4329,7 +4534,9 @@ function handleFormSubmit(f){
       owner:String(fd.get("owner")||"").trim(),cashier:String(fd.get("cashier")||"").trim(),address:String(fd.get("address")||"").trim(),
       phone:String(fd.get("phone")||"").trim(),email:String(fd.get("email")||"").trim(),
       footer:String(fd.get("footer")||"").trim(),tax:Number(fd.get("tax"))||0,
-      paper:String(fd.get("paper")||"58"),logo:S.profile.logo||""};
+      paper:String(fd.get("paper")||"58"),logo:S.profile.headerLogo||"",
+      headerLogo:S.profile.headerLogo||"",receiptLogo:S.profile.receiptLogo||"",
+      sameLogo:!!S.profile.sameLogo};
     if(S.profile.store!=="Warung Sejahtera")S.sample=false;
     ui.cashierName=S.profile.cashier;
     renderAll();toast("Profil toko tersimpan. Detail ini akan tampil di struk WA & cetak.");
@@ -4340,6 +4547,13 @@ document.addEventListener("submit",function(e){
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape")closeSheet();
+  if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&
+     e.target.getAttribute("data-upload-label")){
+    e.preventDefault();
+    var fileInp=$(e.target.getAttribute("data-upload-label"));
+    if(fileInp)fileInp.click();
+    return;
+  }
   if(e.key==="Enter"&&e.target&&e.target.id==="scanManualInp"){
     e.preventDefault();handleCodeInput(e.target.value,"manual");return;
   }
