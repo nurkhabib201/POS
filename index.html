@@ -654,10 +654,13 @@ body.locked #authGate{display:grid;place-items:start center}
 .auth-logo.custom img{object-fit:contain}
 .auth-head h1{font-size:23px;overflow-wrap:anywhere}
 .auth-head p{color:var(--muted);font-size:13.5px;margin-top:4px}
-.pass-wrap{display:flex;gap:8px;margin-top:6px}
-.pass-wrap .input{flex:1;min-width:0;margin-top:0!important}
-.pass-wrap button{flex:none;border:1px solid var(--line);background:var(--surface2);
-  border-radius:12px;padding:0 14px;font-weight:800;color:var(--brand)}
+.pass-wrap{position:relative;display:block;margin-top:6px}
+.pass-wrap .input{width:100%;min-width:0;margin-top:0!important;padding-right:52px}
+.pass-wrap .pass-toggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  width:44px;height:40px;min-height:40px;display:grid;place-items:center;border:0;
+  background:transparent;border-radius:10px;padding:0;color:var(--muted)}
+.pass-wrap .pass-toggle:hover,.pass-wrap .pass-toggle[aria-pressed="true"]{color:var(--brand)}
+.pass-wrap .pass-toggle svg{width:23px;height:23px}
 .auth-error{background:var(--red-soft);color:var(--red);border-radius:12px;
   padding:10px 12px;font-weight:700;font-size:13.5px;margin-bottom:14px;text-align:center}
 .auth-link{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--brand);
@@ -763,7 +766,9 @@ var ICONS={
  power:'<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
  mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
- fingerprint:'<path d="M12 11a3 3 0 0 1 3 3c0 2.2-.4 4.2-1 6"/><path d="M9 14c0 2.8-.3 4.8-1 7"/><path d="M6.3 8.6A6 6 0 0 1 18 12c0 1.9-.2 3.8-.6 5.6"/><path d="M5 12a7 7 0 0 1 1.2-4"/><path d="M12 8a4 4 0 0 1 4 4"/>'
+ fingerprint:'<path d="M12 11a3 3 0 0 1 3 3c0 2.2-.4 4.2-1 6"/><path d="M9 14c0 2.8-.3 4.8-1 7"/><path d="M6.3 8.6A6 6 0 0 1 18 12c0 1.9-.2 3.8-.6 5.6"/><path d="M5 12a7 7 0 0 1 1.2-4"/><path d="M12 8a4 4 0 0 1 4 4"/>',
+ eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+ eyeOff:'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>'
 };
 function icon(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+"</svg>";}
 
@@ -1725,7 +1730,7 @@ function adInfoSheet(){
    Gmail + sidik jari lewat bridge APK native v1.0.6 (PosNative):
    googleLogin() -> event "pos-google", sidik jari -> event
    "pos-biometric". Di web biasa bridge tidak ada, tombol Gmail
-   tampil nonaktif ("Login Gmail belum aktif"), tidak dipalsukan.
+   tampil nonaktif ("Gmail belum aktif — setup Google dulu"), tidak dipalsukan.
    Daftar Admin pakai Gmail hanya saat belum ada akun sama sekali;
    toko yang sudah punya Admin wajib menghubungkan Gmail dari
    Setting > Pengguna setelah login password, supaya Gmail orang
@@ -2130,11 +2135,16 @@ function authHeadHtml(title,sub){
     "<h1>"+esc(S.profile.store||"POS UMKM")+"</h1>"+
     "<p><b>"+esc(title)+"</b>"+(sub?" · "+esc(sub):"")+"</p></div>";
 }
+function passToggleHtml(id){
+  /* tersembunyi = mata tertutup/coret; terlihat = mata terbuka */
+  return '<button type="button" class="pass-toggle" data-action="auth-toggle-pass" data-target="'+id+
+    '" aria-label="Lihat password" aria-pressed="false" title="Lihat password">'+icon("eyeOff")+"</button>";
+}
 function passFieldHtml(id,label,autocomplete){
   return '<label class="f">'+esc(label)+
     '<span class="pass-wrap"><input class="input" id="'+id+'" type="password" required '+
     'autocomplete="'+autocomplete+'" aria-label="'+esc(label)+'">'+
-    '<button type="button" data-action="auth-toggle-pass" data-target="'+id+'">Lihat</button></span></label>';
+    passToggleHtml(id)+"</span></label>";
 }
 function authErrorHtml(){
   var remain=authLockRemaining();
@@ -2152,7 +2162,7 @@ function authAltHtml(googleLabel,showBiometric){
   var html='<div class="auth-alt"><div class="auth-or">atau</div>'+
   '<button type="button" class="btn block" data-action="auth-google"'+
     (gAvail&&!authUi.busy?"":" disabled")+">"+icon("mail")+esc(googleLabel)+"</button>";
-  if(!gAvail)html+='<p class="auth-note">Login Gmail belum aktif</p>';
+  if(!gAvail)html+='<p class="auth-note">Gmail belum aktif — setup Google dulu</p>';
   if(showBiometric&&biometricLoginAvailable())
     html+='<button type="button" class="btn block" data-action="auth-biometric"'+
       (authUi.busy?" disabled":"")+">"+icon("fingerprint")+"Login Sidik Jari</button>";
@@ -2450,8 +2460,8 @@ function authGoogleRegisterSubmit(){
 function startGoogleLogin(intent){
   if(authUi.busy)return;
   if(!googleLoginAvailable()){
-    if(authSession)toast("Login Gmail belum aktif.");
-    else{authUi.error="Login Gmail belum aktif";renderAuthGate();}
+    if(authSession)toast("Gmail belum aktif — setup Google dulu.");
+    else{authUi.error="Gmail belum aktif — setup Google dulu";renderAuthGate();}
     return;
   }
   pendingGoogleIntent=intent||(authSession?"connect":"login");
@@ -2767,7 +2777,7 @@ function usersSettingsHtml(){
       :'<button type="button" class="btn primary" data-action="gmail-connect"'+
          (gAvail?"":" disabled")+">"+icon("mail")+"Hubungkan Gmail</button>")+
     "</div>"+
-    (gAvail?"":'<p class="muted small mt">Login Gmail belum aktif</p>')+
+    (gAvail?"":'<p class="muted small mt">Gmail belum aktif — setup Google dulu</p>')+
     '<div class="kv mt"><span>Sidik jari</span><b>'+bioText+"</b></div>"+
     '<div class="login-actions">'+
     (bioHas
@@ -2788,7 +2798,7 @@ function biometricEnableSheet(){
   '<label class="f">Password<span class="pass-wrap">'+
   '<input class="input" id="biometricPassword" type="password" required '+
   'autocomplete="current-password" aria-label="Password">'+
-  '<button type="button" data-action="auth-toggle-pass" data-target="biometricPassword">Lihat</button></span></label>'+
+  passToggleHtml("biometricPassword")+"</span></label>"+
   '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Batal</button>'+
   '<button type="button" class="btn primary" data-action="form-submit" data-form="biometricEnableForm">'+
   icon("fingerprint")+"Aktifkan</button></div></form>");
@@ -2843,11 +2853,11 @@ function userForm(user){
   '<label class="f">Password '+(isNew?"":"baru (kosong = tetap)")+
     '<span class="pass-wrap"><input class="input" id="userPassword" name="password" type="password" '+
     'autocomplete="new-password" aria-label="Password">'+
-    '<button type="button" data-action="auth-toggle-pass" data-target="userPassword">Lihat</button></span></label>'+
+    passToggleHtml("userPassword")+"</span></label>"+
   '<label class="f">Ulangi password<span class="pass-wrap">'+
     '<input class="input" id="userPassword2" name="password2" type="password" '+
     'autocomplete="new-password" aria-label="Ulangi password">'+
-    '<button type="button" data-action="auth-toggle-pass" data-target="userPassword2">Lihat</button></span></label>'+
+    passToggleHtml("userPassword2")+"</span></label>"+
   '<p class="muted small">Password min. 6 karakter.</p>'+
   '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Batal</button>'+
   '<button type="button" class="btn primary" data-action="form-submit" data-form="userForm">'+
@@ -2949,7 +2959,7 @@ function recoveryViewSheet(){
   '<label class="f">Password<span class="pass-wrap">'+
   '<input class="input" id="recoveryPassword" type="password" required '+
   'autocomplete="current-password" aria-label="Password">'+
-  '<button type="button" data-action="auth-toggle-pass" data-target="recoveryPassword">Lihat</button></span></label>'+
+  passToggleHtml("recoveryPassword")+"</span></label>"+
   '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Batal</button>'+
   '<button type="button" class="btn primary" data-action="form-submit" data-form="recoveryViewForm">'+
   icon("shield")+"Lihat Kode</button></div></form>");
@@ -5615,7 +5625,12 @@ document.addEventListener("click",function(e){
   else if(a==="auth-toggle-pass"){
     var pinp=$(el.getAttribute("data-target"));
     if(pinp){pinp.type=pinp.type==="password"?"text":"password";
-      el.textContent=pinp.type==="password"?"Lihat":"Sembunyi";pinp.focus();}
+      var shown=pinp.type==="text";
+      el.innerHTML=icon(shown?"eye":"eyeOff");
+      el.setAttribute("aria-label",shown?"Sembunyikan password":"Lihat password");
+      el.setAttribute("aria-pressed",shown?"true":"false");
+      el.title=shown?"Sembunyikan password":"Lihat password";
+      pinp.focus();}
   }
   else if(a==="auth-copy-recovery"||a==="auth-copy-shown"){
     var code=a==="auth-copy-recovery"?(pendingRecovery?pendingRecovery.code:""):shownRecoveryCode;
