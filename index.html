@@ -858,7 +858,7 @@ function freshState(withSample){
   var customers=withSample?sampleCustomers():[];
   var yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);yesterday.setHours(20,30,0,0);
   return {
-    plan:"free", sample:!!withSample, profile:profile,
+    plan:"free", pro_until:null, pro_checkout_at:0, sample:!!withSample, profile:profile,
     categories:["Makanan","Minuman","Snack","Sembako"],
     products:products, customers:customers,
     transactions:withSample?sampleTransactions(products,customers,profile):[],
@@ -922,6 +922,16 @@ function cleanId(v){
 }
 function numField(v){var n=Number(v);return isFinite(n)?n:0;}
 function strField(v){return v==null?"":String(v);}
+function parseProUntil(v){
+  if(v==null||v==="")return null;
+  if(typeof v==="number"||/^\d+$/.test(String(v).trim())){
+    var n=Number(v);
+    if(!isFinite(n)||n<=0)return null;
+    return n<1e12?Math.round(n*1000):Math.round(n); /* detik -> ms */
+  }
+  var t=Date.parse(String(v));
+  return isFinite(t)&&t>0?t:null;
+}
 function normalizeState(st){
   /* Data dari file backup / penyimpanan lokal tidak dipercaya begitu saja:
      ID yang tidak aman diganti baru (referensinya ikut dipetakan) dan
@@ -1051,6 +1061,9 @@ function normalizeState(st){
   out.lastBackupAt=out.lastBackupAt?numField(out.lastBackupAt):null;
   out.sample=!!out.sample;
   if(out.plan!=="pro")out.plan="free";
+  out.pro_until=parseProUntil(out.pro_until);
+  out.pro_checkout_at=Math.max(0,numField(out.pro_checkout_at));
+  if(out.plan==="pro"&&out.pro_until&&out.pro_until<=Date.now())out.plan="free";
   out.auth=normalizeAuth(st&&st.auth);
   var rawCloud=(st&&st.cloudBackup&&typeof st.cloudBackup==="object")?st.cloudBackup:{};
   out.cloudBackup={lastAt:rawCloud.lastAt?numField(rawCloud.lastAt):null,
@@ -1147,6 +1160,7 @@ function finishStorageInit(){
   if(storageInfo.ready)return;
   storageInfo.ready=true;
   saveState();
+  checkProOnOpen(); /* status Pro dicek saat aplikasi dibuka */
 }
 function initStorage(){
   loadFromLocal();
@@ -2286,6 +2300,7 @@ function startSession(user){
     switchView("kasir");
   }else switchView("home");
   toast("Halo, "+user.name+".");
+  checkProOnOpen(); /* status Pro dicek lagi setelah login */
 }
 function logout(){
   if(!authSession)return;
@@ -3200,6 +3215,7 @@ function renderNav(){
   $("topPlan").innerHTML=kasir?"":(S.plan==="pro"?'<span class="badge pro">'+icon("crown")+"PRO</span>":'<span class="badge grey">FREE</span>');
   $("planBox").innerHTML=kasir?"":(S.plan==="pro"
     ?"<b>"+icon("crown")+"Paket Pro</b>"+
+     (S.pro_until?"<p>s/d "+esc(fmtDate(S.pro_until))+"</p>":"")+
      '<button type="button" class="btn amber block sm" data-action="nav" data-view="profil">Paket</button>'
     :"<b>"+icon("crown")+"Pro · Rp29.000/bln</b>"+
      '<button type="button" class="btn amber block sm" data-action="upgrade">Upgrade</button>');
@@ -4891,7 +4907,9 @@ function renderProfil(){
   setGroup("profil","store","Profil Toko",profilBody)+
   setGroup("pengguna","users","Pengguna",usersSettingsHtml(),
     '<span class="badge grey">'+authUsers().length+"</span>")+
-  setGroup("paket","crown","Paket",'<div class="plans">'+planCards()+"</div>")+
+  setGroup("paket","crown","Paket",'<div class="plans">'+planCards()+"</div>"+
+    (S.pro_checkout_at&&S.plan!=="pro"
+      ?'<button type="button" class="btn block mt" data-action="pro-check">'+icon("refresh")+"Cek Status Bayar</button>":""))+
   setGroup("printer","bluetooth","Printer",printerBody,
     prName?'<span class="badge">Terhubung</span>':"")+
   setGroup("backup","shield","Backup",backupBody)+
@@ -4911,27 +4929,211 @@ function planCards(){
   return card("FREE","Rp0","Selamanya",freeFeats,false,
       S.plan==="free"?'<button type="button" class="btn block" disabled>Aktif</button>'
         :'<button type="button" class="btn block" data-action="plan-free">Ke Free</button>')+
-    card("PRO","Rp29.000","/bulan · Rp290.000/tahun",proFeats,true,
-      S.plan==="pro"?'<button type="button" class="btn amber block" disabled>'+icon("crown")+"Aktif</button>"
+    card("PRO","Rp29.000",
+      (S.plan==="pro"&&S.pro_until)?"Aktif s/d "+fmtDate(S.pro_until):"/bulan · Rp290.000/tahun",
+      proFeats,true,
+      S.plan==="pro"?'<button type="button" class="btn amber block" data-action="upgrade">'+icon("crown")+"Perpanjang</button>"
         :'<button type="button" class="btn amber block" data-action="upgrade">'+icon("crown")+"Upgrade</button>");
 }
 function upgradeSheet(){
   openSheet("<h2>Pro</h2>"+
-  '<p class="sub">Rp29.000/bulan · Rp290.000/tahun</p>'+
+  '<p class="sub">Rp29.000/bulan</p>'+
   '<div class="kv"><span>Produk</span><b>Tanpa batas</b></div>'+
   '<div class="kv"><span>Banner</span><b>Tidak ada</b></div>'+
   '<div class="kv"><span>Laporan</span><b>Tahunan · rentang bebas · laba</b></div>'+
   '<div class="kv"><span>Ekspor</span><b>CSV · rekap WA</b></div>'+
   '<div class="kv"><span>Backup Cloud</span><b>Google Drive</b></div>'+
-  '<p class="muted small mt">Demo: aktif di HP ini.</p>'+
   '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Nanti</button>'+
-  '<button type="button" class="btn amber" data-action="plan-pro-demo">'+icon("crown")+"Aktifkan Pro</button></div>");
+  '<button type="button" class="btn amber" data-action="upgrade">'+icon("crown")+"Bayar QRIS</button></div>");
 }
+
+/* ================= pembayaran Pro (Sumopod via server) =================
+   Klik Upgrade -> server membuat payment link Sumopod -> halaman
+   pembayaran (QRIS) dibuka. API key Sumopod hanya di server, tidak
+   pernah di aplikasi ini. Setelah bayar, status dicek berkala sampai
+   server bilang aktif, lalu paket Pro + pro_until disimpan lokal. */
+var PRO_API="https://mikaylatech.web.id/api/pos/pro";
+var proState={checkoutBusy:false,checkBusy:false,pollTimer:null,pollUntil:0,lastCheckAt:0,lastError:0};
+function ensureInstallId(){
+  if(!S.stats)S.stats={enabled:true,installId:"",lastPingDay:""};
+  if(/^[A-Za-z0-9-]{8,64}$/.test(S.stats.installId||""))return S.stats.installId;
+  var id="";
+  try{if(window.crypto&&crypto.randomUUID)id=crypto.randomUUID();}catch(e){}
+  if(!id)id="inst-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)+
+    Math.random().toString(36).slice(2,10);
+  S.stats.installId=id;
+  markDirtySave();
+  return id;
+}
+function connectedEmail(){
+  var me=authSession?findUser(authSession.userId):null;
+  if(me&&validEmail(me.googleEmail))return normEmail(me.googleEmail);
+  var admin=authUsers().find(function(u){return u.role==="admin"&&validEmail(u.googleEmail);});
+  return admin?normEmail(admin.googleEmail):"";
+}
+function proFetch(url,opts){
+  opts=opts||{};
+  var ctrl=null,timer=null;
+  if(window.AbortController){
+    ctrl=new AbortController();opts.signal=ctrl.signal;
+    timer=setTimeout(function(){try{ctrl.abort();}catch(e){}},20000);
+  }
+  return fetch(url,opts).then(function(res){
+    if(timer)clearTimeout(timer);
+    return res.json().catch(function(){return null;}).then(function(data){
+      return{status:res.status,ok:res.ok,data:data};
+    });
+  },function(err){if(timer)clearTimeout(timer);throw err;});
+}
+function proErrorSheet(msg){
+  openSheet("<h2>Pro</h2>"+
+  '<p class="sub">'+esc(msg)+"</p>"+
+  '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Tutup</button>'+
+  '<button type="button" class="btn amber" data-action="upgrade">Coba Lagi</button></div>');
+}
+function startProCheckout(){
+  if(proState.checkoutBusy)return;
+  if(!isAdmin()){toast("Khusus Admin.");return;}
+  proState.checkoutBusy=true;
+  openSheet("<h2>Pro</h2>"+'<p class="sub">Membuat pembayaran…</p>');
+  var body={install_id:ensureInstallId(),plan:"pro"};
+  var email=connectedEmail();
+  if(email)body.email=email;
+  proFetch(PRO_API+"/checkout",{method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+  .then(function(r){
+    proState.checkoutBusy=false;
+    var d=r.data||{};
+    var url=d.payment_link_url||(d.data&&d.data.payment_link_url)||d.payment_url||d.checkout_url||d.url||"";
+    if(!r.ok||!/^https:\/\//i.test(String(url))){
+      proErrorSheet((r.status===503||r.status===404||r.status===501)
+        ?"Pembayaran belum aktif":"Pembayaran gagal. Coba lagi.");
+      return;
+    }
+    S.pro_checkout_at=Date.now();
+    markDirtySave();
+    startProPolling();
+    var win=null;
+    try{win=window.open(url,"_blank","noopener");}catch(e){win=null;}
+    if(win){
+      openSheet("<h2>Pro</h2>"+
+      '<p class="sub">Selesaikan pembayaran QRIS.</p>'+
+      '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Tutup</button>'+
+      '<button type="button" class="btn amber" data-action="pro-check">Cek Status</button></div>');
+    }else{
+      window.location.assign(url); /* tab baru diblokir / WebView: beralih langsung */
+    }
+  })
+  .catch(function(){
+    proState.checkoutBusy=false;
+    proErrorSheet("Gagal terhubung. Coba lagi.");
+  });
+}
+function applyProStatus(data){
+  if(!data||typeof data!=="object")return false;
+  var d=(data.data&&typeof data.data==="object")?data.data:data;
+  var statusActive=["active","paid","success"].indexOf(String(d.status||"").toLowerCase())>=0;
+  if(d.active===false&&!statusActive)return false;
+  var active=d.active===true||d.is_pro===true||d.plan==="pro"||statusActive;
+  if(!active)return false;
+  var until=parseProUntil(d.pro_until!=null?d.pro_until:
+    (d.proUntil!=null?d.proUntil:(d.expires_at!=null?d.expires_at:d.expiry)));
+  var wasPro=S.plan==="pro",wasPending=!!S.pro_checkout_at;
+  S.plan="pro";
+  if(until)S.pro_until=until;
+  S.pro_checkout_at=0;
+  stopProPolling();
+  markDirtySave();
+  if(wasPending)closeSheet();
+  if(authSession)renderAll();
+  if(authSession&&(!wasPro||wasPending))toast("Pro aktif.");
+  return true;
+}
+function checkProStatus(force){
+  if(proState.checkBusy)return Promise.resolve("busy");
+  if(!S.stats||!S.stats.installId)return Promise.resolve("inactive");
+  var now=Date.now();
+  if(!force&&now-proState.lastCheckAt<4000)return Promise.resolve("busy");
+  proState.checkBusy=true;proState.lastCheckAt=now;
+  if(S.plan==="pro"&&S.pro_until&&S.pro_until<=now){
+    S.plan="free";markDirtySave();if(authSession)renderAll();
+  }
+  return proFetch(PRO_API+"/status?install_id="+encodeURIComponent(S.stats.installId),
+    {method:"GET",headers:{"Accept":"application/json"}})
+  .then(function(r){
+    proState.checkBusy=false;proState.lastError=r.ok?0:r.status;
+    if(!r.ok)return "error";
+    return applyProStatus(r.data)?"active":"inactive";
+  })
+  .catch(function(){
+    proState.checkBusy=false;proState.lastError=-1;
+    return "error";
+  });
+}
+function stopProPolling(){
+  if(proState.pollTimer){clearInterval(proState.pollTimer);proState.pollTimer=null;}
+  proState.pollUntil=0;
+}
+function startProPolling(restart){
+  /* Penanda checkout tidak dihapus saat polling timeout: pembayaran
+     bisa lebih dari 2 menit, jadi saat pengguna kembali jendela
+     polling 2 menit dimulai ulang (restart=true). */
+  if(S.pro_checkout_at&&Date.now()-S.pro_checkout_at>=86400000){
+    S.pro_checkout_at=0;markDirtySave();return;
+  }
+  if(proState.pollTimer){
+    if(restart){proState.pollUntil=Date.now()+120000;checkProStatus(true);}
+    return;
+  }
+  proState.pollUntil=Date.now()+120000; /* tiap 5 detik, maks. 2 menit */
+  checkProStatus(true);
+  proState.pollTimer=setInterval(function(){
+    if(Date.now()>proState.pollUntil){
+      stopProPolling();
+      if(authSession&&ui.view==="profil")renderProfil();
+      return;
+    }
+    checkProStatus(false);
+  },5000);
+}
+function checkProOnOpen(){
+  if(!S.stats||!S.stats.installId)return;
+  if(S.pro_checkout_at&&Date.now()-S.pro_checkout_at<86400000){
+    if(authSession)startProPolling(true);else checkProStatus(true);
+  }else{
+    if(S.pro_checkout_at){S.pro_checkout_at=0;markDirtySave();}
+    checkProStatus(true);
+  }
+}
+function manualProCheck(){
+  checkProStatus(true).then(function(r){
+    if(r==="active")return; /* toast "Pro aktif." dari applyProStatus */
+    if(r==="inactive")toast("Belum lunas.");
+    else if(proState.lastError===503||proState.lastError===404)toast("Pembayaran belum aktif");
+    else toast("Gagal terhubung. Coba lagi.");
+  });
+}
+/* kembali dari halaman pembayaran: lanjutkan polling */
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState!=="visible"||!authSession)return;
+  if(S.pro_checkout_at)startProPolling(true);
+  else if(S.plan!=="pro")checkProStatus(false);
+});
+window.addEventListener("focus",function(){
+  if(!authSession)return;
+  if(S.pro_checkout_at)startProPolling(true);
+  else if(S.plan!=="pro")checkProStatus(false);
+});
+window.addEventListener("pageshow",function(){
+  if(S.pro_checkout_at&&authSession)startProPolling(true);
+  else checkProOnOpen();
+});
 
 /* ================= backup & ekspor ================= */
 function backupStateCopy(){
   var copy=JSON.parse(JSON.stringify(S));
   if(copy.stats){delete copy.stats.installId;delete copy.stats.lastPingDay;}
+  delete copy.pro_checkout_at; /* pro_until ikut ter-export */
   return copy;
 }
 function exportBackup(){
@@ -5745,7 +5947,9 @@ document.addEventListener("click",function(e){
   else if(a==="clear-sample"){
     confirmDialog("Hapus contoh?","","Hapus",function(){
       var plan=S.plan,store=S.profile.store,keepP=S.profile,keepAuth=S.auth;
-      S=freshState(false);S.plan=plan;S.profile.store=store;S.auth=keepAuth;
+      var keepUntil=S.pro_until,keepStats=S.stats;
+      S=freshState(false);S.plan=plan;S.pro_until=keepUntil;S.stats=keepStats;
+      S.profile.store=store;S.auth=keepAuth;
       S.profile.headerLogo=keepP.headerLogo||"";S.profile.receiptLogo=keepP.receiptLogo||"";
       S.profile.sameLogo=!!keepP.sameLogo;S.profile.logo=S.profile.headerLogo;
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.cartNote="";ui.cartTaxRate=null;
@@ -5756,7 +5960,8 @@ document.addEventListener("click",function(e){
   else if(a==="load-sample"){
     confirmDialog("Isi contoh?","Data saat ini diganti.","Isi",function(){
       var plan=S.plan,keepP2=S.profile,keepAuth2=S.auth;
-      S=freshState(true);S.plan=plan;S.auth=keepAuth2;
+      var keepUntil2=S.pro_until,keepStats2=S.stats;
+      S=freshState(true);S.plan=plan;S.pro_until=keepUntil2;S.stats=keepStats2;S.auth=keepAuth2;
       S.profile.headerLogo=keepP2.headerLogo||"";S.profile.receiptLogo=keepP2.receiptLogo||"";
       S.profile.sameLogo=!!keepP2.sameLogo;S.profile.logo=S.profile.headerLogo;
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.cartNote="";ui.cartTaxRate=null;
@@ -5982,9 +6187,8 @@ document.addEventListener("click",function(e){
   }
   else if(a==="opname-reset"){ui.opnameDraft={};renderOpname();}
   else if(a==="opname-save")saveOpname();
-  else if(a==="upgrade")upgradeSheet();
-  else if(a==="plan-pro-demo"){S.plan="pro";closeSheet();renderAll();
-    toast("Pro aktif.");}
+  else if(a==="upgrade")startProCheckout();
+  else if(a==="pro-check")manualProCheck();
   else if(a==="plan-free"){
     confirmDialog("Ke Free?","Fitur Pro terkunci lagi. Data tetap aman.","Ke Free",function(){
       S.plan="free";renderAll();toast("Paket Free.");
@@ -5996,8 +6200,9 @@ document.addEventListener("click",function(e){
   else if(a==="export-csv-tx")exportCsvTx();
   else if(a==="reset-all"){
     confirmDialog("Reset semua?","Data dihapus. Akun tetap.","Reset",function(){
-      var keepAuth3=S.auth;
-      S=freshState(false);S.auth=keepAuth3;
+      var keepAuth3=S.auth,keepPlan3=S.plan,keepUntil3=S.pro_until,keepStats3=S.stats;
+      S=freshState(false);S.auth=keepAuth3;S.plan=keepPlan3;
+      S.pro_until=keepUntil3;S.stats=keepStats3;
       cloudState.token="";cloudState.expiresAt=0;cloudState.status="";
       ui.cashierName=sessionName();
       ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.customerId="";
