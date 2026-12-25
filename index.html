@@ -1213,7 +1213,7 @@ function syncNativeBanner(){
 /* Statistik tidak dikirim ke mana pun dan tidak ada menunya di Setting.
    Field S.stats versi lama tetap dipertahankan saat data dimuat/backup
    (lihat normalizeState) supaya data lama tidak hilang. */
-var APP_VERSION="1.0.4";
+var APP_VERSION="1.0.5";
 function openSheet(html){if(!authSession&&!pendingRecovery)return;$("sheet").innerHTML=html;$("overlay").classList.add("open");syncNativeBanner();
   $("sheet").scrollTop=0; /* pratinjau struk: logo di atas harus langsung terlihat */
   var f=$("sheet").querySelector("input,select,textarea,button");
@@ -4294,12 +4294,19 @@ function renderProfil(){
   (S.plan==="pro"?'<button type="button" class="btn" data-action="export-csv-tx">'+icon("download")+"CSV Transaksi</button>":"")+
   '<button type="button" class="btn" data-action="storage-persist">'+icon("shield")+"Kunci Penyimpanan</button></div>"+
   '<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">'+cloudBackupHtml();
+  var nativePr=nativePrinter(),prName=printerStatusName();
   var printerBody=
-  '<div class="kv"><span>Status</span><b>'+(printerChar?("Terhubung: "+esc(ui.printerName||"printer")):"Belum terhubung")+"</b></div>"+
+  '<div class="kv"><span>Status</span><b>'+(prName?("Terhubung: "+esc(prName)):"Belum terhubung")+"</b></div>"+
   '<div class="kv"><span>Kertas</span><b>'+esc(p.paper)+' mm</b></div>'+
+  '<p class="muted small mt">'+(nativePr
+    ?"Pair dulu di Pengaturan Bluetooth HP (PIN 0000/1234), lalu Hubungkan di sini."
+    :"Nyalakan printer, lalu Hubungkan dan pilih printer.")+"</p>"+
   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+
   '<button type="button" class="btn primary" data-action="printer-connect">'+icon("bluetooth")+"Hubungkan</button>"+
-  '<button type="button" class="btn" data-action="printer-test">'+icon("printer")+"Tes Cetak</button></div>";
+  '<button type="button" class="btn" data-action="printer-test">'+icon("printer")+"Tes Cetak</button>"+
+  (nativePr&&prName&&typeof nativePr.forgetPrinter==="function"
+    ?'<button type="button" class="btn danger" data-action="printer-forget">'+icon("x")+"Lupakan</button>":"")+
+  "</div>";
   var contohBody=
   '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
   '<button type="button" class="btn" data-action="load-sample">'+icon("refresh")+"Isi Contoh</button>"+
@@ -4313,7 +4320,7 @@ function renderProfil(){
     '<span class="badge grey">'+authUsers().length+"</span>")+
   setGroup("paket","crown","Paket",'<div class="plans">'+planCards()+"</div>")+
   setGroup("printer","bluetooth","Printer",printerBody,
-    printerChar?'<span class="badge">Terhubung</span>':"")+
+    prName?'<span class="badge">Terhubung</span>':"")+
   setGroup("backup","shield","Backup",backupBody)+
   setGroup("contoh","refresh","Data Contoh",contohBody)+
   updateRowHtml()+
@@ -4416,73 +4423,237 @@ function exportCsvTx(){
   toast("CSV transaksi terunduh.");
 }
 
-/* ================= printer bluetooth (ESC/POS) ================= */
+/* ================= printer bluetooth (ESC/POS) =================
+   APK native v1.0.5 menyediakan bridge PosNative untuk printer
+   Bluetooth Classic (SPP) generik, termasuk printer thermal Cina:
+   printEscPos(base64), pairPrinter(), testPrint(), getPrinterName(),
+   forgetPrinter(). Bila bridge itu ada, semua cetak lewat sana.
+   Web Bluetooth (BLE) hanya fallback saat dibuka di Chrome. */
+function nativePrinter(){
+  try{var b=window.PosNative;
+    return (b&&(typeof b.printEscPos==="function"||
+      typeof b.pairPrinter==="function"||
+      typeof b.getPrinterName==="function"))?b:null;
+  }catch(e){return null;}
+}
+function nativePrinterName(){
+  var b=nativePrinter();
+  if(b&&typeof b.getPrinterName==="function"){
+    try{return String(b.getPrinterName()||"").trim();}catch(e){}
+  }
+  return "";
+}
+function printerStatusName(){
+  return nativePrinterName()||
+    (printerChar?(ui.printerName||"Printer Bluetooth"):"");
+}
+/* pairPrinter() native bisa membuka pemilih/pairing yang selesai
+   belakangan; cek ulang nama printer beberapa kali supaya status
+   di Setting berubah sendiri tanpa keluar-masuk menu. */
+var printerRefreshTimers=[];
+function schedulePrinterRefresh(){
+  printerRefreshTimers.forEach(clearTimeout);
+  printerRefreshTimers=[800,2000,4000,8000].map(function(ms){
+    return setTimeout(function(){
+      var name=nativePrinterName();
+      if(name&&name!==ui.printerName){
+        ui.printerName=name;
+        if(ui.view==="profil")renderProfil();
+        toast("Printer terhubung: "+name);
+      }
+    },ms);
+  });
+}
+function buildEscPosBytes(text,withLogo){
+  /* Logo dicetak sebagai raster hitam-putih di atas teks struk. Kalau
+     konversi logo gagal, struk teks tetap dicetak seperti biasa. */
+  var logoPromise=withLogo?escPosLogoBytes():Promise.resolve(null);
+  return logoPromise.then(function(logoBytes){
+    var head=new Uint8Array([0x1b,0x40]); /* ESC @ inisialisasi */
+    var textBytes=new TextEncoder().encode(text+"\n\n\n");
+    var cut=new Uint8Array([0x1d,0x56,0x00]); /* potong kertas */
+    var parts=[head];
+    if(logoBytes)parts.push(logoBytes);
+    parts.push(textBytes);parts.push(cut);
+    var total=parts.reduce(function(a,x){return a+x.length;},0);
+    var bytes=new Uint8Array(total),off=0;
+    parts.forEach(function(x){bytes.set(x,off);off+=x.length;});
+    return bytes;
+  });
+}
+function bytesToBase64(bytes){
+  var bin="";
+  for(var i=0;i<bytes.length;i+=0x8000){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  }
+  return btoa(bin);
+}
+var PRINTER_PAIR_HINT="Pair dulu di Pengaturan Bluetooth HP (PIN 0000/1234), lalu Hubungkan di Setting > Printer.";
+function connectPrinter(){
+  var b=nativePrinter();
+  if(b&&typeof b.pairPrinter==="function"){
+    var result;
+    try{result=b.pairPrinter();}
+    catch(e){toast(PRINTER_PAIR_HINT);return Promise.resolve(false);}
+    return Promise.resolve(result).then(function(v){
+      var name=nativePrinterName();
+      if(name)ui.printerName=name;
+      if(ui.view==="profil")renderProfil();
+      if(v===false&&!name){toast(PRINTER_PAIR_HINT);schedulePrinterRefresh();return false;}
+      if(name)toast("Printer terhubung: "+name);
+      else{toast("Pilih printer…");schedulePrinterRefresh();}
+      return true;
+    }).catch(function(){
+      toast(PRINTER_PAIR_HINT);schedulePrinterRefresh();return false;
+    });
+  }
+  return connectPrinterBle();
+}
+function testPrinter(){
+  var b=nativePrinter();
+  if(b&&typeof b.testPrint==="function"){
+    var result;
+    try{result=b.testPrint();}
+    catch(e){toast(PRINTER_PAIR_HINT);return Promise.resolve(false);}
+    return Promise.resolve(result).then(function(v){
+      if(v===false){toast(PRINTER_PAIR_HINT);schedulePrinterRefresh();return false;}
+      toast("Tes cetak dikirim.");schedulePrinterRefresh();return true;
+    }).catch(function(){
+      toast(PRINTER_PAIR_HINT);schedulePrinterRefresh();return false;
+    });
+  }
+  return printBluetooth((S.profile.store||"POS UMKM")+
+    "\nTes cetak printer\nBerhasil! Printer siap dipakai.\n"+
+    new Date().toLocaleString("id-ID"),true);
+}
+function forgetPrinter(){
+  var b=nativePrinter();
+  if(!b||typeof b.forgetPrinter!=="function")return Promise.resolve(false);
+  var result;
+  try{result=b.forgetPrinter();}
+  catch(e){toast("Gagal melupakan printer.");return Promise.resolve(false);}
+  return Promise.resolve(result).then(function(){
+    ui.printerName="";
+    if(ui.view==="profil")renderProfil();
+    toast("Printer dilupakan.");
+    return true;
+  }).catch(function(){toast("Gagal melupakan printer.");return false;});
+}
+function printBluetooth(text,withLogo){
+  var b=nativePrinter();
+  if(b&&typeof b.printEscPos==="function"){
+    return buildEscPosBytes(text,withLogo).then(function(bytes){
+      return b.printEscPos(bytesToBase64(bytes));
+    }).then(function(v){
+      if(v===false){toast("Cetak gagal. "+PRINTER_PAIR_HINT);return false;}
+      toast("Tercetak.");return true;
+    }).catch(function(){
+      toast("Cetak gagal. "+PRINTER_PAIR_HINT);return false;
+    });
+  }
+  /* Fallback Chrome: Web Bluetooth (BLE). */
+  var send=function(){
+    if(!printerChar)return Promise.resolve(false);
+    var char=printerChar;
+    return buildEscPosBytes(text,withLogo).then(function(bytes){
+      return writeBytesBle(char,bytes);
+    }).then(function(){toast("Tercetak.");return true;})
+      .catch(function(){printerChar=null;toast("Cetak gagal.");return false;});
+  };
+  if(printerChar)return send();
+  return connectPrinterBle().then(function(ok){return ok?send():false;});
+}
+/* Kirim per potong kecil dengan jeda singkat; printer generik yang
+   menolak potongan 100 byte diulang otomatis per 20 byte. */
+function writeBytesBle(char,bytes){
+  var offset=0,size=100;
+  function step(){
+    if(offset>=bytes.length)return Promise.resolve(true);
+    var chunk=bytes.slice(offset,offset+size);
+    var write;
+    try{
+      write=char.properties.writeWithoutResponse
+        ?char.writeValueWithoutResponse(chunk)
+        :char.writeValue(chunk);
+    }catch(e){write=Promise.reject(e);}
+    return Promise.resolve(write).then(function(){
+      offset+=chunk.length;
+      return new Promise(function(r){setTimeout(r,10);}).then(step);
+    }).catch(function(err){
+      if(size>20){size=20;return step();}
+      throw err;
+    });
+  }
+  return step();
+}
+/* Service BLE printer thermal generik (termasuk modul Cina umum). */
 var PRINTER_SERVICES=[
  "000018f0-0000-1000-8000-00805f9b34fb",
  "49535343-fe7d-4ae5-8fa9-9fafd205e455",
- "0000ffe0-0000-1000-8000-00805f9b34fb"
+ "0000ffe0-0000-1000-8000-00805f9b34fb",
+ "0000fff0-0000-1000-8000-00805f9b34fb",
+ "0000ff00-0000-1000-8000-00805f9b34fb",
+ "0000fee7-0000-1000-8000-00805f9b34fb"
 ];
-function connectPrinter(){
+var PRINTER_WRITE_CHARS=[
+ "00002af1-0000-1000-8000-00805f9b34fb",
+ "49535343-8841-43f4-a8d4-ecbe34729bb3",
+ "0000ffe1-0000-1000-8000-00805f9b34fb",
+ "0000fff1-0000-1000-8000-00805f9b34fb",
+ "0000fff2-0000-1000-8000-00805f9b34fb",
+ "0000ff02-0000-1000-8000-00805f9b34fb"
+];
+function connectPrinterBle(){
   if(!navigator.bluetooth){
-    toast("Pakai Chrome Android.");
+    toast("Pakai aplikasi POS UMKM atau Chrome Android.");
     return Promise.resolve(false);
   }
   return navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:PRINTER_SERVICES})
   .then(function(device){
     ui.printerName=device.name||"Printer Bluetooth";
+    device.addEventListener("gattserverdisconnected",function(){
+      printerChar=null;
+      if(ui.view==="profil")renderProfil();
+    });
     return device.gatt.connect();
   }).then(function(server){
-    var chain=Promise.reject(new Error("mulai"));
-    PRINTER_SERVICES.forEach(function(svc){
-      chain=chain.catch(function(){return server.getPrimaryService(svc);});
+    return server.getPrimaryServices().catch(function(){return [];})
+    .then(function(services){
+      if(services.length)return services;
+      var chain=Promise.reject(new Error("mulai"));
+      PRINTER_SERVICES.forEach(function(svc){
+        chain=chain.catch(function(){
+          return server.getPrimaryService(svc).then(function(s){return [s];});
+        });
+      });
+      return chain;
     });
-    return chain;
-  }).then(function(service){return service.getCharacteristics();})
-  .then(function(chars){
-    printerChar=chars.find(function(c){return c.properties.write||c.properties.writeWithoutResponse;});
+  }).then(function(services){
+    return Promise.all(services.map(function(s){
+      return s.getCharacteristics().catch(function(){return [];});
+    }));
+  }).then(function(lists){
+    var chars=[];
+    lists.forEach(function(l){chars=chars.concat(l);});
+    var writable=chars.filter(function(c){
+      return c.properties.write||c.properties.writeWithoutResponse;});
+    printerChar=null;
+    PRINTER_WRITE_CHARS.forEach(function(uuid){
+      if(!printerChar)printerChar=writable.find(function(c){return c.uuid===uuid;})||null;
+    });
+    if(!printerChar)printerChar=
+      writable.find(function(c){return c.properties.writeWithoutResponse;})||
+      writable[0]||null;
     if(!printerChar)throw new Error("karakteristik tulis tidak ditemukan");
     toast("Printer terhubung: "+ui.printerName);
     if(ui.view==="profil")renderProfil();
     return true;
   }).catch(function(err){
+    printerChar=null;
     if(err&&err.name==="NotFoundError")toast("Tidak ada printer dipilih.");
     else toast("Printer gagal terhubung.");
     return false;
   });
-}
-function printBluetooth(text,withLogo){
-  var send=function(){
-    if(!printerChar)return Promise.resolve(false);
-    /* Logo dicetak sebagai raster hitam-putih di atas teks struk. Kalau
-       konversi logo gagal, struk teks tetap dicetak seperti biasa.
-       Catatan: jalur raster ini belum teruji ke printer fisik. */
-    var logoPromise=withLogo?escPosLogoBytes():Promise.resolve(null);
-    return logoPromise.then(function(logoBytes){
-      var head=new Uint8Array([0x1b,0x40]); /* ESC @ inisialisasi */
-      var textBytes=new TextEncoder().encode(text+"\n\n\n");
-      var cut=new Uint8Array([0x1d,0x56,0x00]); /* potong kertas */
-      var parts=[head];
-      if(logoBytes)parts.push(logoBytes);
-      parts.push(textBytes);parts.push(cut);
-      var total=parts.reduce(function(a,x){return a+x.length;},0);
-      var bytes=new Uint8Array(total),off=0;
-      parts.forEach(function(x){bytes.set(x,off);off+=x.length;});
-      var chain=Promise.resolve();
-      for(var i=0;i<bytes.length;i+=100){
-        (function(chunk){
-          chain=chain.then(function(){
-            return printerChar.properties.writeWithoutResponse
-              ?printerChar.writeValueWithoutResponse(chunk)
-              :printerChar.writeValue(chunk);
-          });
-        })(bytes.slice(i,i+100));
-      }
-      return chain.then(function(){toast("Tercetak.");return true;})
-        .catch(function(){printerChar=null;toast("Cetak gagal.");return false;});
-    });
-  };
-  if(printerChar)return send();
-  return connectPrinter().then(function(ok){return ok?send():false;});
 }
 
 /* ================= logo usaha, struk bergambar ================= */
@@ -4644,7 +4815,7 @@ function setSameLogo(on){
    saat push: {versionCode, versionName, apkUrl, notes}. */
 var updateCheck={status:"idle",versionName:"",apkUrl:""};
 function installedVersion(){
-  var code=5,name=APP_VERSION;
+  var code=6,name=APP_VERSION;
   try{var b=window.PosNative;
     if(b&&typeof b.getVersionCode==="function"){
       var c=Number(b.getVersionCode());if(isFinite(c)&&c>0)code=c;}
@@ -5214,9 +5385,8 @@ document.addEventListener("click",function(e){
   else if(a==="reload-latest")reloadLatestVersion();
   else if(a==="check-update")checkUpdate();
   else if(a==="printer-connect")connectPrinter();
-  else if(a==="printer-test"){
-    printBluetooth((S.profile.store||"POS UMKM")+"\nTes cetak printer\nBerhasil! Printer siap dipakai.\n"+new Date().toLocaleString("id-ID"),true);
-  }
+  else if(a==="printer-test")testPrinter();
+  else if(a==="printer-forget")forgetPrinter();
   else if(a==="opname-fill"){
     S.products.forEach(function(p){ui.opnameDraft[p.id]=String(p.stock);});renderOpname();
   }
