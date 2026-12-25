@@ -641,12 +641,13 @@ body.native-banner .cartfab{bottom:calc(82px + var(--safe-b))}
 /* login lokal: Admin & Kasir, Free & Pro */
 body.locked .app,body.locked .bottomnav{display:none!important}
 #authGate{position:fixed;inset:0;z-index:85;display:none;overflow:auto;background:var(--bg);
-  padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.locked #authGate{display:grid;place-items:center}
-.auth-card{width:min(100%,398px);background:var(--surface);border:1px solid var(--line);
-  border-radius:24px;padding:26px 22px;box-shadow:var(--shadow)}
-.auth-head{text-align:center;margin-bottom:20px}
-.auth-logo{width:64px;height:64px;border-radius:18px;overflow:hidden;margin:0 auto 12px;
+  padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.locked #authGate{display:grid;place-items:start center}
+.auth-card{width:min(100%,398px);margin:auto 0;background:var(--surface);border:1px solid var(--line);
+  border-radius:24px;padding:20px 22px;box-shadow:var(--shadow)}
+.auth-card label.f{margin-bottom:10px}
+.auth-head{text-align:center;margin-bottom:12px}
+.auth-logo{width:52px;height:52px;border-radius:15px;overflow:hidden;margin:0 auto 8px;
   background:var(--brand);display:grid;place-items:center}
 .auth-logo.custom{background:#fff;border:1px solid var(--line);padding:5px}
 .auth-logo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -661,6 +662,11 @@ body.locked #authGate{display:grid;place-items:center}
   padding:10px 12px;font-weight:700;font-size:13.5px;margin-bottom:14px;text-align:center}
 .auth-link{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--brand);
   font-weight:800;padding:8px 12px}
+.auth-alt{display:grid;gap:8px;margin-top:12px}
+.auth-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;font-weight:700}
+.auth-or::before,.auth-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.auth-alt .btn{min-height:50px}
+.auth-note{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600}
 .auth-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;
   font-weight:900;letter-spacing:.08em;text-align:center;background:var(--surface2);
   border:1.5px dashed var(--brand);border-radius:14px;padding:16px 8px;margin:14px 0;user-select:all;overflow-wrap:anywhere}
@@ -755,7 +761,9 @@ var ICONS={
  chevR:'<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
  power:'<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
- activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'
+ activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+ fingerprint:'<path d="M12 11a3 3 0 0 1 3 3c0 2.2-.4 4.2-1 6"/><path d="M9 14c0 2.8-.3 4.8-1 7"/><path d="M6.3 8.6A6 6 0 0 1 18 12c0 1.9-.2 3.8-.6 5.6"/><path d="M5 12a7 7 0 0 1 1.2-4"/><path d="M12 8a4 4 0 0 1 4 4"/>'
 };
 function icon(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+"</svg>";}
 
@@ -1213,12 +1221,13 @@ function syncNativeBanner(){
 /* Statistik tidak dikirim ke mana pun dan tidak ada menunya di Setting.
    Field S.stats versi lama tetap dipertahankan saat data dimuat/backup
    (lihat normalizeState) supaya data lama tidak hilang. */
-var APP_VERSION="1.0.5";
+var APP_VERSION="1.0.6";
 function openSheet(html){if(!authSession&&!pendingRecovery)return;$("sheet").innerHTML=html;$("overlay").classList.add("open");syncNativeBanner();
   $("sheet").scrollTop=0; /* pratinjau struk: logo di atas harus langsung terlihat */
   var f=$("sheet").querySelector("input,select,textarea,button");
   if(f){try{f.focus({preventScroll:true});}catch(e){f.focus();}}}
-function closeSheet(){shownRecoveryCode="";if(typeof stopScanner==="function")stopScanner();
+function closeSheet(){shownRecoveryCode="";pendingBiometricOffer=null;
+  if(typeof stopScanner==="function")stopScanner();
   $("overlay").classList.remove("open");$("sheet").innerHTML="";syncNativeBanner();}
 var confirmCb=null;
 function confirmDialog(title,msg,btnLabel,cb){
@@ -1704,7 +1713,7 @@ function adInfoSheet(){
   '<a class="btn primary" href="'+SPONSOR.url+'" target="_blank" rel="noopener noreferrer">'+
   esc(SPONSOR.cta)+"</a></div>");
 }
-/* ================= login username + password =================
+/* ================= login: password, Gmail, sidik jari =================
    Free & Pro sama-sama wajib login. Akun tersimpan di S.auth (ikut
    backup, password hanya hash+salt PBKDF2). Sesi hanya di memori:
    reload / buka lagi selalu kembali ke layar Login, sesi tidak ikut
@@ -1712,7 +1721,25 @@ function adInfoSheet(){
    Kasir + Riwayat/struk + tambah pelanggan saat transaksi.
    Kode pemulihan per akun Admin: hash-nya tersimpan, teks aslinya
    terenkripsi dengan password Admin itu, jadi hanya bisa dilihat
-   lagi setelah password benar (Setting > Pengguna). */
+   lagi setelah password benar (Setting > Pengguna).
+   Gmail + sidik jari lewat bridge APK native v1.0.6 (PosNative):
+   googleLogin() -> event "pos-google", sidik jari -> event
+   "pos-biometric". Di web biasa bridge tidak ada, tombol Gmail
+   tampil nonaktif ("Login Gmail belum aktif"), tidak dipalsukan.
+   Daftar Admin pakai Gmail hanya saat belum ada akun sama sekali;
+   toko yang sudah punya Admin wajib menghubungkan Gmail dari
+   Setting > Pengguna setelah login password, supaya Gmail orang
+   lain tidak bisa mengambil alih data toko. Event pos-google
+   hanya diterima sesaat setelah tombol Gmail ditekan, dan
+   idToken-nya diverifikasi di sini (tanda tangan RS256 ke JWKS
+   Google, issuer, expiry, sub, email terverifikasi; audience
+   dicek bila GOOGLE_CLIENT_ID terisi) sebelum sesi dibuat.
+   idToken tidak disimpan. Verifikasi idToken di server tetap
+   wajib sebelum Gmail dipakai untuk cloud / multi-HP.
+   Sidik jari: native menyimpan kredensial di penyimpanan aman HP
+   dan mengembalikannya setelah sidik jari cocok; kredensial itu
+   tetap diverifikasi lokal (hash + jeda salah) seperti login
+   password biasa, tidak ada jalan pintas melewati verifikasi. */
 var GOOGLE_CLIENT_ID=""; /* isi Client ID OAuth Web Google Cloud untuk Backup Cloud Pro */
 var AUTH_ITER=120000;
 var authSession=null; /* {userId,role,name,username} — memori saja */
@@ -1720,6 +1747,12 @@ var authUi={screen:"",error:"",busy:false};
 var pendingRecovery=null; /* {code,userId,after} kode yang sedang ditampilkan sekali */
 var pendingReset=null; /* {userId,code} setelah kode pemulihan benar */
 var shownRecoveryCode=""; /* kode yang sedang tampil di Setting */
+var pendingGoogle=null; /* {id,email,name} daftar Admin pertama pakai Gmail */
+var pendingGoogleIntent=""; /* login | connect */
+var pendingGoogleAt=0;
+var googleJwksCache=null;
+var pendingBiometricOffer=null; /* {userId,username,password} memori saja */
+var lastNativeAuthSig="";
 var cloudState={token:"",expiresAt:0,busy:false,status:""};
 
 function authUsers(){return (S&&S.auth&&Array.isArray(S.auth.users))?S.auth.users:[];}
@@ -1736,6 +1769,85 @@ function isKasir(){return !!authSession&&authSession.role==="kasir";}
 function sessionName(){return authSession?authSession.name:"";}
 function validUsername(v){return /^[A-Za-z0-9._-]{3,20}$/.test(String(v||"").trim());}
 function validPassword(v){return String(v||"").length>=6&&String(v||"").length<=64;}
+function normEmail(v){return String(v||"").trim().toLowerCase();}
+function validEmail(v){
+  var s=normEmail(v);
+  return s.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+}
+function findUserByGoogle(email,id){
+  email=normEmail(email);id=String(id||"").trim();
+  return authUsers().find(function(u){
+    return (id&&u.googleId&&u.googleId===id)||(email&&u.googleEmail===email);
+  })||null;
+}
+function suggestUsername(email){
+  var base=normEmail(email).split("@")[0].replace(/[^a-z0-9._-]/g,"")
+    .replace(/^[._-]+|[._-]+$/g,"").slice(0,20);
+  if(base.length<3)base=(base+"admin").slice(0,20);
+  var cand=base,i=2;
+  while(findUserByUsername(cand)){
+    var suffix=String(i++);
+    cand=base.slice(0,20-suffix.length)+suffix;
+  }
+  return cand;
+}
+
+/* --- bridge native APK v1.0.6: Gmail + sidik jari --- */
+function posNative(){try{return window.PosNative||null;}catch(e){return null;}}
+function nativeBool(v){return v===true||v==="true"||v===1||v==="1";}
+function googleLoginAvailable(){
+  var b=posNative();
+  if(!b||typeof b.googleLogin!=="function")return false;
+  try{
+    var v=b.googleLoginAvailable;
+    if(typeof v==="function")v=v.call(b);
+    if(v===undefined||v===null)return true;
+    return nativeBool(v);
+  }catch(e){return false;}
+}
+function biometricStatus(){
+  var b=posNative();
+  if(!b||typeof b.biometricStatus!=="function")return "unavailable";
+  try{return String(b.biometricStatus()||"unavailable");}catch(e){return "unavailable";}
+}
+function hasBiometricAccount(){
+  var b=posNative();
+  if(!b||typeof b.hasBiometricAccount!=="function")return false;
+  try{return nativeBool(b.hasBiometricAccount());}catch(e){return false;}
+}
+function biometricLoginAvailable(){
+  return biometricStatus()==="available"&&hasBiometricAccount();
+}
+function nativeAuthSignature(){
+  return [googleLoginAvailable(),biometricStatus(),hasBiometricAccount()].join("|");
+}
+/* Penolakan tawaran sidik jari diingat per HP ini saja (bukan ikut
+   backup): di HP lain tawaran muncul lagi. Aktifkan manual tetap
+   bisa dari Setting > Pengguna. */
+var BIO_DECLINED_KEY="pos-umkm-biometric-declined-v1";
+function biometricDeclinedList(){
+  try{
+    var a=JSON.parse(localStorage.getItem(BIO_DECLINED_KEY)||"[]");
+    return Array.isArray(a)?a:[];
+  }catch(e){return [];}
+}
+function biometricDeclined(username){
+  return biometricDeclinedList().indexOf(String(username||"").toLowerCase())>=0;
+}
+function markBiometricDeclined(username){
+  try{
+    var a=biometricDeclinedList(),k=String(username||"").toLowerCase();
+    if(k&&a.indexOf(k)<0)a.push(k);
+    localStorage.setItem(BIO_DECLINED_KEY,JSON.stringify(a.slice(-20)));
+  }catch(e){/* abaikan */}
+}
+function clearBiometricDeclined(username){
+  try{
+    var k=String(username||"").toLowerCase();
+    var a=biometricDeclinedList().filter(function(x){return x!==k;});
+    localStorage.setItem(BIO_DECLINED_KEY,JSON.stringify(a));
+  }catch(e){/* abaikan */}
+}
 
 /* --- validasi akun dari backup / penyimpanan (tidak dipercaya) --- */
 function cleanCred(c){
@@ -1761,7 +1873,7 @@ function cleanRecovery(r){
 }
 function normalizeAuth(raw){
   if(!raw||typeof raw!=="object"||!Array.isArray(raw.users))return null;
-  var seen={},users=[];
+  var seen={},seenGoogle={},users=[];
   raw.users.slice(0,50).forEach(function(u){
     if(!u||typeof u!=="object")return;
     var username=strField(u.username).trim();
@@ -1771,8 +1883,18 @@ function normalizeAuth(raw){
     if(seen[key])return;seen[key]=1;
     var id=cleanId(u.id)||uid("usr");
     var role=u.role==="admin"?"admin":"kasir";
+    /* Gmail terhubung: hanya email + id akun Google, tanpa token.
+       Satu Gmail hanya boleh terhubung ke satu akun lokal. */
+    var googleEmail=validEmail(u.googleEmail)?normEmail(u.googleEmail):"";
+    var googleId=/^[A-Za-z0-9_-]{1,255}$/.test(strField(u.googleId).trim())
+      ?strField(u.googleId).trim():"";
+    if(googleEmail&&seenGoogle["e:"+googleEmail])googleEmail="";
+    else if(googleEmail)seenGoogle["e:"+googleEmail]=1;
+    if(googleId&&seenGoogle["i:"+googleId])googleId="";
+    else if(googleId)seenGoogle["i:"+googleId]=1;
     users.push({id:id,name:strField(u.name).trim().slice(0,60)||username,
       username:username,role:role,active:u.active!==false,cred:cred,
+      googleEmail:googleEmail,googleId:googleId,
       recovery:role==="admin"?cleanRecovery(u.recovery):null});
   });
   if(!users.some(function(u){return u.role==="admin";}))return null;
@@ -2025,19 +2147,34 @@ function authSubmitHtml(label){
   return '<button type="submit" class="btn primary block" id="authSubmit"'+
     (disabled?" disabled":"")+">"+icon("lock")+(authUi.busy?"Memproses…":esc(label))+"</button>";
 }
+function authAltHtml(googleLabel,showBiometric){
+  var gAvail=googleLoginAvailable();
+  var html='<div class="auth-alt"><div class="auth-or">atau</div>'+
+  '<button type="button" class="btn block" data-action="auth-google"'+
+    (gAvail&&!authUi.busy?"":" disabled")+">"+icon("mail")+esc(googleLabel)+"</button>";
+  if(!gAvail)html+='<p class="auth-note">Login Gmail belum aktif</p>';
+  if(showBiometric&&biometricLoginAvailable())
+    html+='<button type="button" class="btn block" data-action="auth-biometric"'+
+      (authUi.busy?" disabled":"")+">"+icon("fingerprint")+"Login Sidik Jari</button>";
+  return html+"</div>";
+}
 function renderAuthGate(){
   var gate=$("authGate");if(!gate)return;
   document.body.classList.add("locked");
   syncNativeBanner();
   var screen=authUi.screen;
-  if(!authUsers().length)screen="setup";
-  else if(screen==="setup")screen="login";
+  if(!authUsers().length){
+    if(screen!=="google-register"&&screen!=="recovery")screen="setup";
+  }
+  else if(screen==="setup"||screen==="google-register")screen="login";
   if(!screen)screen="login";
   authUi.screen=screen;
-  /* jaga isian saat data IndexedDB menyusul */
+  /* jaga isian saat data IndexedDB menyusul / bridge native telat masuk */
   var saved={};
   gate.querySelectorAll("input[id]").forEach(function(inp){
     if(inp.type!=="checkbox")saved[inp.id]=inp.value;});
+  var activeId=(document.activeElement&&gate.contains(document.activeElement))
+    ?document.activeElement.id:"";
   var html="";
   if(screen==="setup"){
     var prefill=(S.profile.owner||S.profile.cashier||"").trim();
@@ -2050,7 +2187,22 @@ function renderAuthGate(){
     passFieldHtml("authPassword","Password","new-password")+
     passFieldHtml("authPassword2","Ulangi password","new-password")+
     '<p class="muted small mb">Password min. 6 karakter.</p>'+
-    authSubmitHtml("Simpan")+"</form>";
+    authSubmitHtml("Simpan")+"</form>"+
+    authAltHtml("Daftar Gmail",false);
+  }else if(screen==="google-register"&&pendingGoogle){
+    html=authHeadHtml("Daftar Admin","")+
+    '<form id="authGoogleForm">'+authErrorHtml()+
+    '<div class="cashier-static">'+icon("mail")+"<div>"+esc(pendingGoogle.email)+"</div></div>"+
+    '<label class="f">Nama<input class="input" id="authName" required autocomplete="name" value="'+
+      esc(pendingGoogle.name)+'" aria-label="Nama"></label>'+
+    '<label class="f">Username<input class="input" id="authUsername" required autocomplete="username" '+
+      'autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Username" value="'+
+      esc(suggestUsername(pendingGoogle.email))+'"></label>'+
+    passFieldHtml("authPassword","Password","new-password")+
+    passFieldHtml("authPassword2","Ulangi password","new-password")+
+    '<p class="muted small mb">Password cadangan, min. 6 karakter.</p>'+
+    authSubmitHtml("Daftar")+
+    '<button type="button" class="auth-link" data-action="auth-back">Kembali</button></form>';
   }else if(screen==="recovery"&&pendingRecovery){
     html=authHeadHtml("Kode Pemulihan","Simpan kode ini")+
     authErrorHtml()+
@@ -2086,20 +2238,26 @@ function renderAuthGate(){
       'autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Username"></label>'+
     passFieldHtml("authPassword","Password","current-password")+
     authSubmitHtml("Masuk")+
-    '<button type="button" class="auth-link" data-action="auth-forgot">Lupa password?</button></form>';
+    '<button type="button" class="auth-link" data-action="auth-forgot">Lupa password?</button></form>'+
+    authAltHtml("Login Gmail",true);
   }
   gate.innerHTML='<div class="auth-card">'+html+"</div>";
   Object.keys(saved).forEach(function(id){
     var inp=$(id);if(inp&&!inp.value)inp.value=saved[id];});
+  lastNativeAuthSig=nativeAuthSignature();
   var first=gate.querySelector("input:not([type=checkbox])");
-  if(first&&screen!=="recovery"){try{first.focus({preventScroll:true});}catch(e){}}
+  var focusEl=(activeId&&$(activeId))||first;
+  if(focusEl&&screen!=="recovery"){try{focusEl.focus({preventScroll:true});}catch(e){}}
 }
 setInterval(function(){
   if(authSession)return;
   var remain=authLockRemaining(),sec=$("authLockSec"),btn=$("authSubmit");
   if(sec)sec.textContent=remain;
   if(btn&&!authUi.busy)btn.disabled=remain>0;
-  if(remain===0&&sec){authUi.error="";renderAuthGate();}
+  if(remain===0&&sec){authUi.error="";renderAuthGate();return;}
+  /* bridge native bisa masuk belakangan: tombol Gmail/sidik jari
+     menyesuaikan sendiri tanpa mengganggu isian */
+  if(!authUi.busy&&nativeAuthSignature()!==lastNativeAuthSig)renderAuthGate();
 },500);
 
 function authFail(msg){
@@ -2109,6 +2267,7 @@ function startSession(user){
   authSession={userId:user.id,role:user.role,name:user.name,username:user.username};
   authUi={screen:"",error:"",busy:false};
   pendingRecovery=null;pendingReset=null;
+  pendingGoogle=null;pendingGoogleIntent="";pendingGoogleAt=0;pendingBiometricOffer=null;
   ui.cashierName=user.name;
   document.body.classList.remove("locked");
   $("authGate").innerHTML="";
@@ -2129,6 +2288,7 @@ function logout(){
   ui.riwayatQ="";ui.returQ="";ui.kasirTab="kasir";
   authUi={screen:"login",error:"",busy:false};
   pendingRecovery=null;pendingReset=null;shownRecoveryCode="";
+  pendingGoogle=null;pendingGoogleIntent="";pendingGoogleAt=0;pendingBiometricOffer=null;
   scheduleSave();
   renderAuthGate();
   syncNativeBanner();
@@ -2156,7 +2316,7 @@ function authSetupSubmit(){
   makeCred("pass:"+password).then(function(cred){
     return makeRecovery(password).then(function(rec){
       var user={id:uid("usr"),name:name,username:username,role:"admin",
-        active:true,cred:cred,recovery:rec.recovery};
+        active:true,cred:cred,googleEmail:"",googleId:"",recovery:rec.recovery};
       S.auth={users:[user],lock:{fails:0,until:0},
         createdAt:Date.now(),updatedAt:Date.now()};
       markDirtySave();
@@ -2166,28 +2326,47 @@ function authSetupSubmit(){
     });
   }).catch(function(){authFail("Gagal. Coba lagi.");});
 }
-function authLoginSubmit(){
+/* Satu jalur verifikasi untuk login password & sidik jari.
+   source: "password" | "biometric". */
+function doPasswordLogin(username,password,source){
   if(authUi.busy)return;
-  if(authLockRemaining()>0){renderAuthGate();return;}
-  var username=$("authUsername").value.trim(),password=$("authPassword").value;
+  if(authLockRemaining()>0){if(!authSession)renderAuthGate();return;}
+  username=String(username||"").trim();
+  password=String(password||"");
   var user=findUserByUsername(username);
-  authUi.busy=true;authUi.error="";renderAuthGate();
-  $("authUsername").value=username;
+  authUi.busy=true;authUi.error="";
+  if(!authSession){
+    renderAuthGate();
+    var u0=$("authUsername");if(u0)u0.value=username;
+  }
   var check=user&&user.active?verifyCred("pass:"+password,user.cred)
     :pbkdf2Bytes("pass:"+password,randomBytes(16),AUTH_ITER).then(function(){return false;});
   check.then(function(ok){
     authUi.busy=false;
     if(!ok||!user||!user.active){
       var wait=recordAuthFail();
-      authUi.error=wait?"":"Username / password salah.";
-      renderAuthGate();
-      var u=$("authUsername");if(u)u.value=username;
-      var pw=$("authPassword");if(pw){pw.value="";pw.focus();}
+      authUi.error=wait?"":(source==="biometric"
+        ?"Sidik jari gagal. Pakai password.":"Username / password salah.");
+      if(!authSession){
+        renderAuthGate();
+        var u=$("authUsername");if(u)u.value=username;
+        var pw=$("authPassword");
+        if(pw){pw.value="";if(source!=="biometric")pw.focus();}
+      }
       return;
     }
     resetAuthFails();
     startSession(user);
-  }).catch(function(){authFail("Gagal. Coba lagi.");});
+    if(source==="password")maybeOfferBiometric(user,password);
+  }).catch(function(){
+    if(authSession){authUi.busy=false;toast("Gagal. Coba lagi.");}
+    else authFail("Gagal. Coba lagi.");
+  });
+}
+function authLoginSubmit(){
+  if(authUi.busy)return;
+  if(authLockRemaining()>0){renderAuthGate();return;}
+  doPasswordLogin($("authUsername").value,$("authPassword").value,"password");
 }
 function authForgotSubmit(){
   if(authUi.busy)return;
@@ -2239,13 +2418,322 @@ function authResetSubmit(){
   }).catch(function(){authFail("Gagal. Coba lagi.");});
 }
 
+/* --- Gmail + sidik jari (bridge native) --- */
+function authGoogleRegisterSubmit(){
+  if(authUi.busy||!pendingGoogle||authUsers().length)return;
+  var name=$("authName").value.trim(),username=$("authUsername").value.trim();
+  var password=$("authPassword").value,password2=$("authPassword2").value;
+  if(!name)return authFail("Isi nama.");
+  if(!validUsername(username))return authFail("Username 3–20 karakter: huruf, angka, . _ -");
+  if(!validPassword(password))return authFail("Password min. 6 karakter.");
+  if(password!==password2)return authFail("Password tidak sama.");
+  var google=pendingGoogle;
+  authUi.busy=true;authUi.error="";renderAuthGate();
+  $("authName").value=name;$("authUsername").value=username;
+  makeCred("pass:"+password).then(function(cred){
+    return makeRecovery(password).then(function(rec){
+      var user={id:uid("usr"),name:name,username:username,role:"admin",
+        active:true,cred:cred,googleEmail:google.email,googleId:google.id,
+        recovery:rec.recovery};
+      S.auth={users:[user],lock:{fails:0,until:0},
+        createdAt:Date.now(),updatedAt:Date.now()};
+      if(!S.profile.email)S.profile.email=google.email;
+      if(!S.profile.owner)S.profile.owner=name;
+      markDirtySave();
+      pendingGoogle=null;
+      authUi.busy=false;authUi.screen="recovery";
+      pendingRecovery={code:rec.code,userId:user.id,after:"session"};
+      renderAuthGate();
+    });
+  }).catch(function(){authFail("Gagal. Coba lagi.");});
+}
+function startGoogleLogin(intent){
+  if(authUi.busy)return;
+  if(!googleLoginAvailable()){
+    if(authSession)toast("Login Gmail belum aktif.");
+    else{authUi.error="Login Gmail belum aktif";renderAuthGate();}
+    return;
+  }
+  pendingGoogleIntent=intent||(authSession?"connect":"login");
+  pendingGoogleAt=Date.now();
+  try{posNative().googleLogin();}
+  catch(e){
+    pendingGoogleIntent="";pendingGoogleAt=0;
+    if(authSession)toast("Login Gmail gagal.");
+    else{authUi.error="Login Gmail gagal.";renderAuthGate();}
+  }
+}
+/* Verifikasi idToken Google: tanda tangan RS256 terhadap JWKS
+   resmi Google + issuer/expiry/sub/email. Audience dicek terhadap
+   GOOGLE_CLIENT_ID bila terisi. Token tidak pernah disimpan. */
+function b64UrlToBytes(s){
+  s=String(s||"").replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4)s+="=";
+  return b64ToBytes(s);
+}
+function googleJwks(){
+  if(googleJwksCache&&Date.now()<googleJwksCache.expiresAt)
+    return Promise.resolve(googleJwksCache.keys);
+  return fetch("https://www.googleapis.com/oauth2/v3/certs",{cache:"no-store"})
+  .then(function(r){
+    if(!r.ok)throw new Error("jwks");
+    return r.json();
+  }).then(function(data){
+    var keys=(data&&Array.isArray(data.keys))?data.keys:[];
+    googleJwksCache={keys:keys,expiresAt:Date.now()+3600000};
+    return keys;
+  });
+}
+function verifyGoogleIdToken(token,email,id){
+  var subtle=subtleCrypto();
+  if(!subtle||!window.fetch)return Promise.resolve(false);
+  var parts=String(token||"").split(".");
+  if(parts.length!==3)return Promise.resolve(false);
+  var header,payload;
+  try{
+    header=JSON.parse(bytesToUtf8(b64UrlToBytes(parts[0])));
+    payload=JSON.parse(bytesToUtf8(b64UrlToBytes(parts[1])));
+  }catch(e){return Promise.resolve(false);}
+  var now=Math.floor(Date.now()/1000);
+  if(header.alg!=="RS256"||!header.kid)return Promise.resolve(false);
+  if(payload.iss!=="accounts.google.com"&&
+     payload.iss!=="https://accounts.google.com")return Promise.resolve(false);
+  if(!payload.exp||payload.exp<=now)return Promise.resolve(false);
+  if(payload.iat&&payload.iat>now+300)return Promise.resolve(false);
+  if(!payload.aud)return Promise.resolve(false);
+  var expectedAud=GOOGLE_CLIENT_ID;
+  if(!expectedAud){
+    /* APK native boleh menyediakan audience yang diharapkan */
+    try{
+      var b=posNative();
+      var av=b&&(b.googleClientId||b.googleAudience);
+      if(typeof av==="function")av=av.call(b);
+      if(!av&&b&&typeof b.getGoogleClientId==="function")
+        av=b.getGoogleClientId();
+      if(av)expectedAud=String(av);
+    }catch(e){/* abaikan */}
+  }
+  if(expectedAud&&payload.aud!==expectedAud)
+    return Promise.resolve(false);
+  if(String(payload.sub||"")!==String(id||""))return Promise.resolve(false);
+  if(normEmail(payload.email)!==normEmail(email))return Promise.resolve(false);
+  if(payload.email_verified!==true&&payload.email_verified!=="true")
+    return Promise.resolve(false);
+  return googleJwks().then(function(keys){
+    var jwk=keys.find(function(k){return k.kid===header.kid;});
+    if(!jwk)return false;
+    return subtle.importKey("jwk",
+      {kty:jwk.kty,n:jwk.n,e:jwk.e,alg:"RS256",ext:true},
+      {name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"])
+    .then(function(key){
+      return subtle.verify({name:"RSASSA-PKCS1-v1_5"},key,
+        b64UrlToBytes(parts[2]),utf8Bytes(parts[0]+"."+parts[1]));
+    });
+  }).catch(function(){return false;});
+}
+function connectGoogleToSession(email,id){
+  if(!isAdmin()){toast("Khusus Admin.");return;}
+  var me=findUser(authSession.userId);
+  if(!me)return;
+  var other=findUserByGoogle(email,id);
+  if(other&&other.id!==me.id){toast("Gmail sudah dipakai akun lain.");return;}
+  me.googleEmail=email;
+  if(id)me.googleId=id;
+  if(S.auth)S.auth.updatedAt=Date.now();
+  markDirtySave();
+  if(ui.view==="profil")renderProfil();
+  toast("Gmail terhubung.");
+}
+function disconnectGmail(){
+  if(!isAdmin())return;
+  var me=findUser(authSession.userId);
+  if(!me||!me.googleEmail)return;
+  me.googleEmail="";me.googleId="";
+  if(S.auth)S.auth.updatedAt=Date.now();
+  markDirtySave();
+  if(ui.view==="profil")renderProfil();
+  toast("Gmail diputuskan.");
+}
+function handleGoogleEvent(detail){
+  /* Hanya event yang menjawab klik tombol Gmail (maks. 3 menit)
+     yang diterima; event pos-google lain diabaikan. */
+  var intent=pendingGoogleIntent;
+  var fresh=pendingGoogleAt&&Date.now()-pendingGoogleAt<=180000;
+  pendingGoogleIntent="";pendingGoogleAt=0;
+  if(!intent||!fresh)return;
+  var sessionUserId=authSession?authSession.userId:"";
+  function fail(msg){
+    authUi.busy=false;
+    if(authSession)toast(msg);
+    else{authUi.error=msg;renderAuthGate();}
+  }
+  if(!detail||detail.ok!==true){fail("Login Gmail gagal.");return;}
+  var email=normEmail(detail.email);
+  var id=String(detail.id||"").trim();
+  var name=String(detail.name||"").trim().slice(0,60);
+  var idToken=String(detail.idToken||"");
+  if(!validEmail(email)||!id||!idToken){fail("Login Gmail gagal.");return;}
+  if(!authSession){authUi.busy=true;authUi.error="";renderAuthGate();}
+  else toast("Memproses…");
+  verifyGoogleIdToken(idToken,email,id).then(function(valid){
+    authUi.busy=false;
+    if(!valid){fail("Login Gmail gagal.");return;}
+    /* sesi tidak boleh berubah selama verifikasi */
+    if(intent==="connect"){
+      if(!authSession||authSession.userId!==sessionUserId){
+        fail("Login Gmail gagal.");return;
+      }
+      connectGoogleToSession(email,id);
+      return;
+    }
+    if(authSession){fail("Login Gmail gagal.");return;}
+    var user=findUserByGoogle(email,id);
+    if(user){
+      if(!user.active){
+        authUi.error="Akun nonaktif.";renderAuthGate();return;
+      }
+      if(!user.googleEmail)user.googleEmail=email;
+      if(!user.googleId)user.googleId=id;
+      if(S.auth)S.auth.updatedAt=Date.now();
+      markDirtySave();
+      resetAuthFails();
+      startSession(user);
+      return;
+    }
+    if(!authUsers().length){
+      pendingGoogle={id:id,email:email,name:name};
+      authUi={screen:"google-register",error:"",busy:false};
+      renderAuthGate();
+      return;
+    }
+    /* Sudah ada Admin: Gmail baru tidak boleh jadi Admin sendiri.
+       Hubungkan dulu dari Setting > Pengguna setelah login. */
+    authUi.error="Gmail belum terhubung. Hubungkan di Setting > Pengguna.";
+    renderAuthGate();
+  }).catch(function(){fail("Login Gmail gagal.");});
+}
+function enableBiometricNative(username,password){
+  var b=posNative();
+  if(!b||typeof b.enableBiometric!=="function"){
+    toast("Sidik jari belum aktif.");return false;
+  }
+  try{
+    b.enableBiometric(username,password);
+    toast("Memproses…");
+    return true;
+  }catch(e){toast("Sidik jari gagal.");return false;}
+}
+function maybeOfferBiometric(user,password){
+  var b=posNative();
+  if(!b||typeof b.enableBiometric!=="function")return;
+  if(biometricStatus()!=="available"||hasBiometricAccount())return;
+  if(biometricDeclined(user.username))return;
+  pendingBiometricOffer={userId:user.id,username:user.username,password:password};
+  openSheet("<h2>Sidik Jari</h2>"+
+  '<p class="sub">Login berikutnya pakai sidik jari?</p>'+
+  '<div class="actions"><button type="button" class="btn" data-action="biometric-offer-no">Nanti</button>'+
+  '<button type="button" class="btn primary" data-action="biometric-offer-yes">'+
+    icon("fingerprint")+"Aktifkan</button></div>");
+}
+function acceptBiometricOffer(){
+  var offer=pendingBiometricOffer;
+  pendingBiometricOffer=null;
+  closeSheet();
+  if(offer)enableBiometricNative(offer.username,offer.password);
+}
+function declineBiometricOffer(){
+  var offer=pendingBiometricOffer;
+  pendingBiometricOffer=null;
+  if(offer)markBiometricDeclined(offer.username);
+  closeSheet();
+}
+function startBiometricLogin(){
+  if(authUi.busy)return;
+  if(!biometricLoginAvailable()){
+    authUi.error="Sidik jari belum aktif.";renderAuthGate();return;
+  }
+  var b=posNative(),fn=null;
+  ["biometricLogin","loginBiometric","authenticateBiometric",
+   "promptBiometric","biometricAuthenticate"].forEach(function(n){
+    if(!fn&&b&&typeof b[n]==="function")fn=b[n];
+  });
+  if(!fn){authUi.error="Sidik jari belum aktif.";renderAuthGate();return;}
+  try{fn.call(b);}
+  catch(e){authUi.error="Sidik jari gagal. Pakai password.";renderAuthGate();}
+}
+function handleBiometricEvent(detail){
+  if(!detail)return;
+  var action=String(detail.action||"").toLowerCase();
+  var isEnable=action.indexOf("enabl")>=0;
+  var isDisable=action.indexOf("disabl")>=0;
+  if(detail.ok!==true){
+    if(isEnable||isDisable){
+      toast("Sidik jari gagal.");
+      if(authSession&&ui.view==="profil")renderProfil();
+      return;
+    }
+    if(!authSession){
+      authUi.busy=false;
+      authUi.error="Sidik jari gagal. Pakai password.";
+      renderAuthGate();
+    }
+    return;
+  }
+  if(isEnable){
+    clearBiometricDeclined(detail.username||(authSession?authSession.username:""));
+    toast("Sidik jari aktif.");
+    if(authSession&&ui.view==="profil")renderProfil();
+    if(!authSession)renderAuthGate();
+    return;
+  }
+  if(isDisable){
+    toast("Sidik jari mati.");
+    if(authSession&&ui.view==="profil")renderProfil();
+    if(!authSession)renderAuthGate();
+    return;
+  }
+  /* Login: kredensial dari penyimpanan aman native tetap
+     diverifikasi lokal seperti login password biasa. */
+  if(authSession)return;
+  var username=String(detail.username||"").trim();
+  var password=String(detail.password||"");
+  if(!username||!password){
+    authUi.error="Sidik jari gagal. Pakai password.";
+    renderAuthGate();
+    return;
+  }
+  doPasswordLogin(username,password,"biometric");
+}
+function nativeEventDetail(e){
+  var d=e&&e.detail;
+  if(typeof d==="string"){
+    try{d=JSON.parse(d);}catch(err){return null;}
+  }
+  return d&&typeof d==="object"?d:null;
+}
+function onPosGoogle(e){
+  if(e.__posHandled)return;
+  e.__posHandled=true;
+  handleGoogleEvent(nativeEventDetail(e));
+}
+function onPosBiometric(e){
+  if(e.__posHandled)return;
+  e.__posHandled=true;
+  handleBiometricEvent(nativeEventDetail(e));
+}
+window.addEventListener("pos-google",onPosGoogle);
+document.addEventListener("pos-google",onPosGoogle);
+window.addEventListener("pos-biometric",onPosBiometric);
+document.addEventListener("pos-biometric",onPosBiometric);
+
 /* --- Setting > Pengguna (Admin saja) --- */
 function usersSettingsHtml(){
   var rows=authUsers().map(function(u){
     var self=authSession&&u.id===authSession.userId;
     return '<div class="row"><div class="avatar">'+esc(u.name.charAt(0).toUpperCase())+"</div>"+
     '<div class="grow"><b>'+esc(u.name)+(self?" (saya)":"")+"</b>"+
-    '<span class="muted small">@'+esc(u.username)+"</span></div>"+
+    '<span class="muted small">@'+esc(u.username)+
+      (u.googleEmail?" · "+esc(u.googleEmail):"")+"</span></div>"+
     '<span class="badge'+(u.role==="admin"?" pro":" grey")+'">'+
       (u.role==="admin"?"Admin":"Kasir")+"</span>"+
     (u.active?'<span class="badge">Aktif</span>':'<span class="badge red">Nonaktif</span>')+
@@ -2258,12 +2746,87 @@ function usersSettingsHtml(){
       icon("trash")+"Hapus</button>")+
     "</span></div>";
   }).join("");
+  var me=authSession?findUser(authSession.userId):null;
+  var gAvail=googleLoginAvailable();
+  var bioHas=hasBiometricAccount(),bioStatus=biometricStatus();
+  var bioText=bioHas?"Aktif":(bioStatus==="available"?"Belum aktif":"Tidak tersedia");
   return '<div class="login-actions mb">'+
     '<button type="button" class="btn primary" data-action="user-new">'+icon("plus")+"Tambah Pengguna</button>"+
     '<button type="button" class="btn" data-action="recovery-view">'+icon("shield")+"Kode Pemulihan</button>"+
     "</div>"+
     '<div class="list">'+rows+"</div>"+
-    '<p class="muted small mt">Reset password: Ubah, isi password baru.</p>';
+    '<p class="muted small mt">Reset password: Ubah, isi password baru.</p>'+
+    '<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">'+
+    '<div class="kv"><span>Gmail saya</span><b>'+
+      esc(me&&me.googleEmail?me.googleEmail:"Belum terhubung")+"</b></div>"+
+    '<div class="login-actions">'+
+    (me&&me.googleEmail
+      ?'<button type="button" class="btn" data-action="gmail-connect"'+
+         (gAvail?"":" disabled")+">"+icon("mail")+"Ganti Gmail</button>"+
+       '<button type="button" class="btn danger" data-action="gmail-disconnect">Putuskan</button>'
+      :'<button type="button" class="btn primary" data-action="gmail-connect"'+
+         (gAvail?"":" disabled")+">"+icon("mail")+"Hubungkan Gmail</button>")+
+    "</div>"+
+    (gAvail?"":'<p class="muted small mt">Login Gmail belum aktif</p>')+
+    '<div class="kv mt"><span>Sidik jari</span><b>'+bioText+"</b></div>"+
+    '<div class="login-actions">'+
+    (bioHas
+      ?'<button type="button" class="btn danger" data-action="biometric-disable">'+
+         icon("fingerprint")+"Matikan Sidik Jari</button>"
+      :(bioStatus==="available"
+        ?'<button type="button" class="btn" data-action="biometric-enable">'+
+           icon("fingerprint")+"Aktifkan Sidik Jari</button>"
+        :""))+
+    "</div>";
+}
+function biometricEnableSheet(){
+  if(!isAdmin())return;
+  if(biometricStatus()!=="available"){toast("Sidik jari tidak tersedia.");return;}
+  openSheet("<h2>Sidik Jari</h2>"+
+  '<p class="sub">Masukkan password kamu.</p>'+
+  '<form id="biometricEnableForm">'+
+  '<label class="f">Password<span class="pass-wrap">'+
+  '<input class="input" id="biometricPassword" type="password" required '+
+  'autocomplete="current-password" aria-label="Password">'+
+  '<button type="button" data-action="auth-toggle-pass" data-target="biometricPassword">Lihat</button></span></label>'+
+  '<div class="actions"><button type="button" class="btn" data-action="close-sheet">Batal</button>'+
+  '<button type="button" class="btn primary" data-action="form-submit" data-form="biometricEnableForm">'+
+  icon("fingerprint")+"Aktifkan</button></div></form>");
+}
+function biometricEnableSubmit(){
+  if(!isAdmin()||authUi.busy)return;
+  var password=$("biometricPassword").value;
+  var me=findUser(authSession.userId);
+  if(!me)return;
+  authUi.busy=true;
+  verifyCred("pass:"+password,me.cred).then(function(ok){
+    authUi.busy=false;
+    if(!ok){
+      recordAuthFail();
+      toast("Password salah.");
+      return;
+    }
+    resetAuthFails();
+    closeSheet();
+    enableBiometricNative(me.username,password);
+    setTimeout(function(){
+      if(authSession&&ui.view==="profil")renderProfil();
+    },900);
+  }).catch(function(){authUi.busy=false;toast("Gagal. Coba lagi.");});
+}
+function disableBiometricNative(){
+  if(!isAdmin())return;
+  confirmDialog("Matikan sidik jari?","","Matikan",function(){
+    var b=posNative();
+    if(!b||typeof b.disableBiometric!=="function"){
+      toast("Sidik jari belum aktif.");return;
+    }
+    try{b.disableBiometric();}
+    catch(e){toast("Sidik jari gagal.");return;}
+    setTimeout(function(){
+      if(authSession&&ui.view==="profil")renderProfil();
+    },900);
+  });
 }
 function userForm(user){
   var isNew=!user;
@@ -2320,7 +2883,7 @@ function userFormSubmit(f){
       if(role!=="admin")user.recovery=null;
     }else{
       user={id:uid("usr"),name:name,username:username,role:role,active:true,
-        cred:cred,recovery:recovery||null};
+        cred:cred,googleEmail:"",googleId:"",recovery:recovery||null};
       S.auth.users.push(user);
     }
     S.auth.updatedAt=Date.now();
@@ -4380,6 +4943,8 @@ function applyImportedState(data,msg){
      lagi. Backup lama tanpa akun: layar Buat Akun Admin. */
   S=normalizeState(st);
   authSession=null;
+  pendingGoogle=null;pendingGoogleIntent="";pendingGoogleAt=0;pendingBiometricOffer=null;
+  pendingRecovery=null;pendingReset=null;shownRecoveryCode="";
   cloudState.token="";cloudState.expiresAt=0;cloudState.status="";
   ui.cart=[];ui.opnameDraft={};ui.discount=0;ui.cash="";ui.returnDraft=null;
   ui.cartNote="";ui.cartTaxRate=null;ui.payMethod="Tunai";ui.kasirTab="kasir";
@@ -4424,7 +4989,7 @@ function exportCsvTx(){
 }
 
 /* ================= printer bluetooth (ESC/POS) =================
-   APK native v1.0.5 menyediakan bridge PosNative untuk printer
+   APK native v1.0.6 menyediakan bridge PosNative untuk printer
    Bluetooth Classic (SPP) generik, termasuk printer thermal Cina:
    printEscPos(base64), pairPrinter(), testPrint(), getPrinterName(),
    forgetPrinter(). Bila bridge itu ada, semua cetak lewat sana.
@@ -4815,7 +5380,7 @@ function setSameLogo(on){
    saat push: {versionCode, versionName, apkUrl, notes}. */
 var updateCheck={status:"idle",versionName:"",apkUrl:""};
 function installedVersion(){
-  var code=6,name=APP_VERSION;
+  var code=7,name=APP_VERSION;
   try{var b=window.PosNative;
     if(b&&typeof b.getVersionCode==="function"){
       var c=Number(b.getVersionCode());if(isFinite(c)&&c>0)code=c;}
@@ -5025,18 +5590,28 @@ document.addEventListener("click",function(e){
   if(e.target===$("overlay")){closeSheet();return;}
   if(!el)return;
   var a=el.getAttribute("data-action"),id=el.getAttribute("data-id");
-  var AUTH_ACTIONS=["auth-forgot","auth-back","auth-copy-recovery","auth-recovery-done","auth-toggle-pass"];
+  var AUTH_ACTIONS=["auth-forgot","auth-back","auth-copy-recovery","auth-recovery-done","auth-toggle-pass",
+    "auth-google","auth-biometric"];
   var KASIR_ACTIONS=["nav","goto-riwayat","kasir-tab","kasir-cat","customer-pick","customer-clear",
     "customer-quick-add","cart-add","cart-inc","cart-dec","cart-clear","cart-open","cart-close",
     "pay-method","cash-quick","cart-hold","held-list","held-resume","held-resume-hold-active",
     "held-resume-adjust","held-delete","scan-open","scan-start","scan-again","scan-manual-submit",
     "scan-manual-code","scan-search-manual","checkout","tx-detail","copy-receipt","print-bt",
-    "share-receipt-image","close-sheet","confirm-yes","logout","auth-toggle-pass"];
+    "share-receipt-image","close-sheet","confirm-yes","logout","auth-toggle-pass",
+    "biometric-offer-yes","biometric-offer-no"];
   if(!authSession&&AUTH_ACTIONS.indexOf(a)<0)return;
   if(isKasir()&&KASIR_ACTIONS.indexOf(a)<0){toast("Khusus Admin.");return;}
   if(a==="logout")logout();
   else if(a==="auth-forgot"){authUi.screen="forgot";authUi.error="";renderAuthGate();}
-  else if(a==="auth-back"){pendingReset=null;authUi.screen="login";authUi.error="";renderAuthGate();}
+  else if(a==="auth-back"){pendingReset=null;pendingGoogle=null;authUi.screen="login";authUi.error="";renderAuthGate();}
+  else if(a==="auth-google")startGoogleLogin("login");
+  else if(a==="auth-biometric")startBiometricLogin();
+  else if(a==="biometric-offer-yes")acceptBiometricOffer();
+  else if(a==="biometric-offer-no")declineBiometricOffer();
+  else if(a==="gmail-connect")startGoogleLogin("connect");
+  else if(a==="gmail-disconnect")disconnectGmail();
+  else if(a==="biometric-enable")biometricEnableSheet();
+  else if(a==="biometric-disable")disableBiometricNative();
   else if(a==="auth-toggle-pass"){
     var pinp=$(el.getAttribute("data-target"));
     if(pinp){pinp.type=pinp.type==="password"?"text":"password";
@@ -5506,9 +6081,11 @@ function handleFormSubmit(f){
   if(fid==="authLoginForm"){authLoginSubmit();return;}
   if(fid==="authForgotForm"){authForgotSubmit();return;}
   if(fid==="authResetForm"){authResetSubmit();return;}
+  if(fid==="authGoogleForm"){authGoogleRegisterSubmit();return;}
   if(!isAdmin()){toast("Khusus Admin.");return;}
   if(fid==="userForm"){userFormSubmit(f);return;}
   if(fid==="recoveryViewForm"){recoveryViewSubmit();return;}
+  if(fid==="biometricEnableForm"){biometricEnableSubmit();return;}
   var els=f.querySelectorAll("[required]");
   for(var i=0;i<els.length;i++){
     if(!String(els[i].value||"").trim()){
